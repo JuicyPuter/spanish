@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz – 340-102-MQ L'être humain</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2433;--muted:#667085;--line:#e3ddd0;--accent:#2f4b8f;--accent-ink:#fff;--ok:#1f7a4d;--okbg:#e4f4ea;--bad:#b3362b;--badbg:#fbe9e6}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1a1f29;--ink:#e9ecf2;--muted:#9aa3b2;--line:#2b3240;--accent:#8fb0ff;--accent-ink:#10141c;--ok:#5fd39a;--okbg:#153325;--bad:#ff8f84;--badbg:#3a1c1a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.7rem/1.2 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+h2{font:700 1.25rem/1.35 Georgia,"Times New Roman",serif;margin:0 0 16px}
+h3{font-size:1rem;margin:24px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip small{opacity:.75;margin-left:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+label.opt{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.95rem}
+button.primary,button.ghost{font:inherit;font-weight:600;border-radius:10px;padding:12px 18px;cursor:pointer;min-height:46px}
+button.primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.answers{display:grid;gap:10px}
+.ans{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;cursor:pointer}
+.ans b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem}
+.ans:not(:disabled):hover{border-color:var(--accent)}
+.ans:disabled{cursor:default}
+.ans.ok{background:var(--okbg);border-color:var(--ok)}
+.ans.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.ans.bad{background:var(--badbg);border-color:var(--bad)}
+.ans.bad b{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:16px;padding:14px;border-radius:12px;border:1px solid var(--line)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}
+.fb.bad strong{color:var(--bad)}
+.score{font:700 3rem/1 Georgia,serif;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:8px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss p{margin:0 0 4px}
+.miss .r{color:var(--ok);font-weight:600}
+.miss .e{color:var(--muted);font-size:.93rem}
+footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+
+<section id="start">
+  <span class="tag">Philosophie · Cégep</span>
+  <h1>340-102-MQ – L'être humain</h1>
+  <p class="sub">Quiz de révision complet : Modernité, Descartes, Hume, Nagel, Dawkins, Harari, Morin, Huston.</p>
+  <div class="card">
+    <strong>Choisis les sections</strong>
+    <div class="chips" id="chips"></div>
+    <button class="link" id="toggleAll" type="button">Tout désélectionner</button>
+    <div class="row">
+      <label class="opt"><input type="checkbox" id="mix" checked> Mélanger les questions</label>
+    </div>
+    <div class="row">
+      <button class="primary" id="go" type="button">Commencer</button>
+      <span class="sub" id="count" style="margin:0"></span>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" hidden>
+  <div class="top"><span id="where"></span><span id="pts"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="card">
+    <span class="tag" id="tag"></span>
+    <h2 id="prompt"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="fb" id="fb" hidden aria-live="polite"><strong id="fbTitle"></strong><span id="fbText"></span></div>
+    <div class="row">
+      <button class="primary" id="next" type="button" hidden>Suivante</button>
+      <button class="ghost" id="quit" type="button">Quitter</button>
+    </div>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <span class="tag">Résultat</span>
+  <div class="card">
+    <div class="score" id="score"></div>
+    <p class="sub" id="verdict"></p>
+    <h3>Par section</h3>
+    <table id="bySection"></table>
+    <div class="row">
+      <button class="primary" id="redo" type="button">Refaire mes erreurs</button>
+      <button class="ghost" id="home" type="button">Retour au menu</button>
+    </div>
+    <div id="missWrap">
+      <h3>À revoir</h3>
+      <div id="missList"></div>
+    </div>
+  </div>
+</section>
+
+<footer>Quiz de révision – 340-102-MQ L'être humain</footer>
+</main>
+
+<script>
+const S=["Modernité","Descartes","Hume","Nagel – corps-esprit","Dawkins","Harari","Morin","Huston","Nagel – libre-arbitre","Synthèse"];
+
+// [section, question, bonne réponse, distracteur, distracteur, distracteur, explication]
+const Q=[
+[0,"Quelle vision du monde domine au Moyen Âge, avant la Modernité ?","Théocentrique","Anthropocentrique","Mécaniste","Empiriste","Au Moyen Âge, tout tourne autour de Dieu et de l'Église : la Bible détient la vérité et la religion passe avant la science."],
+[0,"Quelle vision du monde s'impose avec la Modernité ?","Anthropocentrique : l'être humain et sa raison deviennent le centre","Théocentrique : Dieu au centre de tout","Géocentrique : la Terre au centre de l'univers","Sceptique : rien n'est connaissable","La Modernité place l'humain et sa raison au centre, à la place de Dieu et de l'Église."],
+[0,"Lequel de ces éléments n'est PAS un des trois déclencheurs de la Modernité ?","La Révolution industrielle","La science moderne (Copernic, Galilée)","L'imprimerie de Gutenberg","La Réforme protestante","Les trois déclencheurs sont la science moderne, l'imprimerie (1454) et la Réforme protestante (1517)."],
+[0,"Qui conteste l'autorité absolue de l'Église en 1517 ?","Martin Luther","Galilée","Copernic","Gutenberg","Martin Luther lance la Réforme protestante en 1517."],
+[0,"Qu'est-ce que l'« idéologie du progrès » née avec la Modernité ?","La croyance que l'humanité s'améliorera sans cesse grâce à la science et aux technologies","L'idée que le passé était supérieur au présent","La conviction que seule la foi fait avancer l'humanité","Le rejet de toute autorité politique","Avec l'individualisme, c'est une des deux grandes conséquences de la Modernité."],
+[0,"Pourquoi Descartes renonce-t-il à publier son livre de physique et publie-t-il plutôt le Discours de la méthode ?","Par prudence, après la condamnation de Galilée par l'Église (1633)","Il doute de ses propres calculs","Son éditeur refuse le manuscrit","Il préfère la littérature à la science","L'affaire Galilée pousse Descartes à la prudence ; le Discours paraît en 1637 sous forme de récit personnel."],
+
+[1,"À quels courants philosophiques associe-t-on Descartes ?","Rationalisme et dualisme","Empirisme et scepticisme","Physicalisme et déterminisme","Stoïcisme et matérialisme","Descartes fonde le savoir sur la raison (rationalisme) et sépare l'âme du corps (dualisme)."],
+[1,"Que désigne le « bon sens » chez Descartes ?","La raison, capacité de distinguer le vrai du faux, égale chez tous","L'expérience acquise avec l'âge","Le respect des traditions","L'intuition des sens","Le bon sens (la raison) est naturellement égal chez tous les humains et les distingue des animaux."],
+[1,"Selon Descartes, pourquoi nos opinions diffèrent-elles ?","Parce que nous n'utilisons pas la même méthode pour conduire nos pensées","Parce que certains sont plus intelligents que d'autres","Parce que les sens varient d'une personne à l'autre","Parce que Dieu l'a voulu ainsi","Avoir l'esprit bon ne suffit pas : le principal est de bien l'appliquer."],
+[1,"Quelle discipline plaît à Descartes durant ses études, et pourquoi ?","Les mathématiques, pour leur certitude et leur évidence","La philosophie, parce que tout y est démontré","La théologie, parce qu'elle vient de Dieu","L'histoire, parce qu'elle décrit des faits","La philosophie traditionnelle n'apporte aucune certitude (tout y est disputé) ; seules les mathématiques le satisfont."],
+[1,"Que lui apprend l'étude du « grand livre du monde » (voyages) ?","À se méfier de la simple coutume","À faire confiance aux traditions","Que les sens ne trompent jamais","Que les livres contiennent toute la vérité","En observant d'autres cultures, il voit que ce qu'on croit par coutume n'est pas forcément vrai."],
+[1,"Que signifie la métaphore de l'architecte ?","Il faut faire table rase de ses vieilles opinions et tout reconstruire avec sa propre raison","Il faut imiter les grands penseurs du passé","La science doit servir à bâtir des villes","Le savoir se construit toujours à plusieurs","Une maison bâtie par un seul architecte est plus solide qu'une vieille ville rafistolée par plusieurs."],
+[1,"Quelle règle de la méthode demande de n'accepter que ce qui est clair et distinct, en évitant la précipitation et les préjugés ?","L'évidence","L'analyse","La synthèse","Le dénombrement","Règle 1 : ne jamais rien recevoir pour vrai sans le connaître évidemment comme tel."],
+[1,"Que demande la règle de l'analyse (règle 2) ?","Diviser chaque problème en parcelles simples","Vérifier qu'on n'a rien oublié","Aller du simple au complexe","Douter de tout","L'analyse consiste à diviser chaque difficulté en autant de parcelles que nécessaire."],
+[1,"Quelles sont, dans l'ordre, les règles 3 et 4 de la méthode ?","La synthèse (aller du simple au complexe), puis le dénombrement (revues complètes)","L'évidence, puis l'analyse","Le dénombrement, puis la synthèse","Le doute, puis le Cogito","Ordre complet : évidence, analyse, synthèse, dénombrement."],
+[1,"À quoi sert la « morale par provision » ?","À servir d'abri temporaire pour vivre et agir pendant qu'il remet tout en doute","À prouver l'existence de Dieu","À remplacer définitivement la religion","À fonder la science physique","Elle est provisoire : elle permet d'agir normalement en attendant de trouver la vérité."],
+[1,"Que prescrit la 1re maxime de la morale par provision ?","Obéir aux lois, aux coutumes et à la religion de son pays, et suivre les opinions modérées","Douter de toutes les lois","Changer l'ordre du monde","Ne suivre que ses désirs","Descartes évite les extrêmes et se conforme aux usages de son pays pendant sa recherche."],
+[1,"Qu'illustre l'image du voyageur perdu en forêt ?","La 2e maxime : être ferme et résolu dans ses actions","Le doute radical","La tromperie des sens","La 1re maxime : obéir aux lois de son pays","Mieux vaut marcher tout droit dans une direction choisie que tourner en rond ou hésiter."],
+[1,"La 3e maxime (« changer ses désirs plutôt que l'ordre du monde ») reflète quelle influence ?","Le stoïcisme","L'empirisme","Le protestantisme","Le scepticisme","Seules nos pensées sont entièrement en notre pouvoir : idée stoïcienne."],
+[1,"Lequel n'est PAS un des trois motifs du doute radical (Partie 4) ?","Les livres anciens se contredisent","Les sens nous trompent parfois","Nos raisonnements peuvent contenir des erreurs","On ne peut pas prouver qu'on ne rêve pas","Les trois motifs sont les sens, les raisonnements et le rêve."],
+[1,"Pourquoi le Cogito est-il une certitude indestructible ?","Parce que pour douter et penser, il faut nécessairement exister","Parce que les sens le confirment","Parce que la Bible l'affirme","Parce que tout le monde est d'accord","Même en supposant que tout est faux, celui qui pense doit être quelque chose : « Je pense, donc je suis »."],
+[1,"Que désigne la « res cogitans » ?","L'âme, substance pensante entièrement distincte du corps","Le corps matériel","Le cerveau","L'idée de Dieu","Res cogitans = l'âme pensante ; res extensa = le corps matériel. C'est le dualisme."],
+[1,"Comment Descartes prouve-t-il l'existence de Dieu ?","Un être imparfait ne peut inventer seul l'idée de perfection ; elle vient donc d'un être parfait","Par l'observation de l'ordre de la nature","Par l'autorité de l'Église","Par le témoignage des sens","Il doute, donc il est imparfait ; pourtant il a l'idée d'un être parfait, qui doit venir de Dieu."],
+[1,"Quel rôle joue Dieu dans la connaissance chez Descartes ?","Étant parfait et non trompeur, il garantit la vérité des idées claires et distinctes","Il rend la science inutile","Il nous trompe pour nous mettre à l'épreuve","Il garantit la fiabilité des sens seulement","Un Dieu parfait ne peut tromper : il est le garant de la vérité de nos idées claires et distinctes."],
+[1,"Comment Descartes décrit-il le fonctionnement des corps vivants (Partie 5) ?","De façon purement mécanique, selon les lois de la physique (le cœur est une pompe)","Comme animés par une âme dans chaque organe","Comme un mystère hors de portée de la science","Comme un flux de perceptions","C'est la thèse du corps-machine : la nature fonctionne mécaniquement."],
+[1,"Quels sont les deux tests de Descartes pour distinguer un humain d'un automate ou d'un animal ?","Le langage véritable et la raison comme « instrument universel »","La mémoire et l'émotion","La douleur et le plaisir","La marche debout et l'usage d'outils","Seul l'humain arrange ses mots de façon créative et s'adapte par la raison à toute situation nouvelle."],
+[1,"Quelle conséquence Descartes tire-t-il pour les animaux et pour l'âme humaine ?","Les animaux n'ont pas d'âme pensante ; l'âme humaine, indépendante du corps, est immortelle","Les animaux pensent comme nous","L'âme humaine meurt avec le corps","Les animaux ont une âme immortelle","Les animaux sont des machines ; l'âme humaine ne dépend pas du corps et ne meurt pas avec lui."],
+[1,"Quelle critique moderne adresse-t-on à la thèse de l'animal-machine ?","Des études montrent que des animaux pensent (corbeau, chimpanzé, pie)","Les animaux ont une âme immortelle","Les machines parlent mieux que les humains","Le cœur n'est pas une pompe","Le corbeau fabrique des outils, le chimpanzé devine la pensée d'autrui, la pie se reconnaît dans un miroir."],
+[1,"Quel est le but de la science selon Descartes (Partie 6) ?","Nous rendre « comme maîtres et possesseurs de la nature », surtout pour faire progresser la médecine","Contempler la nature sans y toucher","Défendre la philosophie des écoles","Prouver les Écritures","Une philosophie pratique doit remplacer la philosophie théorique ; la santé est le premier bien de la vie."],
+[1,"Quelle critique actuelle fait-on à l'idée de « maîtres et possesseurs de la nature » ?","Elle a contribué à la crise écologique","Elle a freiné la médecine","Elle a renforcé l'autorité de l'Église","Elle a nié l'existence de la matière","Voir la nature comme un objet à dominer a eu des conséquences environnementales."],
+
+[2,"À quels courants philosophiques associe-t-on Hume ?","Empirisme et scepticisme","Rationalisme et dualisme","Dualisme et idéalisme","Physicalisme et stoïcisme","Pour Hume, toute connaissance vient de l'expérience sensible."],
+[2,"Chez Hume, que sont les « impressions » ?","Nos perceptions les plus fortes et les plus vives, ressenties sur le coup","Des idées innées","Des souvenirs lointains","Des raisonnements logiques","Voir, entendre, toucher, aimer, souffrir : ce qu'on ressent directement."],
+[2,"Et les « idées », selon Hume ?","Des copies affaiblies des impressions","Des vérités placées en nous par Dieu","Des perceptions plus vives que les sensations","Des créations pures de la raison","La pensée la plus vive reste inférieure à la sensation la plus faible."],
+[2,"Que montre l'exemple de la « montagne d'or » ?","Que l'esprit ne fait que combiner des matériaux déjà reçus par les sens","Que l'imagination crée à partir de rien","Que les sens nous trompent","Que certaines idées sont innées","Montagne d'or = idée d'or + idée de montagne, deux choses déjà vues."],
+[2,"Comment Hume explique-t-il l'idée de Dieu ?","Ce sont nos qualités humaines (bonté, sagesse) agrandies à l'infini","C'est une idée innée","Elle est prouvée par la raison","Elle vient d'une révélation","Même l'idée de Dieu vient de l'expérience, contre Descartes qui la dit innée."],
+[2,"Que prouve l'exemple de l'aveugle de naissance ?","Sans impression sensible, l'idée ne peut pas entrer dans l'esprit","La raison compense les sens","Les couleurs n'existent pas","Les idées sont innées","L'aveugle n'a aucune idée des couleurs, le sourd aucune idée des sons."],
+[2,"Quel statut Hume donne-t-il au cas de la nuance de bleu manquante ?","C'est une exception trop rare pour invalider la règle générale","Il réfute tout l'empirisme","Il prouve les idées innées","Il montre que les sens sont trompeurs","Hume admet l'exception mais la juge mineure."],
+[2,"Que conclut Hume d'un mot philosophique (comme « âme ») qui ne correspond à aucune impression ?","C'est un terme vide de sens","C'est une vérité supérieure","C'est une idée innée","C'est une idée claire et distincte","Toute idée légitime doit pouvoir être ramenée à une impression."],
+[2,"Pourquoi n'y a-t-il pas d'idée d'un « moi » permanent selon Hume ?","Il faudrait une impression qui reste identique toute la vie, or aucune n'est fixe","Parce que l'âme est immatérielle","Parce que Dieu nous le cache","Parce que la mémoire est parfaite","Joie, douleur, chaud, froid se succèdent sans arrêt : aucune impression constante ne fonde l'idée du moi."],
+[2,"Qu'est-ce que le « moi » selon Hume ?","Une collection de perceptions en flux perpétuel","Une âme simple, fixe et immortelle","Un cerveau à double aspect","Une machine à survie","En regardant en lui, Hume ne trouve jamais de moi pur, seulement des perceptions qui se succèdent."],
+[2,"Que signifie la comparaison de l'esprit à un théâtre ?","Des perceptions y défilent sans cesse, sans qu'on connaisse de scène fixe","Le moi est un acteur qui joue un rôle","La vie est un mensonge","Dieu est le metteur en scène","Il n'y a que le défilé des perceptions, pas de lieu stable derrière elles."],
+[2,"Par quels deux liens la mémoire produit-elle l'illusion d'une identité continue ?","La ressemblance et la causalité","L'évidence et l'analyse","Le langage et la raison","La longévité et la fidélité","Ces liens facilitent la transition de l'imagination, d'où la fiction d'un moi stable (image de la république)."],
+[2,"Sur l'origine du savoir, comment s'opposent Descartes et Hume ?","Descartes : raison et idées innées ; Hume : sens et expérience","Descartes : sens ; Hume : raison pure","Les deux sont empiristes","Descartes : mémoire ; Hume : foi","Rationalisme contre empirisme."],
+[2,"Sur la fiabilité des sens, comment s'opposent-ils ?","Descartes s'en méfie ; pour Hume, les impressions sont la source la plus vive et la plus sûre","Les deux s'en méfient également","Descartes s'y fie entièrement ; Hume les rejette","Aucun des deux n'en parle","Descartes : les sens trompent. Hume : tout part des impressions sensibles."],
+
+[3,"Quelle est la question du problème corps-esprit ?","L'esprit est-il la même chose que le cerveau physique, ou autre chose ?","Le corps existe-t-il vraiment ?","Les animaux ont-ils un cerveau ?","Dieu a-t-il créé l'âme ?","Il est évident que la conscience dépend du corps ; reste à savoir si elle s'y réduit."],
+[3,"Que montre l'expérience de pensée du chocolat chez Nagel ?","En ouvrant le crâne, on voit des neurones, jamais le goût vécu","Le goût est une illusion","Le cerveau ne joue aucun rôle dans la conscience","L'âme goûte sans le corps","On peut ouvrir la tête, pas l'esprit : l'expérience subjective n'est pas observable de l'extérieur."],
+[3,"Quelle critique fait-on au dualisme selon Nagel ?","Il paraît dépassé et peu scientifique, puisque tout dans l'univers est fait de matière","Il est trop matérialiste","Il nie l'existence de l'esprit","Il rend la science impossible","Notre corps se développe à partir d'une cellule : où et quand une âme non physique s'ajouterait-elle ?"],
+[3,"Que soutient le physicalisme ?","Les états mentaux ne sont que des processus physiques du cerveau","L'humain est un corps plus une âme","Le cerveau a deux aspects","La matière n'existe pas","Pour le physicalisme (matérialisme), l'humain n'est que matière."],
+[3,"Quelle critique Nagel fait-il au physicalisme ?","On peut décomposer l'eau en H2O, mais pas ce que ça fait de goûter l'eau","Il n'est pas assez scientifique","Il contredit la religion","Il nie l'existence du cerveau","Une expérience vécue de l'intérieur ne se réduit pas à des composantes physiques."],
+[3,"Qu'affirme la théorie du double aspect, privilégiée par Nagel ?","Un seul cerveau possède un aspect physique (externe) et un aspect mental (interne)","Deux substances séparées interagissent","Seul l'aspect physique est réel","Seul l'esprit existe","Ni dualisme ni matérialisme pur : une seule chose, deux aspects inséparables."],
+[3,"Que conclut Nagel sur la science physique ?","Elle a progressé en laissant l'esprit de côté ; une théorie purement physique n'expliquera probablement pas tout","Elle expliquera bientôt la conscience","Elle est fausse","Elle prouve le dualisme","Il existe une réalité physique (observable par tous) et une réalité mentale (vécue de l'intérieur)."],
+
+[4,"Quelle est la thèse centrale de Dawkins ?","Les organismes sont des « machines à survie » fabriquées par leurs gènes","Les organismes vivent pour le bien de l'espèce","L'humain est naturellement altruiste","La culture n'a aucun effet sur le comportement","La préservation des gènes est la raison ultime de notre existence."],
+[4,"Selon Dawkins, que valent les explications de l'existence humaine d'avant Darwin (1859) ?","Rien, scientifiquement","Elles restent les meilleures","Elles sont confirmées par la génétique","Elles complètent Darwin","Darwin marque la rupture : avant lui, aucune réponse sérieuse au « pourquoi on existe »."],
+[4,"Comment Dawkins définit-il un acte « altruiste » ?","Un acte qui augmente les chances de survie d'un autre aux dépens de l'acteur","Un acte fait avec une intention généreuse","Un acte moralement bon","Un acte qui profite à toute l'espèce","Définition comportementale, pas morale : il ne parle ni d'intentions ni de sentiments."],
+[4,"Qu'est-ce qu'un « gène égoïste » ?","Un gène qui, mécaniquement, maximise sa propre réplication face aux gènes rivaux","Un gène qui rend son porteur méchant","Un gène présent seulement chez l'humain","Un gène qui a des intentions conscientes","« Égoïste » décrit un effet, pas une volonté."],
+[4,"Quel argument Dawkins oppose-t-il à la « sélection de groupe » ?","Un seul rebelle égoïste dans un groupe d'altruistes survivrait mieux et aurait plus de descendants","Les groupes n'existent pas dans la nature","Les altruistes vivent plus longtemps","Les espèces ne meurent jamais","L'unité réelle de l'évolution est donc le gène, pas le groupe."],
+[4,"Comment Dawkins explique-t-il la mère oiseau qui feint d'être blessée devant un renard ?","Elle protège les copies de ses gènes présentes chez ses poussins","Elle agit pour le bien de l'espèce","Elle agit par amour conscient","C'est une erreur de l'évolution","L'altruisme apparent sert les gènes partagés avec la famille."],
+[4,"Qu'est-ce que le « réplicateur » ?","Une molécule apparue par hasard dans la soupe originelle, capable de se copier (ancêtre de l'ADN)","La première cellule vivante","Un animal qui imite les autres","Une machine à survie","Tout commence avec une molécule capable de faire des copies d'elle-même, il y a environ 4 milliards d'années."],
+[4,"Quelles sont les trois qualités des meilleurs réplicateurs ?","Longévité, fécondité, fidélité","Force, vitesse, intelligence","Évidence, analyse, synthèse","Raison, langage, culture","Durer longtemps, se copier vite, se copier sans erreur (les rares erreurs permettent l'évolution)."],
+[4,"Pourquoi les réplicateurs ont-ils construit des « machines à survie » ?","En compétition pour des ressources limitées, ils se sont fabriqué des abris protecteurs (cellules, puis corps)","Pour le bien de l'espèce","Par choix conscient","Parce que Dieu l'a voulu","Les corps sont les abris que les gènes se sont construits."],
+[4,"En quoi l'humain fait-il exception selon Dawkins ?","Grâce à la culture et à l'apprentissage, il peut déjouer ses gènes et choisir l'altruisme","Il n'a pas de gènes égoïstes","Il possède une âme immortelle","Il doit moralement être égoïste","Dawkins décrit la nature ; il ne dit pas que nous devons être égoïstes."],
+
+[5,"Quand se produit la « Révolution cognitive » selon Harari ?","Il y a environ 70 000 ans","Il y a environ 4 milliards d'années","Il y a environ 100 000 ans","Au XVIe siècle","Elle donne à Sapiens un langage d'une souplesse unique ; il y a 100 000 ans, il n'était pas supérieur à Neandertal."],
+[5,"Que permet le commérage, et jusqu'à quelle limite ?","Coopérer en groupes soudés jusqu'à environ 150 personnes (seuil de Dunbar)","Coopérer avec des millions d'inconnus","Chasser le bison","Modifier son ADN","Savoir qui est honnête et qui triche soude le groupe, mais pas au-delà d'environ 150."],
+[5,"Quel est le trait unique du langage humain selon Harari ?","Parler de choses qui n'existent pas (la fiction)","Signaler un danger","Bavarder sur les autres","Imiter des sons","Les mythes communs permettent la coopération de masse entre inconnus."],
+[5,"Comment Sapiens dépasse-t-il la limite de 150 personnes ?","En croyant collectivement à des mythes communs (dieux, nations, lois, argent)","En augmentant la taille de son cerveau","En éliminant le commérage","Par mutations génétiques rapides","Les fictions partagées font coopérer des millions d'inconnus."],
+[5,"Qu'est-ce que Peugeot SA dans l'exemple de Harari ?","Une « fiction juridique » qui existe parce que tout le monde y croit","Ses usines et ses voitures","Ses employés","Une réalité objective comme une rivière","L'entreprise est créée par des mots et des lois : une réalité imaginaire."],
+[5,"Qu'est-ce que la « double réalité » dans laquelle vit Sapiens ?","La réalité objective (rivières, lions) et la réalité imaginaire (argent, États, entreprises)","Le corps et l'âme","Le physique et le mental","Le passé et le futur","La réalité imaginaire est devenue si puissante que la survie des forêts dépend des lois et des entreprises."],
+[5,"Que veut dire « contourner le génome » ?","Changer ses comportements rapidement grâce aux mythes, sans changer son ADN","Modifier son ADN en laboratoire","Évoluer plus vite par mutations","Refuser toute culture","Les autres animaux sociaux ne changent d'organisation que lentement, par mutations génétiques."],
+[5,"Quel exemple Harari donne-t-il d'un comportement qui va contre l'instinct biologique ?","Le célibat des prêtres catholiques","La chasse au bison","Le commérage","La vie en tribu","Renoncer à se reproduire par croyance : la culture l'emporte sur la biologie."],
+[5,"Comment Harari résume-t-il le rapport biologie / histoire ?","La biologie fixe le terrain de jeu ; l'histoire et la culture inventent les règles","La biologie décide de tout","La culture a remplacé la biologie","Les deux n'ont aucun lien","Nos limites physiques sont biologiques, mais les règles du jeu sont culturelles."],
+
+[6,"Que signifie « l'homme est fou-sage » chez Morin ?","La raison de sapiens est indissociable de l'imaginaire, de l'erreur et de la folie (demens)","L'humain est surtout rationnel","L'humain alterne entre santé et maladie mentale","La folie doit être éliminée par la science","Il faut superposer au visage de sapiens celui de demens."],
+[6,"Selon Morin, d'où vient la vraie nouveauté d'Homo sapiens ?","De son rapport à la mort et à l'art, plus que de ses outils ou de sa logique","De la taille de son cerveau seulement","De l'invention de l'agriculture","De ses gènes égoïstes","La sépulture et la peinture montrent que la raison se mêle toujours à l'imaginaire."],
+[6,"Que révèle la sépulture selon Morin ?","Une double conscience : la mort est réelle (objective), mais on invente une survie (mythe, magie)","L'absence de pensée chez Neandertal","Un simple souci d'hygiène","La naissance de la science","L'humain sait qu'il meurt et, pour calmer l'angoisse, imagine la survie du « double »."],
+[6,"Qu'est-ce que la « brèche anthropologique » ?","Le déchirement entre le réel (la mort) et le désir d'immortalité","L'écart entre l'humain et le singe","La séparation de l'âme et du corps","La limite de 150 personnes","Elle naît de la tension entre conscience objective et conscience subjective de la mort."],
+[6,"À quoi Morin relie-t-il les peintures rupestres ?","Au mythe du « double », à la magie de la chasse et à la naissance de l'esthétique","À un simple passe-temps","À l'écriture comptable","À la méthode scientifique","Peindre le bison, c'est agir magiquement sur l'animal réel ; c'est aussi « l'homme imaginant »."],
+[6,"Pourquoi l'erreur se multiplie-t-elle chez l'humain ?","Moins contrôlé par ses instincts génétiques, il vit dans l'incertitude entre réel et imaginaire","Parce que ses sens sont défectueux","Parce qu'il manque de mémoire","Parce qu'il n'a pas de langage","L'ouverture au possible et à l'imaginaire a pour prix l'illusion et l'erreur."],
+[6,"Que désigne l'« ubris » ?","La démesure : émotions intenses et sans limite (extase, rage, guerres)","La prudence","L'instinct génétique","La sagesse","La violence animale reste limitée à la défense et à la faim, pas celle de l'humain."],
+[6,"Que conclut Morin sur la folie et le désordre humains ?","Ils sont liés à son génie : les progrès se font « à cause de, avec et malgré » ses délires","Ils ont handicapé l'humanité","Ils disparaîtront avec la raison","Ils viennent uniquement des gènes","La part de folie et d'erreur est inséparable de l'inventivité humaine."],
+
+[7,"Pourquoi l'humain est-il une « espèce fabulatrice » selon Huston ?","Il a un besoin vital d'inventer des histoires pour donner du Sens à sa vie","Il ment plus que les autres animaux","Il est incapable de connaître la réalité","Il préfère le divertissement au travail","L'univers n'a pas de sens en soi ; c'est l'humain qui en fabrique par ses récits."],
+[7,"Pourquoi l'humain perçoit-il sa vie comme un récit ?","Parce qu'il est le seul à savoir qu'il est né et qu'il va mourir","Parce qu'il sait écrire","Parce que ses gènes le programment","Parce que Dieu lui raconte","Un début, des péripéties, une fin : la conscience de la mort donne à la vie une forme narrative."],
+[7,"Que dit Huston de la mémoire ?","C'est une fiction : le cerveau trie, oublie et arrange les événements comme un romancier","C'est un enregistrement fidèle","Elle prouve l'existence d'un moi fixe","Elle est innée","Raconter sa vie, c'est déjà la mettre en récit."],
+[7,"Que montre l'exercice de la carte d'identité ?","Nom, date, pays, religion, métier : tout est convention apprise ; sans fictions, le formulaire reste vide","Notre identité est inscrite dans nos gènes","L'État contrôle les citoyens","L'âme est le vrai moi","On ne naît pas un soi, on le devient : le moi est une fiction."],
+[7,"Quel est le contenu de l'Arché-texte ?","« Tu es des nôtres, et les autres sont l'ennemi »","« Je pense, donc je suis »","« Le bon sens est bien partagé »","« Les gènes nous ont créés »","Ce récit soude le groupe, mais engendre paranoïa, racisme et guerres."],
+[7,"Qui exploite aujourd'hui le réflexe de l'Arché-texte, selon Huston ?","La pub, les médias et la politique, par le « storytelling »","Les romanciers","Les scientifiques","Les philosophes","Le storytelling joue sur le réflexe « nous contre eux »."],
+[7,"Comment se libérer de l'Arché-texte selon Huston ?","En découvrant d'autres cultures et en lisant des romans qui nous mettent à la place des autres","En rejetant toute fiction","En suivant la publicité et les médias","En s'isolant de son groupe","Les romans élargissent notre point de vue."],
+[7,"Que dit Huston des croyances (Dieu, au-delà) ?","Même sans existence objective, elles existent dans les têtes et ont des effets réels","Elles sont prouvées par la science","Elles n'ont aucun effet","Elles sont uniquement nuisibles","Consolation, entraide, art, mais aussi fanatisme."],
+[7,"Quelles sont les deux vérités distinguées par Huston ?","La vérité objective (science) et la vérité subjective (mythes et religions qui consolent)","La vérité innée et la vérité acquise","La vérité du corps et celle de l'âme","La vérité des gènes et celle du hasard","La science explique comment le monde fonctionne ; les mythes aident à supporter la souffrance et la mort."],
+
+[8,"Quelle question pose l'exemple de la cafétéria (gâteau ou pêche) ?","Pouvait-on vraiment choisir autrement, ou la décision était-elle fixée d'avance ?","Le goût est-il subjectif ?","Faut-il manger sainement ?","Les sens nous trompent-ils ?","« J'aurais pu prendre une pêche » : est-ce vrai ? C'est le problème du libre-arbitre."],
+[8,"Qu'est-ce que le déterminisme ?","Tout ce qui arrive, y compris nos choix, est rendu inévitable par ce qui précède","Tout arrive par pur hasard","Nos choix dépendent seulement de la volonté","Dieu décide de tout","Circonstances, désirs et événements antérieurs fixent le résultat."],
+[8,"Si le déterminisme est vrai, qu'est notre hésitation au moment de choisir ?","Le simple déroulement dans l'esprit d'un résultat déjà déterminé","La preuve que nous sommes libres","Un effet du hasard","Une intervention de l'âme","Délibérer ne changerait rien à l'issue, déjà fixée par ce qui précède."],
+[8,"Quelle conséquence morale le déterminisme entraîne-t-il ?","Blâmer un voleur revient à dresser un chien : il ne pouvait pas faire autrement","Les punitions doivent être plus sévères","Tout le monde devient également coupable","La morale devient plus solide","Sans possibilité d'agir autrement, la responsabilité morale devient douteuse."],
+[8,"En quoi consiste l'impasse sur le libre-arbitre selon Nagel ?","Déterminés, nous ne sommes pas libres ; indéterminés, nos actes arrivent sans cause et ne viennent pas de « moi » non plus","Le déterminisme est prouvé faux","Le hasard nous rend libres","La science a résolu la question","Dans les deux cas, la responsabilité échappe."],
+[8,"Quelle est la position finale de Nagel sur le libre-arbitre ?","Il reste perplexe : le sentiment de liberté pourrait être une illusion, mais l'idée de marionnette est difficile à accepter","Nous sommes parfaitement libres","Nous sommes entièrement déterminés, c'est prouvé","La question n'a aucun intérêt","Nagel ne tranche pas."],
+
+[9,"Synthèse : qui rejoint Hume sur l'idée que le « moi » est une construction ?","Nancy Huston (« moi, je est une fiction »)","Descartes, avec le Cogito","Dawkins, avec les réplicateurs","Luther, avec la Réforme","Hume : illusion produite par la mémoire ; Huston : fiction construite par les histoires, la langue et la culture."],
+[9,"Synthèse : qui s'oppose à Descartes en disant que l'humain ne se définit pas seulement par la raison logique ?","Morin, avec sapiens-demens","Dawkins, avec les réplicateurs","Nagel, avec le chocolat","Luther, avec la Réforme","Pour Morin, folie, mythes et démesure sont inséparables de l'intelligence."],
+[9,"Synthèse : quelle idée Harari et Huston partagent-ils ?","La force de l'humain est sa capacité d'inventer des fictions collectives","L'humain est une machine sans pensée","Seule la raison pure mène à la vérité","Le moi est une âme immortelle","Mythes, lois, argent, religions : ils permettent de coopérer, de contourner l'ADN et de supporter la réalité."],
+[9,"Synthèse : sur le corps et l'esprit, quelle position correspond à Nagel ?","Ni dualisme ni matérialisme pur : un seul cerveau à double aspect","Dualisme strict : âme séparée du corps-machine","Tout se réduit aux gènes","L'esprit n'est qu'une fiction culturelle","Descartes est dualiste ; Nagel propose le double aspect."],
+[9,"Synthèse : quelle nuance commune trouve-t-on chez Dawkins et Harari ?","La culture et l'apprentissage donnent à l'humain une souplesse unique face à la biologie","L'humain est entièrement programmé par ses gènes","La biologie n'a aucune influence","Seule la religion libère des instincts","Dawkins : on peut déjouer ses gènes. Harari : on contourne le génome par les mythes."],
+[9,"Synthèse : quel risque commun soulèvent le gène égoïste (Dawkins) et le déterminisme (Nagel) ?","Réduire l'humain à un robot ou une marionnette sans responsabilité morale","Rendre l'humain trop rationnel","Nier l'existence du corps","Prouver l'immortalité de l'âme","Si gènes ou circonstances fixent tous nos choix, la liberté et la responsabilité sont menacées."]
+];
+
+const $=id=>document.getElementById(id);
+const screens=["start","quiz","end"];
+const show=n=>screens.forEach(s=>$(s).hidden=s!==n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let picked=new Set(S.map((_,i)=>i)), order=[], pos=0, score=0, missed=[], per={}, locked=false;
+
+function buildChips(){
+  const box=$("chips");box.textContent="";
+  S.forEach((name,i)=>{
+    const n=Q.filter(q=>q[0]===i).length;
+    const b=document.createElement("button");
+    b.type="button";b.className="chip";b.setAttribute("aria-pressed",picked.has(i));
+    b.append(name);const sm=document.createElement("small");sm.textContent=n;b.append(sm);
+    b.onclick=()=>{picked.has(i)?picked.delete(i):picked.add(i);refreshStart()};
+    box.append(b);
+  });
+}
+function refreshStart(){
+  buildChips();
+  const n=Q.filter(q=>picked.has(q[0])).length;
+  $("count").textContent=n+" question"+(n>1?"s":"");
+  $("go").disabled=n===0;
+  $("toggleAll").textContent=picked.size===S.length?"Tout désélectionner":"Tout sélectionner";
+}
+$("toggleAll").onclick=()=>{picked=picked.size===S.length?new Set():new Set(S.map((_,i)=>i));refreshStart()};
+$("go").onclick=()=>{
+  let list=Q.map((_,i)=>i).filter(i=>picked.has(Q[i][0]));
+  if($("mix").checked)shuffle(list);
+  begin(list);
+};
+
+function begin(list){order=list;pos=0;score=0;missed=[];per={};show("quiz");render();window.scrollTo(0,0)}
+
+function render(){
+  locked=false;
+  const q=Q[order[pos]];
+  $("where").textContent="Question "+(pos+1)+" / "+order.length;
+  $("pts").textContent=score+" bonne"+(score>1?"s":"")+" réponse"+(score>1?"s":"");
+  $("fill").style.width=(pos/order.length*100)+"%";
+  $("tag").textContent=S[q[0]];
+  $("prompt").textContent=q[1];
+  $("fb").hidden=true;$("next").hidden=true;
+  const box=$("answers");box.textContent="";
+  const opts=shuffle([2,3,4,5].map(k=>({t:q[k],ok:k===2})));
+  opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="ans";b.dataset.ok=o.ok?"1":"";
+    const l=document.createElement("b");l.textContent="ABCD"[i];
+    const s=document.createElement("span");s.textContent=o.t;
+    b.append(l,s);b.onclick=()=>choose(b);box.append(b);
+  });
+}
+
+function choose(btn){
+  if(locked)return;locked=true;
+  const q=Q[order[pos]],ok=btn.dataset.ok==="1";
+  document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;if(b.dataset.ok==="1")b.classList.add("ok")});
+  if(!ok)btn.classList.add("bad");
+  per[q[0]]=per[q[0]]||[0,0];per[q[0]][1]++;
+  if(ok){score++;per[q[0]][0]++}else missed.push(order[pos]);
+  $("fb").className="fb "+(ok?"ok":"bad");
+  $("fbTitle").textContent=ok?"Bonne réponse":"Mauvaise réponse";
+  $("fbText").textContent=q[6];
+  $("fb").hidden=false;
+  $("pts").textContent=score+" bonne"+(score>1?"s":"")+" réponse"+(score>1?"s":"");
+  $("next").textContent=pos+1<order.length?"Suivante":"Voir le résultat";
+  $("next").hidden=false;$("next").focus({preventScroll:true});
+}
+
+$("next").onclick=()=>{pos++;if(pos<order.length){render();window.scrollTo(0,0)}else finish()};
+$("quit").onclick=()=>{if(pos===0&&!locked){show("start")}else finish(true)};
+
+function finish(early){
+  const done=early?pos+(locked?1:0):order.length;
+  const pct=done?Math.round(score/done*100):0;
+  $("score").textContent=score+" / "+done;
+  $("verdict").textContent=pct+" % — "+(pct>=90?"Excellent, tu es prêt.":pct>=75?"Très bien, encore quelques détails à revoir.":pct>=60?"Correct, mais revois les sections faibles.":"À retravailler : reprends tes notes section par section.");
+  const t=$("bySection");t.textContent="";
+  S.forEach((name,i)=>{if(!per[i])return;
+    const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");
+    a.textContent=name;b.textContent=per[i][0]+" / "+per[i][1];tr.append(a,b);t.append(tr)});
+  const ml=$("missList");ml.textContent="";
+  missed.forEach(i=>{const q=Q[i],d=document.createElement("div");d.className="miss";
+    const p=document.createElement("p");p.textContent=q[1];
+    const r=document.createElement("p");r.className="r";r.textContent="→ "+q[2];
+    const e=document.createElement("p");e.className="e";e.textContent=q[6];
+    d.append(p,r,e);ml.append(d)});
+  $("missWrap").hidden=missed.length===0;
+  $("redo").hidden=missed.length===0;
+  $("fill").style.width="100%";
+  show("end");window.scrollTo(0,0);
+}
+
+$("redo").onclick=()=>begin(shuffle(missed.slice()));
+$("home").onclick=()=>{show("start");refreshStart();window.scrollTo(0,0)};
+
+document.addEventListener("keydown",e=>{
+  if($("quiz").hidden)return;
+  const k="1234".indexOf(e.key), k2="abcd".indexOf(e.key.toLowerCase());
+  const idx=k>=0?k:k2;
+  if(idx>=0&&!locked){const b=document.querySelectorAll(".ans")[idx];if(b)choose(b)}
+});
+
+refreshStart();
+</script>
+</body>
+</html>
