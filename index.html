@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz – 340-102-MQ L'être humain</title>
+<title>Révision et quiz – 340-102-MQ L'être humain</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2433;--muted:#667085;--line:#e3ddd0;--accent:#2f4b8f;--accent-ink:#fff;--ok:#1f7a4d;--okbg:#e4f4ea;--bad:#b3362b;--badbg:#fbe9e6}
 @media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1a1f29;--ink:#e9ecf2;--muted:#9aa3b2;--line:#2b3240;--accent:#8fb0ff;--accent-ink:#10141c;--ok:#5fd39a;--okbg:#153325;--bad:#ff8f84;--badbg:#3a1c1a}}
@@ -54,11 +54,754 @@ td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .miss .e{color:var(--muted);font-size:.93rem}
 footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:24px}
 [hidden]{display:none!important}
+
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tab{flex:1;font:inherit;font-weight:600;min-height:46px;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch}
+.toc a{flex:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.9rem;text-decoration:none}
+.sec{margin:34px 0;scroll-margin-top:78px}
+.sec>h2{font-size:1.5rem;margin:0 0 2px;padding-top:18px;border-top:2px solid var(--line)}
+.who{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.sec p{margin:10px 0}
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid var(--line);border-left-width:5px;background:var(--card)}
+.box .t{display:block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.box.simple{border-left-color:var(--accent)}.box.simple .t{color:var(--accent)}
+.box.key{border-left-color:var(--ok)}.box.key .t{color:var(--ok)}
+.box.trap{border-left-color:var(--bad)}.box.trap .t{color:var(--bad)}
+.box ul,.cell ul,.step ul{margin:4px 0 0;padding-left:20px}
+figure.sch{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+figure.sch figcaption{font-weight:700;margin-bottom:10px}
+figure.sch figcaption small{display:block;font-weight:400;color:var(--muted);font-size:.86rem}
+.flow{display:grid}
+.step,.cell{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.step .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:700;margin-right:6px}
+.step.end{border-color:var(--ok);background:var(--okbg)}
+.step.stop{border-color:var(--bad);background:var(--badbg)}
+.arr{text-align:center;color:var(--muted);line-height:1.7;font-size:.9rem}
+.arr::before{content:"↓ ";font-size:1.1rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.trio{grid-template-columns:1fr}}
+.cell h4{margin:0 0 4px;font-size:.95rem}
+.cell.a{border-color:var(--accent)}.cell.g{border-color:var(--ok)}.cell.r{border-color:var(--bad)}
+.cell small,.step small{color:var(--muted);display:block;margin-top:4px}
+.eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;justify-content:center}
+.eq .cell{flex:1 1 150px}
+.eq .op{align-self:center;font-weight:700;font-size:1.4rem;color:var(--muted)}
+.mini{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 8px;font-size:.85rem}
+.pill{border:1.5px solid var(--accent);border-radius:8px;padding:5px 9px;background:var(--card)}
+.pill.split{padding:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.pill.split i{font-style:normal;padding:5px 8px}
+.pill.split i+i{border-left:1.5px dashed var(--accent)}
+.film{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.film span{flex:none;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);font-size:.88rem}
+.film span.go{border:0;background:none;color:var(--muted);padding:8px 2px}
+.time{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.time div{flex:none;min-width:104px;border-top:3px solid var(--accent);padding-top:6px;font-size:.88rem}
+.time b{display:block}
+.mapwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.mapwrap svg{display:block;min-width:920px;width:100%;height:auto}
+.m-e{stroke:var(--muted);stroke-width:1.5}.m-d{stroke-dasharray:6 4}
+.m-a rect{fill:var(--bg);stroke-width:2}.m-a text{fill:var(--ink)}
+.m-l rect{fill:var(--card)}.m-l text{fill:var(--muted);font-style:italic}
+.m-c rect{fill:var(--ink)}.m-c text{fill:var(--bg)}
+.scroll{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
+table.cmp.wide{min-width:470px}
+table.cmp th{text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--line);vertical-align:bottom}
+table.cmp td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp td:last-child{text-align:left;white-space:normal;font-variant-numeric:normal}
+table.cmp td:first-child{font-weight:600}
+dl.lex{margin:0}
+dl.lex dt{font-weight:700;margin-top:10px}
+dl.lex dd{margin:0;color:var(--ink)}
+.test{margin-top:6px}
+.hint{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+
+.eq .op.to::before{content:"→"}
+@media (max-width:560px){.eq{flex-direction:column}.eq .cell{flex:none}.eq .op{line-height:1}.eq .op.to::before{content:"↓"}}
 </style>
 </head>
 <body>
 <main>
+<div class="tabs" role="tablist">
+  <button class="tab" data-t="rev" role="tab" aria-selected="true" type="button">Révision</button>
+  <button class="tab" data-t="qz" role="tab" aria-selected="false" type="button">Quiz</button>
+</div>
 
+<div id="rev">
+<span class="tag">Philosophie · Cégep</span>
+<h1>340-102-MQ – L'être humain</h1>
+<p class="sub">Toute la matière expliquée simplement, avec un réseau de concepts et des schémas. Lis une fiche, regarde ses schémas, puis teste-toi.</p>
+
+<nav class="toc" aria-label="Sommaire">
+  <a href="#vue">Vue d'ensemble</a><a href="#modernite">Modernité</a><a href="#descartes">Descartes</a><a href="#hume">Hume</a><a href="#nagel1">Nagel : corps-esprit</a><a href="#dawkins">Dawkins</a><a href="#harari">Harari</a><a href="#morin">Morin</a><a href="#huston">Huston</a><a href="#nagel2">Nagel : liberté</a><a href="#synthese">Synthèse</a><a href="#lexique">Lexique</a>
+</nav>
+
+<!-- ============ VUE D'ENSEMBLE ============ -->
+<section class="sec" id="vue">
+<h2>Vue d'ensemble</h2>
+<p class="who">Commence ici : c'est la carte de tout le cours.</p>
+
+<div class="box simple"><span class="t">L'idée du cours</span>
+Tout le cours pose une seule grande question : <strong>qu'est-ce qu'un être humain ?</strong> Chaque auteur donne sa propre réponse. À l'examen, tu dois connaître chaque réponse et savoir les comparer.</div>
+
+<figure class="sch">
+<figcaption>Ligne du temps<small>Glisse vers la droite pour voir la suite.</small></figcaption>
+<div class="time">
+  <div><b>XVI<sup>e</sup> siècle</b>La Modernité</div>
+  <div><b>1637</b>Descartes</div>
+  <div><b>1739–1748</b>Hume</div>
+  <div><b>1973</b>Morin</div>
+  <div><b>1976</b>Dawkins</div>
+  <div><b>1987</b>Nagel</div>
+  <div><b>2008</b>Huston</div>
+  <div><b>2015</b>Harari</div>
+</div>
+</figure>
+
+<figure class="sch">
+<figcaption>Réseau de concepts : les 6 grandes questions du cours<small>Au centre, la question. En couleur, les 6 thèmes. Dans les boîtes, la réponse de chaque auteur. Ligne pointillée = lien entre deux auteurs. Glisse pour tout voir.</small></figcaption>
+<div class="mapwrap"><svg viewBox="0 0 1180 880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Réseau de concepts : six grandes questions du cours reliées aux réponses de chaque auteur" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<line class="m-e" x1="580" y1="430" x2="300" y2="230" stroke-width="2.5"/>
+<line class="m-e" x1="580" y1="430" x2="840" y2="230" stroke-width="2.5"/>
+<line class="m-e" x1="580" y1="430" x2="880" y2="430" stroke-width="2.5"/>
+<line class="m-e" x1="580" y1="430" x2="820" y2="630" stroke-width="2.5"/>
+<line class="m-e" x1="580" y1="430" x2="300" y2="630" stroke-width="2.5"/>
+<line class="m-e" x1="580" y1="430" x2="200" y2="430" stroke-width="2.5"/>
+<line class="m-e" x1="300" y1="230" x2="125" y2="90"/>
+<line class="m-e" x1="300" y1="230" x2="440" y2="90"/>
+<line class="m-e" x1="840" y1="230" x2="690" y2="80"/>
+<line class="m-e" x1="840" y1="230" x2="990" y2="80"/>
+<line class="m-e" x1="840" y1="230" x2="1065" y2="220"/>
+<line class="m-e" x1="880" y1="430" x2="1065" y2="340"/>
+<line class="m-e" x1="880" y1="430" x2="1065" y2="520"/>
+<line class="m-e" x1="820" y1="630" x2="1065" y2="700"/>
+<line class="m-e" x1="820" y1="630" x2="840" y2="790"/>
+<line class="m-e" x1="300" y1="630" x2="125" y2="740"/>
+<line class="m-e" x1="300" y1="630" x2="420" y2="820"/>
+<line class="m-e" x1="300" y1="630" x2="600" y2="730"/>
+<line class="m-e" x1="200" y1="430" x2="120" y2="320"/>
+<line class="m-e" x1="200" y1="430" x2="120" y2="540"/>
+<line class="m-e m-d" x1="125" y1="90" x2="440" y2="90"/>
+<line class="m-e m-d" x1="690" y1="80" x2="990" y2="80"/>
+<line class="m-e m-d" x1="990" y1="80" x2="1065" y2="220"/>
+<line class="m-e m-d" x1="1065" y1="340" x2="1065" y2="520"/>
+<line class="m-e m-d" x1="1065" y1="700" x2="840" y2="790"/>
+<line class="m-e m-d" x1="125" y1="740" x2="420" y2="820"/>
+<g class="m-c"><rect x="475" y="398" width="210" height="64" rx="32"/><text x="580" y="427" text-anchor="middle" font-size="17" font-weight="700">L'ÊTRE HUMAIN</text><text x="580" y="447" text-anchor="middle" font-size="12.5">qu'est-ce que c'est ?</text></g>
+<g><rect x="195.0" y="206.0" width="210" height="48" rx="24.0" fill="#2f6fb3"/><text x="300" y="235" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">D&#x27;où vient le savoir ?</text></g>
+<g><rect x="735.0" y="206.0" width="210" height="48" rx="24.0" fill="#7d4bb5"/><text x="840" y="235" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Le « moi », c&#x27;est quoi ?</text></g>
+<g><rect x="775.0" y="406.0" width="210" height="48" rx="24.0" fill="#1b7f68"/><text x="880" y="435" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Corps et esprit</text></g>
+<g><rect x="715.0" y="606.0" width="210" height="48" rx="24.0" fill="#b85c1e"/><text x="820" y="635" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Gènes ou culture ?</text></g>
+<g><rect x="195.0" y="606.0" width="210" height="48" rx="24.0" fill="#b0305f"/><text x="300" y="635" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Raison ou imaginaire ?</text></g>
+<g><rect x="95.0" y="406.0" width="210" height="48" rx="24.0" fill="#5f6f1a"/><text x="200" y="435" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Sommes-nous libres ?</text></g>
+<g class="m-a"><rect x="20.0" y="63.0" width="210" height="54" rx="10" stroke="#2f6fb3"/><text x="125" y="86" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="125" y="105" text-anchor="middle" font-size="13">par la raison seule</text></g>
+<g class="m-a"><rect x="335.0" y="63.0" width="210" height="54" rx="10" stroke="#2f6fb3"/><text x="440" y="86" text-anchor="middle" font-size="14" font-weight="700">Hume</text><text x="440" y="105" text-anchor="middle" font-size="13">par les sens, l&#x27;expérience</text></g>
+<g class="m-a"><rect x="585.0" y="53.0" width="210" height="54" rx="10" stroke="#7d4bb5"/><text x="690" y="76" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="690" y="95" text-anchor="middle" font-size="13">une âme fixe qui pense</text></g>
+<g class="m-a"><rect x="885.0" y="53.0" width="210" height="54" rx="10" stroke="#7d4bb5"/><text x="990" y="76" text-anchor="middle" font-size="14" font-weight="700">Hume</text><text x="990" y="95" text-anchor="middle" font-size="13">un flux de perceptions</text></g>
+<g class="m-a"><rect x="960.0" y="193.0" width="210" height="54" rx="10" stroke="#7d4bb5"/><text x="1065" y="216" text-anchor="middle" font-size="14" font-weight="700">Huston</text><text x="1065" y="235" text-anchor="middle" font-size="13">une fiction qu&#x27;on raconte</text></g>
+<g class="m-a"><rect x="960.0" y="313.0" width="210" height="54" rx="10" stroke="#1b7f68"/><text x="1065" y="336" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="1065" y="355" text-anchor="middle" font-size="13">âme + corps séparés</text></g>
+<g class="m-a"><rect x="960.0" y="493.0" width="210" height="54" rx="10" stroke="#1b7f68"/><text x="1065" y="516" text-anchor="middle" font-size="14" font-weight="700">Nagel</text><text x="1065" y="535" text-anchor="middle" font-size="13">1 cerveau, 2 aspects</text></g>
+<g class="m-a"><rect x="960.0" y="673.0" width="210" height="54" rx="10" stroke="#b85c1e"/><text x="1065" y="696" text-anchor="middle" font-size="14" font-weight="700">Dawkins</text><text x="1065" y="715" text-anchor="middle" font-size="13">des machines à gènes</text></g>
+<g class="m-a"><rect x="735.0" y="763.0" width="210" height="54" rx="10" stroke="#b85c1e"/><text x="840" y="786" text-anchor="middle" font-size="14" font-weight="700">Harari</text><text x="840" y="805" text-anchor="middle" font-size="13">la culture contourne l&#x27;ADN</text></g>
+<g class="m-a"><rect x="20.0" y="713.0" width="210" height="54" rx="10" stroke="#b0305f"/><text x="125" y="736" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="125" y="755" text-anchor="middle" font-size="13">la raison avant tout</text></g>
+<g class="m-a"><rect x="315.0" y="793.0" width="210" height="54" rx="10" stroke="#b0305f"/><text x="420" y="816" text-anchor="middle" font-size="14" font-weight="700">Morin</text><text x="420" y="835" text-anchor="middle" font-size="13">raison + folie mêlées</text></g>
+<g class="m-a"><rect x="495.0" y="703.0" width="210" height="54" rx="10" stroke="#b0305f"/><text x="600" y="726" text-anchor="middle" font-size="14" font-weight="700">Harari + Huston</text><text x="600" y="745" text-anchor="middle" font-size="13">on vit de fictions</text></g>
+<g class="m-a"><rect x="15.0" y="293.0" width="210" height="54" rx="10" stroke="#5f6f1a"/><text x="120" y="316" text-anchor="middle" font-size="14" font-weight="700">Nagel</text><text x="120" y="335" text-anchor="middle" font-size="13">impasse, pas de réponse</text></g>
+<g class="m-a"><rect x="15.0" y="513.0" width="210" height="54" rx="10" stroke="#5f6f1a"/><text x="120" y="536" text-anchor="middle" font-size="14" font-weight="700">Dawkins</text><text x="120" y="555" text-anchor="middle" font-size="13">on peut résister aux gènes</text></g>
+<g class="m-l"><rect x="242" y="79" width="80" height="22" rx="6"/><text x="282" y="94" text-anchor="middle" font-size="12.5">s&#x27;opposent</text></g>
+<g class="m-l"><rect x="800" y="69" width="80" height="22" rx="6"/><text x="840" y="84" text-anchor="middle" font-size="12.5">s&#x27;opposent</text></g>
+<g class="m-l"><rect x="994" y="139" width="67" height="22" rx="6"/><text x="1028" y="154" text-anchor="middle" font-size="12.5">d&#x27;accord</text></g>
+<g class="m-l"><rect x="1002" y="419" width="126" height="22" rx="6"/><text x="1065" y="434" text-anchor="middle" font-size="12.5">Nagel le critique</text></g>
+<g class="m-l"><rect x="903" y="734" width="100" height="22" rx="6"/><text x="952" y="749" text-anchor="middle" font-size="12.5">se rejoignent</text></g>
+<g class="m-l"><rect x="239" y="769" width="67" height="22" rx="6"/><text x="272" y="784" text-anchor="middle" font-size="12.5">s&#x27;oppose</text></g>
+</svg></div>
+</figure>
+
+<figure class="sch">
+<figcaption>Chaque auteur en une phrase</figcaption>
+<div class="scroll"><table class="cmp">
+<tr><th>Auteur</th><th>Son idée, version courte</th></tr>
+<tr><td>Descartes</td><td>« Je pense, donc je suis. » L'humain est une âme qui raisonne, séparée de son corps.</td></tr>
+<tr><td>Hume</td><td>Tout ce qu'on sait vient des sens. Le « moi » n'est qu'une suite de perceptions.</td></tr>
+<tr><td>Nagel (corps-esprit)</td><td>Le cerveau a deux faces : une qu'on voit du dehors, une qu'on vit du dedans.</td></tr>
+<tr><td>Dawkins</td><td>Nos corps sont des machines construites par nos gènes… mais on peut leur désobéir.</td></tr>
+<tr><td>Harari</td><td>Sapiens domine parce qu'il croit, en groupe, à des histoires inventées.</td></tr>
+<tr><td>Morin</td><td>L'humain est à la fois sage et fou, et les deux sont inséparables.</td></tr>
+<tr><td>Huston</td><td>On a besoin d'histoires pour vivre. Même notre « moi » est une histoire.</td></tr>
+<tr><td>Nagel (liberté)</td><td>On ne sait pas si on choisit vraiment : c'est une impasse.</td></tr>
+</table></div>
+</figure>
+</section>
+
+<!-- ============ MODERNITÉ ============ -->
+<section class="sec" id="modernite">
+<h2>0. La Modernité</h2>
+<p class="who">Le contexte : ce qui change au XVI<sup>e</sup> siècle, juste avant Descartes.</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+Avant, on cherchait la vérité dans la religion. Avec la Modernité, on se met à la chercher avec <strong>la raison humaine et la science</strong>.</div>
+
+<figure class="sch">
+<figcaption>Schéma : le grand changement</figcaption>
+<div class="flow">
+  <div class="step"><strong>AVANT : le Moyen Âge → vision théocentrique</strong>
+    <ul><li>Dieu et l'Église sont au centre de tout.</li><li>La vérité est dans la Bible.</li><li>Les rois règnent « par droit divin ».</li><li>La religion passe avant la science.</li></ul></div>
+  <div class="arr">3 déclencheurs</div>
+  <div class="trio">
+    <div class="cell a"><h4>1. La science moderne</h4>Copernic et Galilée : la Terre tourne autour du Soleil.</div>
+    <div class="cell a"><h4>2. L'imprimerie</h4>Gutenberg, 1454 : les livres et les idées circulent.</div>
+    <div class="cell a"><h4>3. La Réforme protestante</h4>Martin Luther, 1517 : il conteste l'autorité de l'Église.</div>
+  </div>
+  <div class="arr">ce qui donne</div>
+  <div class="step end"><strong>APRÈS : la Modernité → vision anthropocentrique</strong>
+    <ul><li>L'être humain et sa raison sont au centre.</li><li><strong>Individualisme</strong> : chacun pense par lui-même.</li><li><strong>Idéologie du progrès</strong> : on croit que la science et la technologie vont toujours améliorer la vie.</li></ul></div>
+</div>
+</figure>
+
+<div class="box key"><span class="t">Truc pour retenir</span>
+<strong>Théo</strong> = Dieu (comme « théologie »). <strong>Anthropo</strong> = humain (comme « anthropologie »). Le mot te dit qui est au centre.</div>
+
+<div class="box key"><span class="t">Le lien avec Descartes</span>
+En 1633, l'Église condamne Galilée. Descartes a peur : il ne publie pas son livre de physique. À la place, il publie en 1637 le <em>Discours de la méthode</em>, écrit comme un récit personnel (c'est moins risqué).</div>
+<button class="ghost test" data-s="0" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ DESCARTES ============ -->
+<section class="sec" id="descartes">
+<h2>1. René Descartes</h2>
+<p class="who">1596-1650 · <em>Discours de la méthode</em> (1637) · Rationalisme et dualisme</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+Descartes veut être sûr à 100 %. Il jette tout ce qui est douteux, repart de zéro et reconstruit son savoir avec un seul outil : <strong>sa raison</strong>.</div>
+
+<h3>Parties 1 et 2 : la raison et la méthode</h3>
+<ul>
+  <li><strong>Le « bon sens » = la raison.</strong> C'est la capacité de distinguer le vrai du faux. Tout le monde l'a également. C'est ce qui nous distingue des animaux.</li>
+  <li><strong>Alors pourquoi on n'est pas d'accord ?</strong> Pas parce que certains sont plus intelligents, mais parce qu'on n'utilise pas la même <strong>méthode</strong>. Avoir un bon esprit ne suffit pas : il faut bien s'en servir.</li>
+  <li><strong>Déçu par l'école.</strong> En philosophie, tout est discuté, rien n'est sûr. Seules les mathématiques lui plaisent, parce qu'elles sont certaines.</li>
+  <li><strong>Le « grand livre du monde ».</strong> Il voyage. Il voit que chaque pays a ses habitudes, donc il apprend à se méfier de la coutume.</li>
+  <li><strong>L'architecte.</strong> Une maison faite par un seul architecte est plus solide qu'une vieille ville rafistolée par plein de gens. Donc : il efface ses vieilles opinions (table rase) et reconstruit tout lui-même.</li>
+</ul>
+
+<figure class="sch">
+<figcaption>Schéma : les 4 règles de la méthode<small>Exemple : un gros problème de maths.</small></figcaption>
+<div class="flow">
+  <div class="step"><span class="n">1</span><strong>L'évidence</strong> : n'accepte que ce qui est clair et sûr. Pas de précipitation, pas de préjugés.<small>Tu ne pars pas d'une formule dont tu n'es pas certain.</small></div>
+  <div class="arr"></div>
+  <div class="step"><span class="n">2</span><strong>L'analyse</strong> : coupe le gros problème en petits morceaux.<small>Tu sépares le problème en étapes a), b), c).</small></div>
+  <div class="arr"></div>
+  <div class="step"><span class="n">3</span><strong>La synthèse (l'ordre)</strong> : commence par le plus simple, monte vers le plus compliqué.<small>Tu fais d'abord les calculs faciles.</small></div>
+  <div class="arr"></div>
+  <div class="step"><span class="n">4</span><strong>Le dénombrement</strong> : revérifie tout pour ne rien oublier.<small>Tu relis ta démarche du début à la fin.</small></div>
+</div>
+<p class="hint">Truc : <strong>É-A-S-D</strong> → « <strong>E</strong>lle <strong>A</strong> <strong>S</strong>on <strong>D</strong>iplôme » (Évidence, Analyse, Synthèse, Dénombrement).</p>
+</figure>
+
+<h3>Partie 3 : la morale par provision</h3>
+<div class="box simple"><span class="t">En mots simples</span>
+Descartes doute de tout, mais il doit continuer à vivre en attendant. Il se donne donc des règles <strong>temporaires</strong>. C'est comme dormir dans une tente pendant qu'on construit sa maison.</div>
+<figure class="sch">
+<figcaption>Schéma : les 3 maximes (+ 1)</figcaption>
+<div class="trio">
+  <div class="cell"><h4>Maxime 1 : suivre</h4>Obéir aux lois, aux coutumes et à la religion de son pays. Choisir les opinions modérées, pas les extrêmes.</div>
+  <div class="cell"><h4>Maxime 2 : tenir bon</h4>Être ferme dans ses décisions. <small>Image : perdu en forêt, mieux vaut marcher tout droit que tourner en rond.</small></div>
+  <div class="cell"><h4>Maxime 3 : se changer soi</h4>Changer ses désirs plutôt que le monde. Seules nos pensées dépendent de nous. <small>Influence des stoïciens.</small></div>
+</div>
+<p class="hint">+ Une 4<sup>e</sup> règle de vie : consacrer sa vie à cultiver sa raison et à chercher la vérité.</p>
+</figure>
+
+<h3>Partie 4 : le doute, le Cogito et Dieu</h3>
+<figure class="sch">
+<figcaption>Schéma : le chemin de Descartes, étape par étape<small>C'est LE raisonnement à connaître par cœur.</small></figcaption>
+<div class="flow">
+  <div class="step stop"><span class="n">1</span><strong>Je doute de tout.</strong>
+    <ul><li>Mes sens me trompent parfois (illusions d'optique).</li><li>Mes raisonnements peuvent contenir des erreurs.</li><li>Je ne peux pas prouver que je ne rêve pas.</li></ul></div>
+  <div class="arr">mais…</div>
+  <div class="step"><span class="n">2</span><strong>Si je doute, c'est que je pense. Si je pense, c'est que j'existe.</strong><br>« Je pense, donc je suis » : c'est le <strong>Cogito</strong>, la première vérité certaine.</div>
+  <div class="arr">donc</div>
+  <div class="step"><span class="n">3</span><strong>Je suis une chose qui pense : une âme.</strong><br>Je peux imaginer ne pas avoir de corps, mais pas ne pas penser. L'âme est donc séparée du corps.</div>
+  <div class="arr">ensuite</div>
+  <div class="step"><span class="n">4</span><strong>Dieu existe.</strong><br>Je doute, donc je suis imparfait. Pourtant j'ai l'idée de « parfait ». Un être imparfait ne peut pas l'inventer seul : c'est un être parfait (Dieu) qui l'a mise en moi.</div>
+  <div class="arr">donc</div>
+  <div class="step"><span class="n">5</span><strong>Je peux faire confiance à ma raison.</strong><br>Dieu est parfait, donc il ne trompe pas. Il garantit que mes idées <strong>claires et distinctes</strong> sont vraies.</div>
+  <div class="arr">résultat</div>
+  <div class="step end"><span class="n">6</span><strong>Je peux bâtir la science</strong> sur des bases solides.</div>
+</div>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : le dualisme (l'humain = 2 choses séparées)</figcaption>
+<div class="duo">
+  <div class="cell a"><h4>L'âme (<em>res cogitans</em>)</h4><ul><li>Elle pense</li><li>Pas faite de matière</li><li>N'a besoin d'aucun lieu</li><li>Immortelle</li><li>C'est le vrai « moi »</li></ul></div>
+  <div class="cell"><h4>Le corps (<em>res extensa</em>)</h4><ul><li>Fait de matière</li><li>Fonctionne comme une machine</li><li>Suit les lois de la physique</li><li>Mortel</li></ul></div>
+</div>
+</figure>
+
+<h3>Parties 5 et 6 : l'animal-machine et le but de la science</h3>
+<p>Pour Descartes, la nature et les corps vivants sont des <strong>mécaniques</strong> (le cœur est une pompe). Comment savoir si on a devant soi un vrai humain, ou bien un robot ou un animal ? Il propose deux tests.</p>
+<figure class="sch">
+<figcaption>Schéma : les 2 tests de Descartes</figcaption>
+<div class="scroll"><table class="cmp wide">
+<tr><th>Test</th><th>L'humain</th><th>L'animal ou la machine</th></tr>
+<tr><td>1. Le vrai langage</td><td>Invente ses phrases pour répondre au sens de ce qu'on lui dit.</td><td>Répète des mots (le perroquet), sans comprendre.</td></tr>
+<tr><td>2. La raison, « instrument universel »</td><td>S'adapte à toutes les situations nouvelles.</td><td>Agit seulement selon ses pièces ou ses organes (réflexes).</td></tr>
+</table></div>
+<p class="hint">Conclusion de Descartes : les animaux n'ont pas d'âme pensante. L'âme humaine, elle, ne dépend pas du corps : elle est immortelle.</p>
+</figure>
+
+<div class="box trap"><span class="t">Critiques modernes</span>
+Des études montrent que des animaux pensent : le corbeau fabrique des outils, le chimpanzé devine ce que l'autre pense, la pie se reconnaît dans un miroir. Fait intéressant : les deux tests servent encore aujourd'hui à évaluer l'intelligence artificielle.</div>
+
+<div class="box key"><span class="t">Le but de la science (partie 6)</span>
+<ul><li>Remplacer la philosophie théorique et inutile des écoles par une philosophie <strong>pratique</strong>.</li>
+<li>Connaître la nature pour nous rendre « comme maîtres et possesseurs de la nature ».</li>
+<li>Objectif principal : la <strong>médecine</strong> (la santé est le premier bien de la vie).</li>
+<li>Critique actuelle : voir la nature comme une chose à dominer a contribué à la crise écologique.</li></ul></div>
+
+<div class="box trap"><span class="t">Pièges à éviter</span>
+<ul><li>« Bon sens » ne veut pas dire « gros bon sens » : ça veut dire <strong>la raison</strong>.</li>
+<li>Descartes ne doute pas pour le plaisir : il doute pour <strong>trouver une certitude</strong>.</li>
+<li>La morale par provision est <strong>temporaire</strong>, pas définitive.</li></ul></div>
+<button class="ghost test" data-s="1" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ HUME ============ -->
+<section class="sec" id="hume">
+<h2>2. David Hume</h2>
+<p class="who">1711-1776 · <em>Enquête sur l'entendement humain</em> (1748) et <em>Traité de la nature humaine</em> (1739) · Empirisme et scepticisme</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+Pour Hume, tout ce qu'il y a dans ta tête est d'abord passé par <strong>tes sens</strong>. Personne ne naît avec des idées déjà toutes faites. C'est le contraire de Descartes.</div>
+
+<figure class="sch">
+<figcaption>Schéma : impression → idée</figcaption>
+<div class="eq">
+  <div class="cell a"><h4>L'IMPRESSION</h4>Ce que tu ressens sur le coup. Fort et vif.<small>Tu te brûles la main : ça fait très mal.</small></div>
+  <div class="op to"></div>
+  <div class="cell"><h4>L'IDÉE</h4>La copie affaiblie de l'impression. Pâle et faible.<small>Tu te souviens de la brûlure : tu n'as plus mal.</small></div>
+</div>
+<p class="hint">La pensée la plus vive reste toujours plus faible que la sensation la plus faible.</p>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : l'imagination ne crée rien, elle mélange</figcaption>
+<div class="eq">
+  <div class="cell">or <small>(déjà vu)</small></div><div class="op">+</div><div class="cell">montagne <small>(déjà vue)</small></div><div class="op">=</div><div class="cell g"><strong>montagne d'or</strong></div>
+</div>
+<div class="eq" style="margin-top:22px">
+  <div class="cell">bonté, sagesse humaines <small>(déjà vues)</small></div><div class="op">×</div><div class="cell">l'infini <small>(on agrandit)</small></div><div class="op">=</div><div class="cell g"><strong>idée de Dieu</strong></div>
+</div>
+<p class="hint">L'esprit peut mélanger, déplacer, agrandir ou diminuer ce que les sens lui ont donné. Rien de plus.</p>
+</figure>
+
+<div class="box key"><span class="t">Les preuves de Hume</span>
+<ul><li><strong>L'aveugle de naissance</strong> n'a aucune idée des couleurs. <strong>Le sourd</strong> n'a aucune idée des sons. Pas d'impression = pas d'idée.</li>
+<li><strong>Petite exception</strong> : quelqu'un qui a vu toutes les nuances de bleu sauf une pourrait imaginer celle qui manque. Hume dit que c'est trop rare pour changer la règle.</li>
+<li><strong>Conséquence</strong> : si un mot (comme « âme » ou « moi ») ne correspond à aucune impression, c'est un mot <strong>vide de sens</strong>.</li></ul></div>
+
+<h3>Le « moi » n'existe pas</h3>
+<p>Descartes disait : je suis une âme fixe, toujours la même. Hume répond : cherche en toi. Tu ne trouves jamais « toi », seulement une sensation, puis une autre, puis une autre.</p>
+<figure class="sch">
+<figcaption>Schéma : le « moi » selon Hume<small>L'esprit est comme un théâtre (ou un film) où tout défile.</small></figcaption>
+<div class="film"><span>joie</span><span class="go">→</span><span>froid</span><span class="go">→</span><span>faim</span><span class="go">→</span><span>colère</span><span class="go">→</span><span>fatigue</span><span class="go">→</span><span>…</span></div>
+<div class="flow" style="margin-top:8px">
+  <div class="arr">la mémoire relie ces perceptions par deux liens</div>
+  <div class="duo">
+    <div class="cell"><h4>1. La ressemblance</h4>Le souvenir ressemble à ce que j'ai vécu.</div>
+    <div class="cell"><h4>2. La causalité</h4>Une pensée en entraîne une autre.</div>
+  </div>
+  <div class="arr">ce qui produit</div>
+  <div class="step stop"><strong>L'illusion d'un « moi » qui reste le même.</strong> C'est une fiction fabriquée par la mémoire et l'imagination.</div>
+</div>
+<p class="hint">Image de la république : les citoyens changent sans arrêt, mais on dit que c'est toujours le même pays. Pareil pour nos perceptions.</p>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : Descartes contre Hume</figcaption>
+<div class="scroll"><table class="cmp wide">
+<tr><th></th><th>Descartes (rationaliste)</th><th>Hume (empiriste)</th></tr>
+<tr><td>D'où vient le savoir ?</td><td>De la raison et des idées innées (ex. Dieu).</td><td>Seulement des sens et de l'expérience.</td></tr>
+<tr><td>Les sens ?</td><td>Trompeurs, il faut s'en méfier.</td><td>La source la plus vive et la plus sûre.</td></tr>
+<tr><td>L'idée de Dieu ?</td><td>Mise en nous par Dieu.</td><td>Nos qualités humaines agrandies.</td></tr>
+<tr><td>Le « moi » ?</td><td>Une âme fixe, solide, immortelle.</td><td>Un flux de perceptions ; le moi fixe est une illusion.</td></tr>
+</table></div>
+</figure>
+<button class="ghost test" data-s="2" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ NAGEL 1 ============ -->
+<section class="sec" id="nagel1">
+<h2>3. Thomas Nagel : le problème corps-esprit</h2>
+<p class="who">Né en 1937 · <em>Qu'est-ce que tout cela veut dire ?</em> (1987), chapitre 4</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+On sait que la conscience dépend du cerveau (se cogner l'orteil fait mal, l'alcool change nos pensées). La question : est-ce que l'esprit <strong>est</strong> le cerveau, ou est-ce autre chose ?</div>
+
+<div class="box key"><span class="t">L'exemple du chocolat</span>
+Tu manges du chocolat. Un scientifique ouvre ton crâne. Il voit une masse grise et des signaux électriques… mais il ne trouvera jamais <strong>le goût du chocolat</strong>. On peut ouvrir une tête, pas un esprit.</div>
+
+<figure class="sch">
+<figcaption>Schéma : les 3 théories</figcaption>
+<div class="trio">
+  <div class="cell"><h4>1. Le dualisme</h4>
+    <div class="mini"><span class="pill">corps</span>⇄<span class="pill">âme</span></div>
+    L'humain = un corps <strong>+</strong> une âme séparée. C'est Descartes.
+    <small>Problème : ça semble dépassé et peu scientifique. Tout dans l'univers est fait de matière.</small></div>
+  <div class="cell"><h4>2. Le physicalisme</h4>
+    <div class="mini"><span class="pill">cerveau = tout</span></div>
+    L'humain n'est que de la matière. Une pensée = de la chimie dans le cerveau.
+    <small>Problème : on peut décomposer l'eau en H<sub>2</sub>O, mais pas « ce que ça fait » de goûter l'eau.</small></div>
+  <div class="cell g"><h4>3. Le double aspect ✓</h4>
+    <div class="mini"><span class="pill split"><i>dehors</i><i>dedans</i></span></div>
+    Un seul cerveau, avec deux faces inséparables. C'est la piste que Nagel préfère.
+    <small>Dehors : neurones, électricité (visible par tous). Dedans : goût, douleur, pensée (vécu par la personne).</small></div>
+</div>
+</figure>
+
+<div class="box key"><span class="t">Conclusion de Nagel</span>
+Il y a deux réalités : la réalité <strong>physique</strong> (observable de l'extérieur) et la réalité <strong>mentale</strong> (vécue de l'intérieur, même par les animaux). La science a avancé en laissant l'esprit de côté. Une théorie purement physique ne pourra donc probablement jamais tout expliquer.</div>
+
+<div class="box trap"><span class="t">Piège à éviter</span>
+Le double aspect n'est <strong>pas</strong> le dualisme. Dualisme = 2 choses. Double aspect = 1 seule chose vue de 2 côtés (comme une pièce de monnaie : pile et face).</div>
+<button class="ghost test" data-s="3" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ DAWKINS ============ -->
+<section class="sec" id="dawkins">
+<h2>4. Richard Dawkins</h2>
+<p class="who">Né en 1941 · <em>Le gène égoïste</em> (1976), chapitres 1 et 2</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+On pense que les gènes servent à nous faire vivre. Dawkins dit l'inverse : <strong>c'est nous qui servons aux gènes</strong>. Notre corps est un véhicule qu'ils ont construit pour se copier. Il nous appelle des « machines à survie ».</div>
+
+<figure class="sch">
+<figcaption>Schéma : des premières molécules jusqu'à nous</figcaption>
+<div class="flow">
+  <div class="step"><span class="n">1</span><strong>La soupe originelle</strong> : les océans d'il y a 4 milliards d'années.</div>
+  <div class="arr">par hasard</div>
+  <div class="step"><span class="n">2</span><strong>Le réplicateur</strong> : une molécule capable de se copier elle-même (l'ancêtre de l'ADN).</div>
+  <div class="arr">les meilleurs ont 3 qualités</div>
+  <div class="trio">
+    <div class="cell a"><h4>Longévité</h4>Durer longtemps.</div>
+    <div class="cell a"><h4>Fécondité</h4>Se copier vite.</div>
+    <div class="cell a"><h4>Fidélité</h4>Se copier sans erreur. <small>Les rares erreurs permettent l'évolution.</small></div>
+  </div>
+  <div class="arr">les ressources manquent → compétition</div>
+  <div class="step"><span class="n">3</span><strong>Les réplicateurs se construisent des abris</strong> : d'abord des cellules, puis des corps complexes.</div>
+  <div class="arr">aujourd'hui</div>
+  <div class="step end"><span class="n">4</span>Les réplicateurs s'appellent <strong>les gènes</strong>. Les abris, c'est <strong>nous</strong> : humains, animaux, plantes.</div>
+</div>
+<p class="hint">Truc : <strong>L-F-F</strong> (Longévité, Fécondité, Fidélité).</p>
+</figure>
+
+<div class="box key"><span class="t">Égoïste et altruiste : attention au sens des mots</span>
+Dawkins ne parle pas de sentiments ni d'intentions. Il parle de <strong>comportements</strong>.
+<ul><li><strong>Altruiste</strong> : aider un autre à survivre en diminuant ses propres chances.</li>
+<li><strong>Égoïste</strong> : l'inverse.</li>
+<li><strong>Gène égoïste</strong> : un gène qui, mécaniquement, se copie le plus possible. Il ne « veut » rien.</li></ul></div>
+
+<figure class="sch">
+<figcaption>Schéma : pourquoi « le bien de l'espèce » est une idée fausse</figcaption>
+<div class="flow">
+  <div class="step">Un groupe où tout le monde se sacrifie pour les autres (des altruistes).</div>
+  <div class="arr">un seul tricheur égoïste apparaît</div>
+  <div class="step">Il profite des autres sans jamais se sacrifier.</div>
+  <div class="arr">donc</div>
+  <div class="step">Il survit mieux et a plus d'enfants… égoïstes comme lui.</div>
+  <div class="arr">conclusion</div>
+  <div class="step end">L'évolution ne travaille pas pour le groupe. Son unité réelle, c'est <strong>le gène</strong>.</div>
+</div>
+<p class="hint">Et la mère oiseau qui fait semblant d'être blessée pour éloigner le renard ? Elle protège ses poussins, donc les copies de ses propres gènes.</p>
+</figure>
+
+<div class="box key"><span class="t">L'exception humaine</span>
+L'humain est dominé par la <strong>culture</strong> et l'<strong>apprentissage</strong>. Il est la seule espèce capable de déjouer ses gènes et de choisir d'être vraiment altruiste.</div>
+
+<div class="box trap"><span class="t">Pièges à éviter</span>
+<ul><li>Dawkins <strong>décrit</strong> la nature. Il ne dit <strong>pas</strong> qu'on doit être égoïste.</li>
+<li>« Gène égoïste » ne veut pas dire « personne égoïste ».</li></ul></div>
+<button class="ghost test" data-s="4" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ HARARI ============ -->
+<section class="sec" id="harari">
+<h2>5. Yuval Noah Harari</h2>
+<p class="who">Né en 1976 · <em>Sapiens</em>, chapitre 2 : « L'Arbre de la connaissance »</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+Ce qui rend Sapiens si puissant, ce n'est pas sa force. C'est sa capacité à <strong>inventer des histoires et à y croire tous ensemble</strong>. Grâce à ça, des millions d'inconnus peuvent travailler ensemble.</div>
+
+<p>Il y a 100 000 ans, Sapiens n'était pas plus fort que Neandertal. Tout change il y a environ <strong>70 000 ans</strong> : c'est la <strong>Révolution cognitive</strong>. Des changements dans le cerveau lui donnent un langage très souple.</p>
+
+<figure class="sch">
+<figcaption>Schéma : les 3 fonctions du langage de Sapiens</figcaption>
+<div class="flow">
+  <div class="step"><span class="n">1</span><strong>Informer sur le monde.</strong><small>« Il y a un lion près de la rivière. »</small></div>
+  <div class="arr"></div>
+  <div class="step"><span class="n">2</span><strong>Le commérage</strong> : savoir qui est honnête et qui triche.<small>Permet des groupes soudés jusqu'à environ 150 personnes (le seuil de Dunbar).</small></div>
+  <div class="arr"></div>
+  <div class="step end"><span class="n">3</span><strong>La fiction</strong> : parler de choses qui n'existent pas. C'est le trait unique de l'humain.<small>Dieux, nations, lois, droits humains, argent, entreprises : en y croyant ensemble, on coopère à des millions.</small></div>
+</div>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : la double réalité</figcaption>
+<div class="duo">
+  <div class="cell"><h4>Réalité objective</h4>Elle existe même si personne n'y croit.<small>Rivières, arbres, lions.</small></div>
+  <div class="cell a"><h4>Réalité imaginaire</h4>Elle existe seulement parce que tout le monde y croit.<small>Argent, pays, entreprises.</small></div>
+</div>
+<p class="hint">Exemple de Peugeot : l'entreprise n'est ni ses voitures, ni ses usines, ni ses employés. C'est une « fiction juridique » créée par des mots et des lois. Aujourd'hui, la survie des forêts dépend de lois et d'entreprises : l'imaginaire est devenu très puissant.</p>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : « contourner le génome »</figcaption>
+<div class="duo">
+  <div class="cell"><h4>Les autres animaux sociaux</h4>Pour changer leur façon de vivre, il faut une mutation génétique.<small>Très, très lent.</small></div>
+  <div class="cell g"><h4>Sapiens</h4>Pour changer sa façon de vivre, il change d'histoire.<small>Quelques années suffisent, sans toucher à l'ADN.</small></div>
+</div>
+<p class="hint">Exemple : les prêtres catholiques choisissent le célibat par croyance, même si ça va contre l'instinct de se reproduire.</p>
+</figure>
+
+<div class="box key"><span class="t">Biologie et histoire</span>
+La <strong>biologie</strong> fixe le terrain de jeu (nos limites physiques). L'<strong>histoire et la culture</strong> inventent les règles du jeu.</div>
+
+<div class="box trap"><span class="t">Piège à éviter</span>
+« Fiction » ne veut pas dire « mensonge inutile ». Pour Harari, les fictions sont <strong>la force</strong> de l'humain.</div>
+<button class="ghost test" data-s="5" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ MORIN ============ -->
+<section class="sec" id="morin">
+<h2>6. Edgar Morin</h2>
+<p class="who">Né en 1921 · <em>Le paradigme perdu : la nature humaine</em> (1973), « Sapiens-demens »</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+On appelle l'humain <em>Homo sapiens</em> : « l'homme sage ». Morin dit que c'est seulement la moitié de la vérité. L'humain est aussi <em>demens</em> : fou, rêveur, excessif. Et sa folie va <strong>avec</strong> son intelligence.</div>
+
+<figure class="sch">
+<figcaption>Schéma : l'humain « fou-sage »</figcaption>
+<div class="eq">
+  <div class="cell a"><h4>SAPIENS (sage)</h4>Raison, logique, outils, travail.</div>
+  <div class="op">+</div>
+  <div class="cell r"><h4>DEMENS (fou)</h4>Imaginaire, mythes, erreurs, démesure.</div>
+  <div class="op">=</div>
+  <div class="cell g"><h4>L'ÊTRE HUMAIN</h4>Les deux visages en même temps, inséparables.</div>
+</div>
+</figure>
+
+<p>La vraie nouveauté de Sapiens, selon Morin, ne vient pas seulement de ses outils. Elle se voit dans son rapport à <strong>la mort</strong> et à <strong>l'art</strong>.</p>
+
+<figure class="sch">
+<figcaption>Schéma : ce que révèle la sépulture (enterrer ses morts)</figcaption>
+<div class="duo">
+  <div class="cell"><h4>Conscience objective</h4>L'humain <strong>sait</strong> que la mort est réelle et inévitable.</div>
+  <div class="cell r"><h4>Conscience subjective</h4>Il <strong>refuse</strong> de disparaître : il invente une vie après la mort (le « double », les rites).</div>
+</div>
+<div class="flow"><div class="arr">la tension entre les deux</div>
+<div class="step stop"><strong>La « brèche anthropologique »</strong> : le déchirement entre le réel (je vais mourir) et le désir (je veux être immortel).</div></div>
+<p class="hint">Déjà chez Neandertal : des morts enterrés avec des fleurs, de l'ocre ou des armes.</p>
+</figure>
+
+<div class="box key"><span class="t">Ce que révèle la peinture (ex. Lascaux)</span>
+<ul><li><strong>La magie du « double »</strong> : peindre un bison, c'est agir sur le vrai bison pour réussir la chasse.</li>
+<li><strong>La naissance de l'esthétique</strong> : le plaisir des formes, des couleurs, de la musique, de la danse.</li>
+<li><strong>« L'homme imaginant »</strong> : il invente des formes nouvelles.</li></ul></div>
+
+<figure class="sch">
+<figcaption>Schéma : l'erreur et l'ubris</figcaption>
+<div class="duo">
+  <div class="cell"><h4>L'erreur</h4>Les instincts contrôlent moins l'humain. Il flotte entre le réel et l'imaginaire, donc il se trompe beaucoup.</div>
+  <div class="cell r"><h4>L'ubris (la démesure)</h4>Des émotions sans limite : fous rires, larmes, ivresse, extase, rage, guerres.<small>L'animal, lui, n'est violent que pour se défendre ou manger.</small></div>
+</div>
+</figure>
+
+<div class="box key"><span class="t">Conclusion de Morin</span>
+Cette part de folie n'a pas nui à l'humanité. Elle est liée à son génie : nos grands progrès se sont faits à la fois grâce à nos délires, avec eux et malgré eux.</div>
+<button class="ghost test" data-s="6" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ HUSTON ============ -->
+<section class="sec" id="huston">
+<h2>7. Nancy Huston</h2>
+<p class="who">Née en 1953 · <em>L'Espèce fabulatrice</em> (2008), chapitres 1, 2, 5 et 6</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+L'humain est la seule espèce qui a <strong>besoin de se raconter des histoires</strong> pour vivre. « Fabuler » = inventer des histoires. Sans histoires, la vie n'aurait aucun sens pour nous.</div>
+
+<figure class="sch">
+<figcaption>Schéma : d'où vient le Sens (chapitre 1)</figcaption>
+<div class="flow">
+  <div class="step">L'univers n'a <strong>aucun sens</strong> par lui-même.</div>
+  <div class="arr">mais</div>
+  <div class="step">L'humain est le seul à savoir qu'il est né et qu'il va mourir.</div>
+  <div class="arr">donc</div>
+  <div class="step">Il voit sa vie comme un <strong>récit</strong> : un début, des péripéties, une fin.</div>
+  <div class="arr">donc</div>
+  <div class="step end">Il invente des histoires pour donner du <strong>Sens</strong> (avec un grand S) à sa vie.</div>
+</div>
+<p class="hint">Même la mémoire est une fiction : ton cerveau trie, oublie et arrange tes souvenirs, comme un romancier.</p>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : « Moi, je est une fiction » (chapitre 2)<small>L'exercice de la carte d'identité : enlève tout ce qui est inventé.</small></figcaption>
+<div class="scroll"><table class="cmp">
+<tr><th>Sur ta carte</th><th>D'où ça vient vraiment</th></tr>
+<tr><td>Ton prénom</td><td>Choisi par tes parents.</td></tr>
+<tr><td>Ton nom de famille</td><td>Une convention transmise.</td></tr>
+<tr><td>Ta date de naissance</td><td>Un calendrier qui compte à partir de Jésus.</td></tr>
+<tr><td>Ton pays, ta religion, ton métier</td><td>Des conventions de l'histoire et de la culture.</td></tr>
+</table></div>
+<p class="hint">Résultat : sans les fictions, le formulaire reste vide. On ne naît pas « soi », on le devient.</p>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : l'Arché-texte (chapitre 5)<small>L'histoire la plus ancienne de l'humanité : « nous » contre « eux ».</small></figcaption>
+<div class="duo">
+  <div class="cell g"><h4>Le bon côté</h4>Ça soude le groupe.</div>
+  <div class="cell r"><h4>Le mauvais côté</h4>Paranoïa, racisme, guerres.</div>
+</div>
+<div class="flow"><div class="arr">comment s'en libérer ?</div>
+<div class="step end">Découvrir d'autres cultures et <strong>lire des romans</strong>, qui nous mettent à la place des autres.</div></div>
+<p class="hint">Dès l'enfance, la famille et la culture gravent ces histoires en nous, comme des sillons sur un disque. Aujourd'hui, la pub, les médias et la politique utilisent ce réflexe : c'est le « storytelling ».</p>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : les deux vérités (chapitre 6)</figcaption>
+<div class="duo">
+  <div class="cell"><h4>Vérité objective</h4>La science. Elle explique <strong>comment</strong> le monde fonctionne.</div>
+  <div class="cell a"><h4>Vérité subjective</h4>Les mythes et les religions. Ils <strong>consolent</strong> face à la souffrance et à la mort.</div>
+</div>
+<p class="hint">Dieu ou l'au-delà n'existent peut-être pas dans la matière, mais ils existent dans les têtes et ont des effets réels : consolation, entraide, art… et aussi fanatisme. Croire à de l'irréel aide à supporter le réel.</p>
+</figure>
+<button class="ghost test" data-s="7" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ NAGEL 2 ============ -->
+<section class="sec" id="nagel2">
+<h2>8. Thomas Nagel : le libre-arbitre</h2>
+<p class="who"><em>Qu'est-ce que tout cela veut dire ?</em> (1987), chapitre 6</p>
+
+<div class="box simple"><span class="t">En mots simples</span>
+<strong>Libre-arbitre</strong> = le pouvoir de choisir par soi-même. La question : quand tu choisis, aurais-tu vraiment pu choisir autre chose ?</div>
+
+<div class="box key"><span class="t">L'exemple de la cafétéria</span>
+Tu prends un gâteau au chocolat au lieu d'une pêche. Le lendemain, tu te dis : « J'aurais pu prendre la pêche. » Est-ce vrai ? Ou ta décision était-elle déjà fixée d'avance ?</div>
+
+<div class="box key"><span class="t">Le déterminisme</span>
+Idée que tout ce qui arrive (y compris tes choix) est causé et rendu inévitable par ce qui s'est passé avant : tes désirs, ton caractère, les circonstances. Ton hésitation ne serait que le déroulement d'un résultat déjà décidé.</div>
+
+<figure class="sch">
+<figcaption>Schéma : l'impasse de Nagel</figcaption>
+<div class="flow">
+  <div class="step"><strong>Tout est-il déterminé d'avance ?</strong></div>
+  <div class="duo" style="margin-top:8px">
+    <div class="cell r"><h4>OUI (déterminisme)</h4>Mes choix étaient inévitables.<br>↓<br>Ce sont les circonstances d'avant qui sont responsables.<br>↓<br><strong>Je ne suis pas libre</strong> (une marionnette).</div>
+    <div class="cell r"><h4>NON (hasard pur)</h4>Mes actes arrivent sans cause, « comme ça ».<br>↓<br>Rien n'est responsable.<br>↓<br><strong>Ce n'est pas « moi » non plus</strong> qui décide.</div>
+  </div>
+  <div class="arr">dans les deux cas</div>
+  <div class="step stop"><strong>IMPASSE</strong> : aucune des deux réponses ne sauve la liberté.</div>
+</div>
+</figure>
+
+<div class="box key"><span class="t">La conséquence morale</span>
+Si un voleur ne pouvait pas faire autrement (à cause de son passé et de son caractère), peut-on vraiment le blâmer ? Le punir reviendrait à dresser un chien qui a mordu un tapis.</div>
+
+<div class="box key"><span class="t">Conclusion de Nagel</span>
+Il reste perplexe. Notre sentiment d'être libres est peut-être une illusion. Mais l'idée d'être une simple marionnette est très difficile à accepter.</div>
+
+<div class="box trap"><span class="t">Piège à éviter</span>
+Nagel ne dit <strong>pas</strong> « nous ne sommes pas libres ». Il dit qu'on est coincé : il ne tranche pas.</div>
+<button class="ghost test" data-s="8" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ SYNTHÈSE ============ -->
+<section class="sec" id="synthese">
+<h2>9. Synthèse : comparer les auteurs</h2>
+<p class="who">La partie la plus payante pour l'examen.</p>
+
+<figure class="sch">
+<figcaption>Tableau : qui dit quoi, thème par thème</figcaption>
+<div class="scroll"><table class="cmp">
+<tr><th>Thème</th><th>Les positions</th></tr>
+<tr><td>Le « moi »</td><td><strong>Descartes</strong> : une âme fixe et certaine (Cogito).<br><strong>Hume</strong> : une illusion créée par la mémoire.<br><strong>Huston</strong> : une fiction construite par les histoires et la culture. → Elle rejoint Hume.</td></tr>
+<tr><td>Corps, esprit, biologie</td><td><strong>Descartes</strong> : dualisme (âme séparée du corps-machine ; animaux sans pensée).<br><strong>Nagel</strong> : ni dualisme ni matière pure → double aspect.<br><strong>Dawkins</strong> : nous sommes des machines à survie, mais la culture permet de résister.</td></tr>
+<tr><td>Raison, folie, culture</td><td><strong>Descartes</strong> : l'humain, c'est d'abord la raison.<br><strong>Morin</strong> : l'humain est fou-sage. → Il s'oppose à Descartes.<br><strong>Harari et Huston</strong> : la force de l'humain, ce sont ses fictions.</td></tr>
+<tr><td>Liberté</td><td><strong>Dawkins et Nagel</strong> : si les gènes ou le passé décident de tout, l'humain devient un robot sans responsabilité.<br><strong>Harari et Dawkins</strong> (nuance) : la culture donne à l'humain une souplesse unique face aux instincts.</td></tr>
+</table></div>
+</figure>
+
+<figure class="sch">
+<figcaption>Schéma : qui s'oppose, qui se rejoint</figcaption>
+<div class="duo">
+  <div class="cell r"><h4>Ils s'opposent</h4><ul>
+    <li>Descartes ✕ Hume <small>raison contre sens ; âme fixe contre flux</small></li>
+    <li>Descartes ✕ Morin <small>raison pure contre fou-sage</small></li>
+    <li>Descartes ✕ Nagel <small>dualisme contre double aspect</small></li></ul></div>
+  <div class="cell g"><h4>Ils se rejoignent</h4><ul>
+    <li>Hume = Huston <small>le moi est une fiction</small></li>
+    <li>Harari = Huston <small>l'humain vit de fictions</small></li>
+    <li>Harari = Dawkins <small>la culture dépasse les gènes</small></li>
+    <li>Morin ≈ Harari, Huston <small>l'imaginaire fait partie de l'humain</small></li></ul></div>
+</div>
+</figure>
+
+<div class="box key"><span class="t">Méthode pour une question de comparaison</span>
+<ol style="margin:4px 0 0;padding-left:20px">
+<li><strong>Nomme le thème</strong> (ex. : le « moi »).</li>
+<li><strong>Donne la position de chaque auteur</strong> avec son mot-clé et un exemple (ex. : Hume → flux de perceptions → le théâtre).</li>
+<li><strong>Dis s'ils s'opposent ou se rejoignent, et pourquoi.</strong></li>
+</ol></div>
+
+<figure class="sch">
+<figcaption>Les exemples à associer au bon auteur</figcaption>
+<div class="scroll"><table class="cmp">
+<tr><th>Si tu vois…</th><th>Pense à…</th></tr>
+<tr><td>L'architecte, le voyageur en forêt, le perroquet</td><td>Descartes</td></tr>
+<tr><td>La montagne d'or, l'aveugle, le bleu manquant, le théâtre</td><td>Hume</td></tr>
+<tr><td>Le goût du chocolat, l'eau (H<sub>2</sub>O)</td><td>Nagel (corps-esprit)</td></tr>
+<tr><td>La soupe originelle, la mère oiseau et le renard</td><td>Dawkins</td></tr>
+<tr><td>Le lion près de la rivière, Peugeot, les prêtres, 150 personnes</td><td>Harari</td></tr>
+<tr><td>La sépulture, Lascaux, le bison peint</td><td>Morin</td></tr>
+<tr><td>La carte d'identité, le disque de cire, les romans</td><td>Huston</td></tr>
+<tr><td>Le gâteau et la pêche, le chien et le tapis</td><td>Nagel (liberté)</td></tr>
+</table></div>
+</figure>
+<button class="ghost test" data-s="9" type="button">Tester cette section</button>
+</section>
+
+<!-- ============ LEXIQUE ============ -->
+<section class="sec" id="lexique">
+<h2>Lexique : les mots difficiles</h2>
+<dl class="lex">
+<dt>Théocentrique</dt><dd>Qui met Dieu au centre de tout.</dd>
+<dt>Anthropocentrique</dt><dd>Qui met l'être humain au centre de tout.</dd>
+<dt>Rationalisme</dt><dd>Idée que le savoir vient d'abord de la raison (Descartes).</dd>
+<dt>Empirisme</dt><dd>Idée que le savoir vient d'abord des sens et de l'expérience (Hume).</dd>
+<dt>Scepticisme</dt><dd>Attitude de doute : on se méfie de ce qu'on ne peut pas vérifier.</dd>
+<dt>Idée innée</dt><dd>Idée qu'on aurait déjà en naissant, sans l'avoir apprise.</dd>
+<dt>Cogito</dt><dd>« Je pense » en latin. Le raisonnement « Je pense, donc je suis ».</dd>
+<dt>Dualisme</dt><dd>Idée que l'humain est fait de deux choses séparées : un corps et une âme.</dd>
+<dt>Physicalisme (ou matérialisme)</dt><dd>Idée que tout, même la pensée, n'est que de la matière.</dd>
+<dt>Double aspect</dt><dd>Un seul cerveau, avec une face physique et une face mentale.</dd>
+<dt>Réplicateur</dt><dd>Molécule capable de se copier elle-même. L'ancêtre des gènes.</dd>
+<dt>Altruisme</dt><dd>Chez Dawkins : aider un autre à survivre à ses propres dépens.</dd>
+<dt>Révolution cognitive</dt><dd>Changement dans le cerveau de Sapiens, il y a environ 70 000 ans, qui lui donne un langage très souple.</dd>
+<dt>Fiction</dt><dd>Chez Harari et Huston : une histoire inventée à laquelle on croit ensemble (argent, pays, religion).</dd>
+<dt>Ubris</dt><dd>La démesure : aller trop loin, sans limite.</dd>
+<dt>Arché-texte</dt><dd>Le plus vieux récit humain : « nous » contre « eux ».</dd>
+<dt>Déterminisme</dt><dd>Idée que tout est causé par ce qui s'est passé avant, y compris nos choix.</dd>
+<dt>Libre-arbitre</dt><dd>Le pouvoir de choisir vraiment par soi-même.</dd>
+</dl>
+<div class="row"><button class="primary" id="toQuiz" type="button">Passer au quiz complet</button></div>
+</section>
+</div>
+
+
+<div id="qz" hidden>
 <section id="start">
   <span class="tag">Philosophie · Cégep</span>
   <h1>340-102-MQ – L'être humain</h1>
@@ -110,7 +853,9 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:24px}
   </div>
 </section>
 
-<footer>Quiz de révision – 340-102-MQ L'être humain</footer>
+</div>
+
+<footer>Révision et quiz – 340-102-MQ L'être humain</footer>
 </main>
 
 <script>
@@ -333,6 +1078,18 @@ document.addEventListener("keydown",e=>{
 });
 
 refreshStart();
+
+// --- Onglets Révision / Quiz ---
+const panes={rev:$("rev"),qz:$("qz")};
+function tab(n){for(const k in panes){panes[k].hidden=k!==n;document.querySelector('.tab[data-t="'+k+'"]').setAttribute("aria-selected",k===n)}window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll(".test").forEach(b=>{
+  const s=+b.dataset.s,list=Q.map((_,i)=>i).filter(i=>Q[i][0]===s);
+  b.textContent="Tester cette section ("+list.length+" questions)";
+  b.onclick=()=>{tab("qz");begin(shuffle(list.slice()))};
+});
+const mw=document.querySelector(".mapwrap");mw.scrollLeft=(mw.scrollWidth-mw.clientWidth)/2;
+$("toQuiz").onclick=()=>{show("start");refreshStart();tab("qz")};
 </script>
 </body>
 </html>
