@@ -3,1093 +3,974 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Révision et quiz – 340-102-MQ L'être humain</title>
+<title>Espagnol I – Révision et examens de pratique</title>
 <style>
-:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2433;--muted:#667085;--line:#e3ddd0;--accent:#2f4b8f;--accent-ink:#fff;--ok:#1f7a4d;--okbg:#e4f4ea;--bad:#b3362b;--badbg:#fbe9e6}
-@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1a1f29;--ink:#e9ecf2;--muted:#9aa3b2;--line:#2b3240;--accent:#8fb0ff;--accent-ink:#10141c;--ok:#5fd39a;--okbg:#153325;--bad:#ff8f84;--badbg:#3a1c1a}}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2430;--mut:#667085;--line:#e2ddd3;--acc:#c2410c;--acc2:#9a3412;--ok:#15803d;--okbg:#e8f5ec;--warn:#a16207;--warnbg:#fdf5d8;--ko:#b91c1c;--kobg:#fdeaea}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1f232b;--ink:#eceef2;--mut:#9aa3b2;--line:#333a47;--acc:#fb923c;--acc2:#fdba74;--ok:#4ade80;--okbg:#14301f;--warn:#facc15;--warnbg:#33290a;--ko:#f87171;--kobg:#3a1717}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
-h1{font:700 1.7rem/1.2 Georgia,"Times New Roman",serif;margin:8px 0 4px}
-h2{font:700 1.25rem/1.35 Georgia,"Times New Roman",serif;margin:0 0 16px}
-h3{font-size:1rem;margin:24px 0 8px}
-.sub{color:var(--muted);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.chip small{opacity:.75;margin-left:4px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-label.opt{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.95rem}
-button.primary,button.ghost{font:inherit;font-weight:600;border-radius:10px;padding:12px 18px;cursor:pointer;min-height:46px}
-button.primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
-button.primary:disabled{opacity:.45;cursor:not-allowed}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.link{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;color:var(--muted);margin-bottom:8px}
-.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.answers{display:grid;gap:10px}
-.ans{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;cursor:pointer}
-.ans b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem}
-.ans:not(:disabled):hover{border-color:var(--accent)}
-.ans:disabled{cursor:default}
-.ans.ok{background:var(--okbg);border-color:var(--ok)}
-.ans.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
-.ans.bad{background:var(--badbg);border-color:var(--bad)}
-.ans.bad b{background:var(--bad);border-color:var(--bad);color:#fff}
-.fb{margin-top:16px;padding:14px;border-radius:12px;border:1px solid var(--line)}
-.fb strong{display:block;margin-bottom:4px}
-.fb.ok strong{color:var(--ok)}
-.fb.bad strong{color:var(--bad)}
-.score{font:700 3rem/1 Georgia,serif;margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-td{padding:8px 0;border-bottom:1px solid var(--line)}
-td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.miss{border-top:1px solid var(--line);padding:12px 0}
-.miss p{margin:0 0 4px}
-.miss .r{color:var(--ok);font-weight:600}
-.miss .e{color:var(--muted);font-size:.93rem}
-footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:24px}
-[hidden]{display:none!important}
-
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
-.tab{flex:1;font:inherit;font-weight:600;min-height:46px;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch}
-.toc a{flex:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.9rem;text-decoration:none}
-.sec{margin:34px 0;scroll-margin-top:78px}
-.sec>h2{font-size:1.5rem;margin:0 0 2px;padding-top:18px;border-top:2px solid var(--line)}
-.who{color:var(--muted);font-size:.9rem;margin:0 0 12px}
-.sec p{margin:10px 0}
-.box{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid var(--line);border-left-width:5px;background:var(--card)}
-.box .t{display:block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
-.box.simple{border-left-color:var(--accent)}.box.simple .t{color:var(--accent)}
-.box.key{border-left-color:var(--ok)}.box.key .t{color:var(--ok)}
-.box.trap{border-left-color:var(--bad)}.box.trap .t{color:var(--bad)}
-.box ul,.cell ul,.step ul{margin:4px 0 0;padding-left:20px}
-figure.sch{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-figure.sch figcaption{font-weight:700;margin-bottom:10px}
-figure.sch figcaption small{display:block;font-weight:400;color:var(--muted);font-size:.86rem}
-.flow{display:grid}
-.step,.cell{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
-.step .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:700;margin-right:6px}
-.step.end{border-color:var(--ok);background:var(--okbg)}
-.step.stop{border-color:var(--bad);background:var(--badbg)}
-.arr{text-align:center;color:var(--muted);line-height:1.7;font-size:.9rem}
-.arr::before{content:"↓ ";font-size:1.1rem}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:560px){.trio{grid-template-columns:1fr}}
-.cell h4{margin:0 0 4px;font-size:.95rem}
-.cell.a{border-color:var(--accent)}.cell.g{border-color:var(--ok)}.cell.r{border-color:var(--bad)}
-.cell small,.step small{color:var(--muted);display:block;margin-top:4px}
-.eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;justify-content:center}
-.eq .cell{flex:1 1 150px}
-.eq .op{align-self:center;font-weight:700;font-size:1.4rem;color:var(--muted)}
-.mini{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 8px;font-size:.85rem}
-.pill{border:1.5px solid var(--accent);border-radius:8px;padding:5px 9px;background:var(--card)}
-.pill.split{padding:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.pill.split i{font-style:normal;padding:5px 8px}
-.pill.split i+i{border-left:1.5px dashed var(--accent)}
-.film{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.film span{flex:none;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);font-size:.88rem}
-.film span.go{border:0;background:none;color:var(--muted);padding:8px 2px}
-.time{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.time div{flex:none;min-width:104px;border-top:3px solid var(--accent);padding-top:6px;font-size:.88rem}
-.time b{display:block}
-.mapwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.mapwrap svg{display:block;min-width:920px;width:100%;height:auto}
-.m-e{stroke:var(--muted);stroke-width:1.5}.m-d{stroke-dasharray:6 4}
-.m-a rect{fill:var(--bg);stroke-width:2}.m-a text{fill:var(--ink)}
-.m-l rect{fill:var(--card)}.m-l text{fill:var(--muted);font-style:italic}
-.m-c rect{fill:var(--ink)}.m-c text{fill:var(--bg)}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:70px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+header h1{font-size:18px;margin:0 auto 0 0}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){button.primary{color:#1a1206}}
+nav button.on,.modes button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){nav button.on,.modes button.on{color:#1a1206}}
+main{padding-top:20px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:24px;margin:8px 0 12px}h3{font-size:18px;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid .card{margin:0}
+.grid .card h3{margin-top:0}
+.mut{color:var(--mut);font-size:14px}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+select{width:auto;max-width:100%}
+textarea{min-height:220px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.prompt{font-size:20px;font-weight:600;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.ortho{display:block;background:var(--warnbg);color:var(--warn)}
+.fb.ko{display:block;background:var(--kobg);color:var(--ko)}
+.fb b,.fb .es{color:var(--ink)}
+.es{font-weight:600}
+.score{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
 .scroll{overflow-x:auto}
-table.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
-table.cmp.wide{min-width:470px}
-table.cmp th{text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--line);vertical-align:bottom}
-table.cmp td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-table.cmp td:last-child{text-align:left;white-space:normal;font-variant-numeric:normal}
-table.cmp td:first-child{font-weight:600}
-dl.lex{margin:0}
-dl.lex dt{font-weight:700;margin-top:10px}
-dl.lex dd{margin:0;color:var(--ink)}
-.test{margin-top:6px}
-.hint{color:var(--muted);font-size:.85rem;margin:6px 0 0}
-
-.eq .op.to::before{content:"→"}
-@media (max-width:560px){.eq{flex-direction:column}.eq .cell{flex:none}.eq .op{line-height:1}.eq .op.to::before{content:"↓"}}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0}
+details[open]{padding-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.opts button.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opts button.bad{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.flash{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none}
+.flash .fr{font-size:22px;font-weight:600}.flash .esb{font-size:24px;color:var(--acc);font-weight:700;margin-top:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.timer.low{color:var(--ko);border-color:var(--ko)}
+.exq{margin:14px 0}.exq label{display:block;font-weight:600;margin-bottom:4px}
+.res{border-left:4px solid var(--line);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 8px 8px 0}
+.res.ok{border-color:var(--ok)}.res.ortho{border-color:var(--warn)}.res.ko{border-color:var(--ko)}
+.big{font-size:34px;font-weight:800;color:var(--acc)}
+#chars{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:6}
+#chars button{min-width:40px;padding:6px 8px;font-size:18px}
+ul.chk{list-style:none;padding:0}ul.chk li{padding:3px 0}
+.consigne{background:var(--bg);border-radius:8px;padding:10px 14px}
 </style>
 </head>
 <body>
-<main>
-<div class="tabs" role="tablist">
-  <button class="tab" data-t="rev" role="tab" aria-selected="true" type="button">Révision</button>
-  <button class="tab" data-t="qz" role="tab" aria-selected="false" type="button">Quiz</button>
-</div>
-
-<div id="rev">
-<span class="tag">Philosophie · Cégep</span>
-<h1>340-102-MQ – L'être humain</h1>
-<p class="sub">Toute la matière expliquée simplement, avec un réseau de concepts et des schémas. Lis une fiche, regarde ses schémas, puis teste-toi.</p>
-
-<nav class="toc" aria-label="Sommaire">
-  <a href="#vue">Vue d'ensemble</a><a href="#modernite">Modernité</a><a href="#descartes">Descartes</a><a href="#hume">Hume</a><a href="#nagel1">Nagel : corps-esprit</a><a href="#dawkins">Dawkins</a><a href="#harari">Harari</a><a href="#morin">Morin</a><a href="#huston">Huston</a><a href="#nagel2">Nagel : liberté</a><a href="#synthese">Synthèse</a><a href="#lexique">Lexique</a>
+<header><div class="wrap">
+<h1>Espagnol I · Révision</h1>
+<nav>
+<button data-view="home" class="on">Accueil</button>
+<button data-view="rev">Révision</button>
+<button data-view="prat">Pratique</button>
+<button data-view="exam">Examens</button>
 </nav>
+</div></header>
 
-<!-- ============ VUE D'ENSEMBLE ============ -->
-<section class="sec" id="vue">
-<h2>Vue d'ensemble</h2>
-<p class="who">Commence ici : c'est la carte de tout le cours.</p>
+<main class="wrap">
 
-<div class="box simple"><span class="t">L'idée du cours</span>
-Tout le cours pose une seule grande question : <strong>qu'est-ce qu'un être humain ?</strong> Chaque auteur donne sa propre réponse. À l'examen, tu dois connaître chaque réponse et savoir les comparer.</div>
-
-<figure class="sch">
-<figcaption>Ligne du temps<small>Glisse vers la droite pour voir la suite.</small></figcaption>
-<div class="time">
-  <div><b>XVI<sup>e</sup> siècle</b>La Modernité</div>
-  <div><b>1637</b>Descartes</div>
-  <div><b>1739–1748</b>Hume</div>
-  <div><b>1973</b>Morin</div>
-  <div><b>1976</b>Dawkins</div>
-  <div><b>1987</b>Nagel</div>
-  <div><b>2008</b>Huston</div>
-  <div><b>2015</b>Harari</div>
+<section class="view on" id="v-home">
+<h2>Prépare tes deux examens d'espagnol</h2>
+<p>Ce site couvre la matière des deux examens finaux d'Espagnol élémentaire I : l'examen de <b>grammaire et vocabulaire</b> (20 phrases à traduire du français à l'espagnol) et l'examen d'<b>expression écrite</b> (une lettre de 60 à 100 mots).</p>
+<div class="grid">
+<div class="card"><h3>1. Révision</h3><p>Les fiches : pièges français → espagnol, conjugaison, ser / estar / hay / tener, gustar, l'heure, le restaurant, le quartier, la lettre.</p><button class="primary" data-go="rev">Ouvrir les fiches</button></div>
+<div class="card"><h3>2. Pratique</h3><p>Des exercices corrigés tout de suite : traduction par thème, conjugaison, choix multiples, cartes de vocabulaire, l'heure.</p><button class="primary" data-go="prat">S'exercer</button></div>
+<div class="card"><h3>3. Examens simulés</h3><p>Les deux examens dans les vraies conditions : minuterie, 20 phrases sur 40 points, lettre sur 20 points.</p><button class="primary" data-go="exam">Faire un examen</button></div>
 </div>
-</figure>
-
-<figure class="sch">
-<figcaption>Réseau de concepts : les 6 grandes questions du cours<small>Au centre, la question. En couleur, les 6 thèmes. Dans les boîtes, la réponse de chaque auteur. Ligne pointillée = lien entre deux auteurs. Glisse pour tout voir.</small></figcaption>
-<div class="mapwrap"><svg viewBox="0 0 1180 880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Réseau de concepts : six grandes questions du cours reliées aux réponses de chaque auteur" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
-<line class="m-e" x1="580" y1="430" x2="300" y2="230" stroke-width="2.5"/>
-<line class="m-e" x1="580" y1="430" x2="840" y2="230" stroke-width="2.5"/>
-<line class="m-e" x1="580" y1="430" x2="880" y2="430" stroke-width="2.5"/>
-<line class="m-e" x1="580" y1="430" x2="820" y2="630" stroke-width="2.5"/>
-<line class="m-e" x1="580" y1="430" x2="300" y2="630" stroke-width="2.5"/>
-<line class="m-e" x1="580" y1="430" x2="200" y2="430" stroke-width="2.5"/>
-<line class="m-e" x1="300" y1="230" x2="125" y2="90"/>
-<line class="m-e" x1="300" y1="230" x2="440" y2="90"/>
-<line class="m-e" x1="840" y1="230" x2="690" y2="80"/>
-<line class="m-e" x1="840" y1="230" x2="990" y2="80"/>
-<line class="m-e" x1="840" y1="230" x2="1065" y2="220"/>
-<line class="m-e" x1="880" y1="430" x2="1065" y2="340"/>
-<line class="m-e" x1="880" y1="430" x2="1065" y2="520"/>
-<line class="m-e" x1="820" y1="630" x2="1065" y2="700"/>
-<line class="m-e" x1="820" y1="630" x2="840" y2="790"/>
-<line class="m-e" x1="300" y1="630" x2="125" y2="740"/>
-<line class="m-e" x1="300" y1="630" x2="420" y2="820"/>
-<line class="m-e" x1="300" y1="630" x2="600" y2="730"/>
-<line class="m-e" x1="200" y1="430" x2="120" y2="320"/>
-<line class="m-e" x1="200" y1="430" x2="120" y2="540"/>
-<line class="m-e m-d" x1="125" y1="90" x2="440" y2="90"/>
-<line class="m-e m-d" x1="690" y1="80" x2="990" y2="80"/>
-<line class="m-e m-d" x1="990" y1="80" x2="1065" y2="220"/>
-<line class="m-e m-d" x1="1065" y1="340" x2="1065" y2="520"/>
-<line class="m-e m-d" x1="1065" y1="700" x2="840" y2="790"/>
-<line class="m-e m-d" x1="125" y1="740" x2="420" y2="820"/>
-<g class="m-c"><rect x="475" y="398" width="210" height="64" rx="32"/><text x="580" y="427" text-anchor="middle" font-size="17" font-weight="700">L'ÊTRE HUMAIN</text><text x="580" y="447" text-anchor="middle" font-size="12.5">qu'est-ce que c'est ?</text></g>
-<g><rect x="195.0" y="206.0" width="210" height="48" rx="24.0" fill="#2f6fb3"/><text x="300" y="235" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">D&#x27;où vient le savoir ?</text></g>
-<g><rect x="735.0" y="206.0" width="210" height="48" rx="24.0" fill="#7d4bb5"/><text x="840" y="235" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Le « moi », c&#x27;est quoi ?</text></g>
-<g><rect x="775.0" y="406.0" width="210" height="48" rx="24.0" fill="#1b7f68"/><text x="880" y="435" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Corps et esprit</text></g>
-<g><rect x="715.0" y="606.0" width="210" height="48" rx="24.0" fill="#b85c1e"/><text x="820" y="635" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Gènes ou culture ?</text></g>
-<g><rect x="195.0" y="606.0" width="210" height="48" rx="24.0" fill="#b0305f"/><text x="300" y="635" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Raison ou imaginaire ?</text></g>
-<g><rect x="95.0" y="406.0" width="210" height="48" rx="24.0" fill="#5f6f1a"/><text x="200" y="435" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Sommes-nous libres ?</text></g>
-<g class="m-a"><rect x="20.0" y="63.0" width="210" height="54" rx="10" stroke="#2f6fb3"/><text x="125" y="86" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="125" y="105" text-anchor="middle" font-size="13">par la raison seule</text></g>
-<g class="m-a"><rect x="335.0" y="63.0" width="210" height="54" rx="10" stroke="#2f6fb3"/><text x="440" y="86" text-anchor="middle" font-size="14" font-weight="700">Hume</text><text x="440" y="105" text-anchor="middle" font-size="13">par les sens, l&#x27;expérience</text></g>
-<g class="m-a"><rect x="585.0" y="53.0" width="210" height="54" rx="10" stroke="#7d4bb5"/><text x="690" y="76" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="690" y="95" text-anchor="middle" font-size="13">une âme fixe qui pense</text></g>
-<g class="m-a"><rect x="885.0" y="53.0" width="210" height="54" rx="10" stroke="#7d4bb5"/><text x="990" y="76" text-anchor="middle" font-size="14" font-weight="700">Hume</text><text x="990" y="95" text-anchor="middle" font-size="13">un flux de perceptions</text></g>
-<g class="m-a"><rect x="960.0" y="193.0" width="210" height="54" rx="10" stroke="#7d4bb5"/><text x="1065" y="216" text-anchor="middle" font-size="14" font-weight="700">Huston</text><text x="1065" y="235" text-anchor="middle" font-size="13">une fiction qu&#x27;on raconte</text></g>
-<g class="m-a"><rect x="960.0" y="313.0" width="210" height="54" rx="10" stroke="#1b7f68"/><text x="1065" y="336" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="1065" y="355" text-anchor="middle" font-size="13">âme + corps séparés</text></g>
-<g class="m-a"><rect x="960.0" y="493.0" width="210" height="54" rx="10" stroke="#1b7f68"/><text x="1065" y="516" text-anchor="middle" font-size="14" font-weight="700">Nagel</text><text x="1065" y="535" text-anchor="middle" font-size="13">1 cerveau, 2 aspects</text></g>
-<g class="m-a"><rect x="960.0" y="673.0" width="210" height="54" rx="10" stroke="#b85c1e"/><text x="1065" y="696" text-anchor="middle" font-size="14" font-weight="700">Dawkins</text><text x="1065" y="715" text-anchor="middle" font-size="13">des machines à gènes</text></g>
-<g class="m-a"><rect x="735.0" y="763.0" width="210" height="54" rx="10" stroke="#b85c1e"/><text x="840" y="786" text-anchor="middle" font-size="14" font-weight="700">Harari</text><text x="840" y="805" text-anchor="middle" font-size="13">la culture contourne l&#x27;ADN</text></g>
-<g class="m-a"><rect x="20.0" y="713.0" width="210" height="54" rx="10" stroke="#b0305f"/><text x="125" y="736" text-anchor="middle" font-size="14" font-weight="700">Descartes</text><text x="125" y="755" text-anchor="middle" font-size="13">la raison avant tout</text></g>
-<g class="m-a"><rect x="315.0" y="793.0" width="210" height="54" rx="10" stroke="#b0305f"/><text x="420" y="816" text-anchor="middle" font-size="14" font-weight="700">Morin</text><text x="420" y="835" text-anchor="middle" font-size="13">raison + folie mêlées</text></g>
-<g class="m-a"><rect x="495.0" y="703.0" width="210" height="54" rx="10" stroke="#b0305f"/><text x="600" y="726" text-anchor="middle" font-size="14" font-weight="700">Harari + Huston</text><text x="600" y="745" text-anchor="middle" font-size="13">on vit de fictions</text></g>
-<g class="m-a"><rect x="15.0" y="293.0" width="210" height="54" rx="10" stroke="#5f6f1a"/><text x="120" y="316" text-anchor="middle" font-size="14" font-weight="700">Nagel</text><text x="120" y="335" text-anchor="middle" font-size="13">impasse, pas de réponse</text></g>
-<g class="m-a"><rect x="15.0" y="513.0" width="210" height="54" rx="10" stroke="#5f6f1a"/><text x="120" y="536" text-anchor="middle" font-size="14" font-weight="700">Dawkins</text><text x="120" y="555" text-anchor="middle" font-size="13">on peut résister aux gènes</text></g>
-<g class="m-l"><rect x="242" y="79" width="80" height="22" rx="6"/><text x="282" y="94" text-anchor="middle" font-size="12.5">s&#x27;opposent</text></g>
-<g class="m-l"><rect x="800" y="69" width="80" height="22" rx="6"/><text x="840" y="84" text-anchor="middle" font-size="12.5">s&#x27;opposent</text></g>
-<g class="m-l"><rect x="994" y="139" width="67" height="22" rx="6"/><text x="1028" y="154" text-anchor="middle" font-size="12.5">d&#x27;accord</text></g>
-<g class="m-l"><rect x="1002" y="419" width="126" height="22" rx="6"/><text x="1065" y="434" text-anchor="middle" font-size="12.5">Nagel le critique</text></g>
-<g class="m-l"><rect x="903" y="734" width="100" height="22" rx="6"/><text x="952" y="749" text-anchor="middle" font-size="12.5">se rejoignent</text></g>
-<g class="m-l"><rect x="239" y="769" width="67" height="22" rx="6"/><text x="272" y="784" text-anchor="middle" font-size="12.5">s&#x27;oppose</text></g>
-</svg></div>
-</figure>
-
-<figure class="sch">
-<figcaption>Chaque auteur en une phrase</figcaption>
-<div class="scroll"><table class="cmp">
-<tr><th>Auteur</th><th>Son idée, version courte</th></tr>
-<tr><td>Descartes</td><td>« Je pense, donc je suis. » L'humain est une âme qui raisonne, séparée de son corps.</td></tr>
-<tr><td>Hume</td><td>Tout ce qu'on sait vient des sens. Le « moi » n'est qu'une suite de perceptions.</td></tr>
-<tr><td>Nagel (corps-esprit)</td><td>Le cerveau a deux faces : une qu'on voit du dehors, une qu'on vit du dedans.</td></tr>
-<tr><td>Dawkins</td><td>Nos corps sont des machines construites par nos gènes… mais on peut leur désobéir.</td></tr>
-<tr><td>Harari</td><td>Sapiens domine parce qu'il croit, en groupe, à des histoires inventées.</td></tr>
-<tr><td>Morin</td><td>L'humain est à la fois sage et fou, et les deux sont inséparables.</td></tr>
-<tr><td>Huston</td><td>On a besoin d'histoires pour vivre. Même notre « moi » est une histoire.</td></tr>
-<tr><td>Nagel (liberté)</td><td>On ne sait pas si on choisit vraiment : c'est une impasse.</td></tr>
+<div class="card">
+<h3 style="margin-top:0">Comment les examens sont corrigés</h3>
+<div class="scroll"><table>
+<tr><th>Examen</th><th>Durée</th><th>Permis</th><th>Note</th></tr>
+<tr><td>Grammaire et vocabulaire : 20 phrases à écrire en espagnol</td><td>50 min</td><td>Rien</td><td>/40</td></tr>
+<tr><td>Expression écrite : une lettre de 60 à 100 mots</td><td>1 h</td><td>Dictionnaire et manuel de grammaire</td><td>/20</td></tr>
 </table></div>
-</figure>
-</section>
-
-<!-- ============ MODERNITÉ ============ -->
-<section class="sec" id="modernite">
-<h2>0. La Modernité</h2>
-<p class="who">Le contexte : ce qui change au XVI<sup>e</sup> siècle, juste avant Descartes.</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-Avant, on cherchait la vérité dans la religion. Avec la Modernité, on se met à la chercher avec <strong>la raison humaine et la science</strong>.</div>
-
-<figure class="sch">
-<figcaption>Schéma : le grand changement</figcaption>
-<div class="flow">
-  <div class="step"><strong>AVANT : le Moyen Âge → vision théocentrique</strong>
-    <ul><li>Dieu et l'Église sont au centre de tout.</li><li>La vérité est dans la Bible.</li><li>Les rois règnent « par droit divin ».</li><li>La religion passe avant la science.</li></ul></div>
-  <div class="arr">3 déclencheurs</div>
-  <div class="trio">
-    <div class="cell a"><h4>1. La science moderne</h4>Copernic et Galilée : la Terre tourne autour du Soleil.</div>
-    <div class="cell a"><h4>2. L'imprimerie</h4>Gutenberg, 1454 : les livres et les idées circulent.</div>
-    <div class="cell a"><h4>3. La Réforme protestante</h4>Martin Luther, 1517 : il conteste l'autorité de l'Église.</div>
-  </div>
-  <div class="arr">ce qui donne</div>
-  <div class="step end"><strong>APRÈS : la Modernité → vision anthropocentrique</strong>
-    <ul><li>L'être humain et sa raison sont au centre.</li><li><strong>Individualisme</strong> : chacun pense par lui-même.</li><li><strong>Idéologie du progrès</strong> : on croit que la science et la technologie vont toujours améliorer la vie.</li></ul></div>
+<p>On perd <b>0,5 point</b> par erreur de grammaire ou de vocabulaire et <b>0,2 point</b> par faute d'orthographe (accent, ñ, ¿, ¡). Des phrases courtes et sûres rapportent plus que des phrases longues.</p>
+<p class="mut">Les accents comptent ici aussi. Utilise les boutons en bas de l'écran pour taper á é í ó ú ñ ¿ ¡. Le pronom sujet (yo, tú, usted…) est facultatif dans tes réponses.</p>
+<p class="mut" id="best"></p>
 </div>
-</figure>
-
-<div class="box key"><span class="t">Truc pour retenir</span>
-<strong>Théo</strong> = Dieu (comme « théologie »). <strong>Anthropo</strong> = humain (comme « anthropologie »). Le mot te dit qui est au centre.</div>
-
-<div class="box key"><span class="t">Le lien avec Descartes</span>
-En 1633, l'Église condamne Galilée. Descartes a peur : il ne publie pas son livre de physique. À la place, il publie en 1637 le <em>Discours de la méthode</em>, écrit comme un récit personnel (c'est moins risqué).</div>
-<button class="ghost test" data-s="0" type="button">Tester cette section</button>
 </section>
 
-<!-- ============ DESCARTES ============ -->
-<section class="sec" id="descartes">
-<h2>1. René Descartes</h2>
-<p class="who">1596-1650 · <em>Discours de la méthode</em> (1637) · Rationalisme et dualisme</p>
+<section class="view" id="v-rev">
+<h2>Fiches de révision</h2>
+<p class="mut">Clique sur une fiche pour l'ouvrir. Commence par les pièges : c'est le cœur de l'examen de grammaire.</p>
 
-<div class="box simple"><span class="t">En mots simples</span>
-Descartes veut être sûr à 100 %. Il jette tout ce qui est douteux, repart de zéro et reconstruit son savoir avec un seul outil : <strong>sa raison</strong>.</div>
-
-<h3>Parties 1 et 2 : la raison et la méthode</h3>
+<details open><summary>Les habitudes de notre prof</summary>
 <ul>
-  <li><strong>Le « bon sens » = la raison.</strong> C'est la capacité de distinguer le vrai du faux. Tout le monde l'a également. C'est ce qui nous distingue des animaux.</li>
-  <li><strong>Alors pourquoi on n'est pas d'accord ?</strong> Pas parce que certains sont plus intelligents, mais parce qu'on n'utilise pas la même <strong>méthode</strong>. Avoir un bon esprit ne suffit pas : il faut bien s'en servir.</li>
-  <li><strong>Déçu par l'école.</strong> En philosophie, tout est discuté, rien n'est sûr. Seules les mathématiques lui plaisent, parce qu'elles sont certaines.</li>
-  <li><strong>Le « grand livre du monde ».</strong> Il voyage. Il voit que chaque pays a ses habitudes, donc il apprend à se méfier de la coutume.</li>
-  <li><strong>L'architecte.</strong> Une maison faite par un seul architecte est plus solide qu'une vieille ville rafistolée par plein de gens. Donc : il efface ses vieilles opinions (table rase) et reconstruit tout lui-même.</li>
+<li><b>Ustedes, pas vosotros.</b> « Vous » au pluriel = <span class="es">ustedes</span> + verbe à la 3<sup>e</sup> personne du pluriel. Dans les exercices, (S) = vous singulier (usted) et (P) = vous pluriel (ustedes).</li>
+<li><b>Questions :</b> la prof met le pronom avant le verbe (<span class="es">¿Cómo usted se llama? ¿Qué tú haces?</span>). Sans pronom, c'est correct aussi (<span class="es">¿Cómo se llama? ¿Qué haces?</span>).</li>
+<li><b>Les repas :</b> déjeuner = <span class="es">el desayuno / desayunar</span>, dîner = <span class="es">el almuerzo / almorzar</span>, souper = <span class="es">la comida / comer</span> (ou <span class="es">la cena / cenar</span>).</li>
+<li><b>Amérique latine :</b> <span class="es">reservación</span>, <span class="es">papá / mamá</span>.</li>
 </ul>
+</details>
 
-<figure class="sch">
-<figcaption>Schéma : les 4 règles de la méthode<small>Exemple : un gros problème de maths.</small></figcaption>
-<div class="flow">
-  <div class="step"><span class="n">1</span><strong>L'évidence</strong> : n'accepte que ce qui est clair et sûr. Pas de précipitation, pas de préjugés.<small>Tu ne pars pas d'une formule dont tu n'es pas certain.</small></div>
-  <div class="arr"></div>
-  <div class="step"><span class="n">2</span><strong>L'analyse</strong> : coupe le gros problème en petits morceaux.<small>Tu sépares le problème en étapes a), b), c).</small></div>
-  <div class="arr"></div>
-  <div class="step"><span class="n">3</span><strong>La synthèse (l'ordre)</strong> : commence par le plus simple, monte vers le plus compliqué.<small>Tu fais d'abord les calculs faciles.</small></div>
-  <div class="arr"></div>
-  <div class="step"><span class="n">4</span><strong>Le dénombrement</strong> : revérifie tout pour ne rien oublier.<small>Tu relis ta démarche du début à la fin.</small></div>
-</div>
-<p class="hint">Truc : <strong>É-A-S-D</strong> → « <strong>E</strong>lle <strong>A</strong> <strong>S</strong>on <strong>D</strong>iplôme » (Évidence, Analyse, Synthèse, Dénombrement).</p>
-</figure>
-
-<h3>Partie 3 : la morale par provision</h3>
-<div class="box simple"><span class="t">En mots simples</span>
-Descartes doute de tout, mais il doit continuer à vivre en attendant. Il se donne donc des règles <strong>temporaires</strong>. C'est comme dormir dans une tente pendant qu'on construit sa maison.</div>
-<figure class="sch">
-<figcaption>Schéma : les 3 maximes (+ 1)</figcaption>
-<div class="trio">
-  <div class="cell"><h4>Maxime 1 : suivre</h4>Obéir aux lois, aux coutumes et à la religion de son pays. Choisir les opinions modérées, pas les extrêmes.</div>
-  <div class="cell"><h4>Maxime 2 : tenir bon</h4>Être ferme dans ses décisions. <small>Image : perdu en forêt, mieux vaut marcher tout droit que tourner en rond.</small></div>
-  <div class="cell"><h4>Maxime 3 : se changer soi</h4>Changer ses désirs plutôt que le monde. Seules nos pensées dépendent de nous. <small>Influence des stoïciens.</small></div>
-</div>
-<p class="hint">+ Une 4<sup>e</sup> règle de vie : consacrer sa vie à cultiver sa raison et à chercher la vérité.</p>
-</figure>
-
-<h3>Partie 4 : le doute, le Cogito et Dieu</h3>
-<figure class="sch">
-<figcaption>Schéma : le chemin de Descartes, étape par étape<small>C'est LE raisonnement à connaître par cœur.</small></figcaption>
-<div class="flow">
-  <div class="step stop"><span class="n">1</span><strong>Je doute de tout.</strong>
-    <ul><li>Mes sens me trompent parfois (illusions d'optique).</li><li>Mes raisonnements peuvent contenir des erreurs.</li><li>Je ne peux pas prouver que je ne rêve pas.</li></ul></div>
-  <div class="arr">mais…</div>
-  <div class="step"><span class="n">2</span><strong>Si je doute, c'est que je pense. Si je pense, c'est que j'existe.</strong><br>« Je pense, donc je suis » : c'est le <strong>Cogito</strong>, la première vérité certaine.</div>
-  <div class="arr">donc</div>
-  <div class="step"><span class="n">3</span><strong>Je suis une chose qui pense : une âme.</strong><br>Je peux imaginer ne pas avoir de corps, mais pas ne pas penser. L'âme est donc séparée du corps.</div>
-  <div class="arr">ensuite</div>
-  <div class="step"><span class="n">4</span><strong>Dieu existe.</strong><br>Je doute, donc je suis imparfait. Pourtant j'ai l'idée de « parfait ». Un être imparfait ne peut pas l'inventer seul : c'est un être parfait (Dieu) qui l'a mise en moi.</div>
-  <div class="arr">donc</div>
-  <div class="step"><span class="n">5</span><strong>Je peux faire confiance à ma raison.</strong><br>Dieu est parfait, donc il ne trompe pas. Il garantit que mes idées <strong>claires et distinctes</strong> sont vraies.</div>
-  <div class="arr">résultat</div>
-  <div class="step end"><span class="n">6</span><strong>Je peux bâtir la science</strong> sur des bases solides.</div>
-</div>
-</figure>
-
-<figure class="sch">
-<figcaption>Schéma : le dualisme (l'humain = 2 choses séparées)</figcaption>
-<div class="duo">
-  <div class="cell a"><h4>L'âme (<em>res cogitans</em>)</h4><ul><li>Elle pense</li><li>Pas faite de matière</li><li>N'a besoin d'aucun lieu</li><li>Immortelle</li><li>C'est le vrai « moi »</li></ul></div>
-  <div class="cell"><h4>Le corps (<em>res extensa</em>)</h4><ul><li>Fait de matière</li><li>Fonctionne comme une machine</li><li>Suit les lois de la physique</li><li>Mortel</li></ul></div>
-</div>
-</figure>
-
-<h3>Parties 5 et 6 : l'animal-machine et le but de la science</h3>
-<p>Pour Descartes, la nature et les corps vivants sont des <strong>mécaniques</strong> (le cœur est une pompe). Comment savoir si on a devant soi un vrai humain, ou bien un robot ou un animal ? Il propose deux tests.</p>
-<figure class="sch">
-<figcaption>Schéma : les 2 tests de Descartes</figcaption>
-<div class="scroll"><table class="cmp wide">
-<tr><th>Test</th><th>L'humain</th><th>L'animal ou la machine</th></tr>
-<tr><td>1. Le vrai langage</td><td>Invente ses phrases pour répondre au sens de ce qu'on lui dit.</td><td>Répète des mots (le perroquet), sans comprendre.</td></tr>
-<tr><td>2. La raison, « instrument universel »</td><td>S'adapte à toutes les situations nouvelles.</td><td>Agit seulement selon ses pièces ou ses organes (réflexes).</td></tr>
+<details><summary>Pièges français → espagnol</summary>
+<div class="scroll"><table>
+<tr><th>Français</th><th>Espagnol</th><th>Règle</th></tr>
+<tr><td>Est-ce que tu habites à Québec ?</td><td class="es">¿Vives en Quebec?</td><td>Pas de « est-ce que » ni d'inversion : phrase affirmative entre ¿ ?</td></tr>
+<tr><td>Avez-vous (S) des chambres ?</td><td class="es">¿Tiene habitaciones?</td><td>usted = 3<sup>e</sup> personne du singulier</td></tr>
+<tr><td>Avez-vous (P) une réservation ?</td><td class="es">¿Tienen reservación?</td><td>ustedes = 3<sup>e</sup> personne du pluriel</td></tr>
+<tr><td>votre nom / vos clés</td><td class="es">su apellido / sus llaves</td><td>votre, vos = su, sus</td></tr>
+<tr><td>Voilà vos clés.</td><td class="es">Aquí tiene sus llaves.</td><td></td></tr>
+<tr><td>Non, je ne travaille pas.</td><td class="es">No, no trabajo.</td><td>no devant le verbe</td></tr>
+<tr><td>Je ne fais rien / jamais.</td><td class="es">No hago nada. / No voy nunca.</td><td>no + verbe + nada / nunca / nadie</td></tr>
+<tr><td>D'où viens-tu ? — Je viens de Lévis.</td><td class="es">¿De dónde eres? — Soy de Lévis.</td><td>Origine = ser de</td></tr>
+<tr><td>Où est Cancún ?</td><td class="es">¿Dónde está Cancún?</td><td>Lieu = estar</td></tr>
+<tr><td>sur la rue X</td><td class="es">en la calle X</td><td></td></tr>
+<tr><td>Comment vas-tu ? — Je vais bien.</td><td class="es">¿Cómo estás? — Estoy bien.</td><td>Santé = estar</td></tr>
+<tr><td>Il y a / il n'y a pas de</td><td class="es">hay / no hay</td><td>Invariable, sans « de »</td></tr>
+<tr><td>J'ai 21 ans / faim / froid.</td><td class="es">Tengo veintiún años / hambre / frío.</td><td>avoir = tener</td></tr>
+<tr><td>Je dois étudier.</td><td class="es">Tengo que estudiar.</td><td>devoir = tener que</td></tr>
+<tr><td>Il fait très chaud.</td><td class="es">Hace mucho calor.</td><td>Météo = hacer ; très + nom = mucho</td></tr>
+<tr><td>Le souper est très chaud.</td><td class="es">La comida está muy caliente.</td><td>Chose chaude = estar caliente</td></tr>
+<tr><td>Il neige / il pleut.</td><td class="es">Nieva / llueve.</td><td>Pas de « il »</td></tr>
+<tr><td>en hiver, au printemps</td><td class="es">en invierno, en primavera</td><td>en + saison, sans article</td></tr>
+<tr><td>On parle français.</td><td class="es">Se habla francés.</td><td>on (général) = se + verbe</td></tr>
+<tr><td>Qu'est-ce qu'on peut faire ?</td><td class="es">¿Qué se puede hacer?</td><td></td></tr>
+<tr><td>On se voit demain.</td><td class="es">Nos vemos mañana.</td><td>on = nous</td></tr>
+<tr><td>s'en aller</td><td class="es">irse : me voy, se va</td><td>¿Cuándo piensa irse? = ¿Cuándo se piensa ir?</td></tr>
+<tr><td>Je vais aller en Espagne.</td><td class="es">Voy a ir a España.</td><td>ir <b>a</b> + infinitif ; direction = a</td></tr>
+<tr><td>J'habite à Québec.</td><td class="es">Vivo en Quebec.</td><td>Lieu où l'on est = en</td></tr>
+<tr><td>le matin / l'après-midi / le soir</td><td class="es">por la mañana / por la tarde / por la noche</td><td></td></tr>
+<tr><td>ce soir / demain matin</td><td class="es">esta noche / mañana por la mañana</td><td></td></tr>
+<tr><td>vendredi / le vendredi (chaque semaine)</td><td class="es">el viernes / los viernes</td><td></td></tr>
+<tr><td>la semaine prochaine</td><td class="es">la semana que viene</td><td></td></tr>
+<tr><td>revenir chez moi</td><td class="es">regresar a casa</td><td></td></tr>
+<tr><td>une autre fois</td><td class="es">otra vez</td><td>Jamais « una otra vez »</td></tr>
+<tr><td>beaucoup d'amis</td><td class="es">muchos amigos</td><td>mucho s'accorde, sans « de »</td></tr>
+<tr><td>de très belles plages</td><td class="es">playas muy bonitas</td><td>Adjectif après le nom</td></tr>
+<tr><td>boire quelque chose</td><td class="es">tomar algo</td><td></td></tr>
+<tr><td>J'aime les plages.</td><td class="es">Me gustan las playas.</td><td>gustar s'accorde avec la chose</td></tr>
+<tr><td>J'aime mon père.</td><td class="es">Quiero a mi papá.</td><td>aimer une personne = querer a</td></tr>
 </table></div>
-<p class="hint">Conclusion de Descartes : les animaux n'ont pas d'âme pensante. L'âme humaine, elle, ne dépend pas du corps : elle est immortelle.</p>
-</figure>
+</details>
 
-<div class="box trap"><span class="t">Critiques modernes</span>
-Des études montrent que des animaux pensent : le corbeau fabrique des outils, le chimpanzé devine ce que l'autre pense, la pie se reconnaît dans un miroir. Fait intéressant : les deux tests servent encore aujourd'hui à évaluer l'intelligence artificielle.</div>
+<details><summary>Conjugaison au présent</summary>
+<p>On enlève -ar, -er, -ir et on ajoute : <span class="es">-o, -as, -a, -amos, -an</span> (‑ar) · <span class="es">-o, -es, -e, -emos, -en</span> (‑er) · <span class="es">-o, -es, -e, -imos, -en</span> (‑ir). Dans les groupes 3, 4 et 5, la voyelle change partout sauf à nosotros.</p>
+<p>Verbes pronominaux : le pronom (me, te, se, nos, se) va avant le verbe conjugué (<span class="es">Me levanto</span>) ou collé à l'infinitif (<span class="es">Voy a levantarme</span>).</p>
+<div id="verbtables"></div>
+</details>
 
-<div class="box key"><span class="t">Le but de la science (partie 6)</span>
-<ul><li>Remplacer la philosophie théorique et inutile des écoles par une philosophie <strong>pratique</strong>.</li>
-<li>Connaître la nature pour nous rendre « comme maîtres et possesseurs de la nature ».</li>
-<li>Objectif principal : la <strong>médecine</strong> (la santé est le premier bien de la vie).</li>
-<li>Critique actuelle : voir la nature comme une chose à dominer a contribué à la crise écologique.</li></ul></div>
-
-<div class="box trap"><span class="t">Pièges à éviter</span>
-<ul><li>« Bon sens » ne veut pas dire « gros bon sens » : ça veut dire <strong>la raison</strong>.</li>
-<li>Descartes ne doute pas pour le plaisir : il doute pour <strong>trouver une certitude</strong>.</li>
-<li>La morale par provision est <strong>temporaire</strong>, pas définitive.</li></ul></div>
-<button class="ghost test" data-s="1" type="button">Tester cette section</button>
-</section>
-
-<!-- ============ HUME ============ -->
-<section class="sec" id="hume">
-<h2>2. David Hume</h2>
-<p class="who">1711-1776 · <em>Enquête sur l'entendement humain</em> (1748) et <em>Traité de la nature humaine</em> (1739) · Empirisme et scepticisme</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-Pour Hume, tout ce qu'il y a dans ta tête est d'abord passé par <strong>tes sens</strong>. Personne ne naît avec des idées déjà toutes faites. C'est le contraire de Descartes.</div>
-
-<figure class="sch">
-<figcaption>Schéma : impression → idée</figcaption>
-<div class="eq">
-  <div class="cell a"><h4>L'IMPRESSION</h4>Ce que tu ressens sur le coup. Fort et vif.<small>Tu te brûles la main : ça fait très mal.</small></div>
-  <div class="op to"></div>
-  <div class="cell"><h4>L'IDÉE</h4>La copie affaiblie de l'impression. Pâle et faible.<small>Tu te souviens de la brûlure : tu n'as plus mal.</small></div>
-</div>
-<p class="hint">La pensée la plus vive reste toujours plus faible que la sensation la plus faible.</p>
-</figure>
-
-<figure class="sch">
-<figcaption>Schéma : l'imagination ne crée rien, elle mélange</figcaption>
-<div class="eq">
-  <div class="cell">or <small>(déjà vu)</small></div><div class="op">+</div><div class="cell">montagne <small>(déjà vue)</small></div><div class="op">=</div><div class="cell g"><strong>montagne d'or</strong></div>
-</div>
-<div class="eq" style="margin-top:22px">
-  <div class="cell">bonté, sagesse humaines <small>(déjà vues)</small></div><div class="op">×</div><div class="cell">l'infini <small>(on agrandit)</small></div><div class="op">=</div><div class="cell g"><strong>idée de Dieu</strong></div>
-</div>
-<p class="hint">L'esprit peut mélanger, déplacer, agrandir ou diminuer ce que les sens lui ont donné. Rien de plus.</p>
-</figure>
-
-<div class="box key"><span class="t">Les preuves de Hume</span>
-<ul><li><strong>L'aveugle de naissance</strong> n'a aucune idée des couleurs. <strong>Le sourd</strong> n'a aucune idée des sons. Pas d'impression = pas d'idée.</li>
-<li><strong>Petite exception</strong> : quelqu'un qui a vu toutes les nuances de bleu sauf une pourrait imaginer celle qui manque. Hume dit que c'est trop rare pour changer la règle.</li>
-<li><strong>Conséquence</strong> : si un mot (comme « âme » ou « moi ») ne correspond à aucune impression, c'est un mot <strong>vide de sens</strong>.</li></ul></div>
-
-<h3>Le « moi » n'existe pas</h3>
-<p>Descartes disait : je suis une âme fixe, toujours la même. Hume répond : cherche en toi. Tu ne trouves jamais « toi », seulement une sensation, puis une autre, puis une autre.</p>
-<figure class="sch">
-<figcaption>Schéma : le « moi » selon Hume<small>L'esprit est comme un théâtre (ou un film) où tout défile.</small></figcaption>
-<div class="film"><span>joie</span><span class="go">→</span><span>froid</span><span class="go">→</span><span>faim</span><span class="go">→</span><span>colère</span><span class="go">→</span><span>fatigue</span><span class="go">→</span><span>…</span></div>
-<div class="flow" style="margin-top:8px">
-  <div class="arr">la mémoire relie ces perceptions par deux liens</div>
-  <div class="duo">
-    <div class="cell"><h4>1. La ressemblance</h4>Le souvenir ressemble à ce que j'ai vécu.</div>
-    <div class="cell"><h4>2. La causalité</h4>Une pensée en entraîne une autre.</div>
-  </div>
-  <div class="arr">ce qui produit</div>
-  <div class="step stop"><strong>L'illusion d'un « moi » qui reste le même.</strong> C'est une fiction fabriquée par la mémoire et l'imagination.</div>
-</div>
-<p class="hint">Image de la république : les citoyens changent sans arrêt, mais on dit que c'est toujours le même pays. Pareil pour nos perceptions.</p>
-</figure>
-
-<figure class="sch">
-<figcaption>Schéma : Descartes contre Hume</figcaption>
-<div class="scroll"><table class="cmp wide">
-<tr><th></th><th>Descartes (rationaliste)</th><th>Hume (empiriste)</th></tr>
-<tr><td>D'où vient le savoir ?</td><td>De la raison et des idées innées (ex. Dieu).</td><td>Seulement des sens et de l'expérience.</td></tr>
-<tr><td>Les sens ?</td><td>Trompeurs, il faut s'en méfier.</td><td>La source la plus vive et la plus sûre.</td></tr>
-<tr><td>L'idée de Dieu ?</td><td>Mise en nous par Dieu.</td><td>Nos qualités humaines agrandies.</td></tr>
-<tr><td>Le « moi » ?</td><td>Une âme fixe, solide, immortelle.</td><td>Un flux de perceptions ; le moi fixe est une illusion.</td></tr>
+<details><summary>Ser, estar, hay, tener</summary>
+<div class="scroll"><table>
+<tr><th>Verbe</th><th>Emploi</th><th>Exemples</th></tr>
+<tr><td class="es">ser</td><td>identité, origine, nationalité, profession, description, heure</td><td class="es">Soy de Montreal. Es camarera. Mi barrio es muy limpio. Son las doce.</td></tr>
+<tr><td class="es">estar</td><td>où se trouve quelqu'un ou quelque chose, état, santé</td><td class="es">Estoy en el colegio. Ottawa está en Canadá. Estoy muy bien. La comida está caliente.</td></tr>
+<tr><td class="es">hay</td><td>il y a (invariable)</td><td class="es">En Quebec hay un castillo famoso y varios centros de esquí.</td></tr>
+<tr><td class="es">tener</td><td>possession, âge, sensations, obligation</td><td class="es">Tengo cinco cursos. Tengo veintiún años. Tengo hambre. Tengo que estudiar.</td></tr>
 </table></div>
-</figure>
-<button class="ghost test" data-s="2" type="button">Tester cette section</button>
-</section>
+<ul>
+<li><span class="es">Hay</span> + un, una, un nombre, mucho, ou sans article. <span class="es">Estar</span> + el, la, los, las ou un nom propre : <span class="es">Hay un banco.</span> mais <span class="es">El banco está en la calle Princesa.</span></li>
+<li><span class="es">muy</span> + adjectif ou adverbe (muy bonito, muy tarde) · <span class="es">mucho/a/os/as</span> + nom (mucho calor, muchas escuelas) · verbe + <span class="es">mucho</span> (Nieva mucho).</li>
+</ul>
+</details>
 
-<!-- ============ NAGEL 1 ============ -->
-<section class="sec" id="nagel1">
-<h2>3. Thomas Nagel : le problème corps-esprit</h2>
-<p class="who">Né en 1937 · <em>Qu'est-ce que tout cela veut dire ?</em> (1987), chapitre 4</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-On sait que la conscience dépend du cerveau (se cogner l'orteil fait mal, l'alcool change nos pensées). La question : est-ce que l'esprit <strong>est</strong> le cerveau, ou est-ce autre chose ?</div>
-
-<div class="box key"><span class="t">L'exemple du chocolat</span>
-Tu manges du chocolat. Un scientifique ouvre ton crâne. Il voit une masse grise et des signaux électriques… mais il ne trouvera jamais <strong>le goût du chocolat</strong>. On peut ouvrir une tête, pas un esprit.</div>
-
-<figure class="sch">
-<figcaption>Schéma : les 3 théories</figcaption>
-<div class="trio">
-  <div class="cell"><h4>1. Le dualisme</h4>
-    <div class="mini"><span class="pill">corps</span>⇄<span class="pill">âme</span></div>
-    L'humain = un corps <strong>+</strong> une âme séparée. C'est Descartes.
-    <small>Problème : ça semble dépassé et peu scientifique. Tout dans l'univers est fait de matière.</small></div>
-  <div class="cell"><h4>2. Le physicalisme</h4>
-    <div class="mini"><span class="pill">cerveau = tout</span></div>
-    L'humain n'est que de la matière. Une pensée = de la chimie dans le cerveau.
-    <small>Problème : on peut décomposer l'eau en H<sub>2</sub>O, mais pas « ce que ça fait » de goûter l'eau.</small></div>
-  <div class="cell g"><h4>3. Le double aspect ✓</h4>
-    <div class="mini"><span class="pill split"><i>dehors</i><i>dedans</i></span></div>
-    Un seul cerveau, avec deux faces inséparables. C'est la piste que Nagel préfère.
-    <small>Dehors : neurones, électricité (visible par tous). Dedans : goût, douleur, pensée (vécu par la personne).</small></div>
-</div>
-</figure>
-
-<div class="box key"><span class="t">Conclusion de Nagel</span>
-Il y a deux réalités : la réalité <strong>physique</strong> (observable de l'extérieur) et la réalité <strong>mentale</strong> (vécue de l'intérieur, même par les animaux). La science a avancé en laissant l'esprit de côté. Une théorie purement physique ne pourra donc probablement jamais tout expliquer.</div>
-
-<div class="box trap"><span class="t">Piège à éviter</span>
-Le double aspect n'est <strong>pas</strong> le dualisme. Dualisme = 2 choses. Double aspect = 1 seule chose vue de 2 côtés (comme une pièce de monnaie : pile et face).</div>
-<button class="ghost test" data-s="3" type="button">Tester cette section</button>
-</section>
-
-<!-- ============ DAWKINS ============ -->
-<section class="sec" id="dawkins">
-<h2>4. Richard Dawkins</h2>
-<p class="who">Né en 1941 · <em>Le gène égoïste</em> (1976), chapitres 1 et 2</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-On pense que les gènes servent à nous faire vivre. Dawkins dit l'inverse : <strong>c'est nous qui servons aux gènes</strong>. Notre corps est un véhicule qu'ils ont construit pour se copier. Il nous appelle des « machines à survie ».</div>
-
-<figure class="sch">
-<figcaption>Schéma : des premières molécules jusqu'à nous</figcaption>
-<div class="flow">
-  <div class="step"><span class="n">1</span><strong>La soupe originelle</strong> : les océans d'il y a 4 milliards d'années.</div>
-  <div class="arr">par hasard</div>
-  <div class="step"><span class="n">2</span><strong>Le réplicateur</strong> : une molécule capable de se copier elle-même (l'ancêtre de l'ADN).</div>
-  <div class="arr">les meilleurs ont 3 qualités</div>
-  <div class="trio">
-    <div class="cell a"><h4>Longévité</h4>Durer longtemps.</div>
-    <div class="cell a"><h4>Fécondité</h4>Se copier vite.</div>
-    <div class="cell a"><h4>Fidélité</h4>Se copier sans erreur. <small>Les rares erreurs permettent l'évolution.</small></div>
-  </div>
-  <div class="arr">les ressources manquent → compétition</div>
-  <div class="step"><span class="n">3</span><strong>Les réplicateurs se construisent des abris</strong> : d'abord des cellules, puis des corps complexes.</div>
-  <div class="arr">aujourd'hui</div>
-  <div class="step end"><span class="n">4</span>Les réplicateurs s'appellent <strong>les gènes</strong>. Les abris, c'est <strong>nous</strong> : humains, animaux, plantes.</div>
-</div>
-<p class="hint">Truc : <strong>L-F-F</strong> (Longévité, Fécondité, Fidélité).</p>
-</figure>
-
-<div class="box key"><span class="t">Égoïste et altruiste : attention au sens des mots</span>
-Dawkins ne parle pas de sentiments ni d'intentions. Il parle de <strong>comportements</strong>.
-<ul><li><strong>Altruiste</strong> : aider un autre à survivre en diminuant ses propres chances.</li>
-<li><strong>Égoïste</strong> : l'inverse.</li>
-<li><strong>Gène égoïste</strong> : un gène qui, mécaniquement, se copie le plus possible. Il ne « veut » rien.</li></ul></div>
-
-<figure class="sch">
-<figcaption>Schéma : pourquoi « le bien de l'espèce » est une idée fausse</figcaption>
-<div class="flow">
-  <div class="step">Un groupe où tout le monde se sacrifie pour les autres (des altruistes).</div>
-  <div class="arr">un seul tricheur égoïste apparaît</div>
-  <div class="step">Il profite des autres sans jamais se sacrifier.</div>
-  <div class="arr">donc</div>
-  <div class="step">Il survit mieux et a plus d'enfants… égoïstes comme lui.</div>
-  <div class="arr">conclusion</div>
-  <div class="step end">L'évolution ne travaille pas pour le groupe. Son unité réelle, c'est <strong>le gène</strong>.</div>
-</div>
-<p class="hint">Et la mère oiseau qui fait semblant d'être blessée pour éloigner le renard ? Elle protège ses poussins, donc les copies de ses propres gènes.</p>
-</figure>
-
-<div class="box key"><span class="t">L'exception humaine</span>
-L'humain est dominé par la <strong>culture</strong> et l'<strong>apprentissage</strong>. Il est la seule espèce capable de déjouer ses gènes et de choisir d'être vraiment altruiste.</div>
-
-<div class="box trap"><span class="t">Pièges à éviter</span>
-<ul><li>Dawkins <strong>décrit</strong> la nature. Il ne dit <strong>pas</strong> qu'on doit être égoïste.</li>
-<li>« Gène égoïste » ne veut pas dire « personne égoïste ».</li></ul></div>
-<button class="ghost test" data-s="4" type="button">Tester cette section</button>
-</section>
-
-<!-- ============ HARARI ============ -->
-<section class="sec" id="harari">
-<h2>5. Yuval Noah Harari</h2>
-<p class="who">Né en 1976 · <em>Sapiens</em>, chapitre 2 : « L'Arbre de la connaissance »</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-Ce qui rend Sapiens si puissant, ce n'est pas sa force. C'est sa capacité à <strong>inventer des histoires et à y croire tous ensemble</strong>. Grâce à ça, des millions d'inconnus peuvent travailler ensemble.</div>
-
-<p>Il y a 100 000 ans, Sapiens n'était pas plus fort que Neandertal. Tout change il y a environ <strong>70 000 ans</strong> : c'est la <strong>Révolution cognitive</strong>. Des changements dans le cerveau lui donnent un langage très souple.</p>
-
-<figure class="sch">
-<figcaption>Schéma : les 3 fonctions du langage de Sapiens</figcaption>
-<div class="flow">
-  <div class="step"><span class="n">1</span><strong>Informer sur le monde.</strong><small>« Il y a un lion près de la rivière. »</small></div>
-  <div class="arr"></div>
-  <div class="step"><span class="n">2</span><strong>Le commérage</strong> : savoir qui est honnête et qui triche.<small>Permet des groupes soudés jusqu'à environ 150 personnes (le seuil de Dunbar).</small></div>
-  <div class="arr"></div>
-  <div class="step end"><span class="n">3</span><strong>La fiction</strong> : parler de choses qui n'existent pas. C'est le trait unique de l'humain.<small>Dieux, nations, lois, droits humains, argent, entreprises : en y croyant ensemble, on coopère à des millions.</small></div>
-</div>
-</figure>
-
-<figure class="sch">
-<figcaption>Schéma : la double réalité</figcaption>
-<div class="duo">
-  <div class="cell"><h4>Réalité objective</h4>Elle existe même si personne n'y croit.<small>Rivières, arbres, lions.</small></div>
-  <div class="cell a"><h4>Réalité imaginaire</h4>Elle existe seulement parce que tout le monde y croit.<small>Argent, pays, entreprises.</small></div>
-</div>
-<p class="hint">Exemple de Peugeot : l'entreprise n'est ni ses voitures, ni ses usines, ni ses employés. C'est une « fiction juridique » créée par des mots et des lois. Aujourd'hui, la survie des forêts dépend de lois et d'entreprises : l'imaginaire est devenu très puissant.</p>
-</figure>
-
-<figure class="sch">
-<figcaption>Schéma : « contourner le génome »</figcaption>
-<div class="duo">
-  <div class="cell"><h4>Les autres animaux sociaux</h4>Pour changer leur façon de vivre, il faut une mutation génétique.<small>Très, très lent.</small></div>
-  <div class="cell g"><h4>Sapiens</h4>Pour changer sa façon de vivre, il change d'histoire.<small>Quelques années suffisent, sans toucher à l'ADN.</small></div>
-</div>
-<p class="hint">Exemple : les prêtres catholiques choisissent le célibat par croyance, même si ça va contre l'instinct de se reproduire.</p>
-</figure>
-
-<div class="box key"><span class="t">Biologie et histoire</span>
-La <strong>biologie</strong> fixe le terrain de jeu (nos limites physiques). L'<strong>histoire et la culture</strong> inventent les règles du jeu.</div>
-
-<div class="box trap"><span class="t">Piège à éviter</span>
-« Fiction » ne veut pas dire « mensonge inutile ». Pour Harari, les fictions sont <strong>la force</strong> de l'humain.</div>
-<button class="ghost test" data-s="5" type="button">Tester cette section</button>
-</section>
-
-<!-- ============ MORIN ============ -->
-<section class="sec" id="morin">
-<h2>6. Edgar Morin</h2>
-<p class="who">Né en 1921 · <em>Le paradigme perdu : la nature humaine</em> (1973), « Sapiens-demens »</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-On appelle l'humain <em>Homo sapiens</em> : « l'homme sage ». Morin dit que c'est seulement la moitié de la vérité. L'humain est aussi <em>demens</em> : fou, rêveur, excessif. Et sa folie va <strong>avec</strong> son intelligence.</div>
-
-<figure class="sch">
-<figcaption>Schéma : l'humain « fou-sage »</figcaption>
-<div class="eq">
-  <div class="cell a"><h4>SAPIENS (sage)</h4>Raison, logique, outils, travail.</div>
-  <div class="op">+</div>
-  <div class="cell r"><h4>DEMENS (fou)</h4>Imaginaire, mythes, erreurs, démesure.</div>
-  <div class="op">=</div>
-  <div class="cell g"><h4>L'ÊTRE HUMAIN</h4>Les deux visages en même temps, inséparables.</div>
-</div>
-</figure>
-
-<p>La vraie nouveauté de Sapiens, selon Morin, ne vient pas seulement de ses outils. Elle se voit dans son rapport à <strong>la mort</strong> et à <strong>l'art</strong>.</p>
-
-<figure class="sch">
-<figcaption>Schéma : ce que révèle la sépulture (enterrer ses morts)</figcaption>
-<div class="duo">
-  <div class="cell"><h4>Conscience objective</h4>L'humain <strong>sait</strong> que la mort est réelle et inévitable.</div>
-  <div class="cell r"><h4>Conscience subjective</h4>Il <strong>refuse</strong> de disparaître : il invente une vie après la mort (le « double », les rites).</div>
-</div>
-<div class="flow"><div class="arr">la tension entre les deux</div>
-<div class="step stop"><strong>La « brèche anthropologique »</strong> : le déchirement entre le réel (je vais mourir) et le désir (je veux être immortel).</div></div>
-<p class="hint">Déjà chez Neandertal : des morts enterrés avec des fleurs, de l'ocre ou des armes.</p>
-</figure>
-
-<div class="box key"><span class="t">Ce que révèle la peinture (ex. Lascaux)</span>
-<ul><li><strong>La magie du « double »</strong> : peindre un bison, c'est agir sur le vrai bison pour réussir la chasse.</li>
-<li><strong>La naissance de l'esthétique</strong> : le plaisir des formes, des couleurs, de la musique, de la danse.</li>
-<li><strong>« L'homme imaginant »</strong> : il invente des formes nouvelles.</li></ul></div>
-
-<figure class="sch">
-<figcaption>Schéma : l'erreur et l'ubris</figcaption>
-<div class="duo">
-  <div class="cell"><h4>L'erreur</h4>Les instincts contrôlent moins l'humain. Il flotte entre le réel et l'imaginaire, donc il se trompe beaucoup.</div>
-  <div class="cell r"><h4>L'ubris (la démesure)</h4>Des émotions sans limite : fous rires, larmes, ivresse, extase, rage, guerres.<small>L'animal, lui, n'est violent que pour se défendre ou manger.</small></div>
-</div>
-</figure>
-
-<div class="box key"><span class="t">Conclusion de Morin</span>
-Cette part de folie n'a pas nui à l'humanité. Elle est liée à son génie : nos grands progrès se sont faits à la fois grâce à nos délires, avec eux et malgré eux.</div>
-<button class="ghost test" data-s="6" type="button">Tester cette section</button>
-</section>
-
-<!-- ============ HUSTON ============ -->
-<section class="sec" id="huston">
-<h2>7. Nancy Huston</h2>
-<p class="who">Née en 1953 · <em>L'Espèce fabulatrice</em> (2008), chapitres 1, 2, 5 et 6</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-L'humain est la seule espèce qui a <strong>besoin de se raconter des histoires</strong> pour vivre. « Fabuler » = inventer des histoires. Sans histoires, la vie n'aurait aucun sens pour nous.</div>
-
-<figure class="sch">
-<figcaption>Schéma : d'où vient le Sens (chapitre 1)</figcaption>
-<div class="flow">
-  <div class="step">L'univers n'a <strong>aucun sens</strong> par lui-même.</div>
-  <div class="arr">mais</div>
-  <div class="step">L'humain est le seul à savoir qu'il est né et qu'il va mourir.</div>
-  <div class="arr">donc</div>
-  <div class="step">Il voit sa vie comme un <strong>récit</strong> : un début, des péripéties, une fin.</div>
-  <div class="arr">donc</div>
-  <div class="step end">Il invente des histoires pour donner du <strong>Sens</strong> (avec un grand S) à sa vie.</div>
-</div>
-<p class="hint">Même la mémoire est une fiction : ton cerveau trie, oublie et arrange tes souvenirs, comme un romancier.</p>
-</figure>
-
-<figure class="sch">
-<figcaption>Schéma : « Moi, je est une fiction » (chapitre 2)<small>L'exercice de la carte d'identité : enlève tout ce qui est inventé.</small></figcaption>
-<div class="scroll"><table class="cmp">
-<tr><th>Sur ta carte</th><th>D'où ça vient vraiment</th></tr>
-<tr><td>Ton prénom</td><td>Choisi par tes parents.</td></tr>
-<tr><td>Ton nom de famille</td><td>Une convention transmise.</td></tr>
-<tr><td>Ta date de naissance</td><td>Un calendrier qui compte à partir de Jésus.</td></tr>
-<tr><td>Ton pays, ta religion, ton métier</td><td>Des conventions de l'histoire et de la culture.</td></tr>
+<details><summary>Questions et négation</summary>
+<div class="scroll"><table>
+<tr><th>Français</th><th>Espagnol</th></tr>
+<tr><td>Qu'est-ce que ? / Quoi ?</td><td class="es">¿Qué?</td></tr>
+<tr><td>Pourquoi ? — Parce que…</td><td class="es">¿Por qué? — Porque…</td></tr>
+<tr><td>Qui est… ? / Qui sont… ?</td><td class="es">¿Quién es…? / ¿Quiénes son…?</td></tr>
+<tr><td>Comment ? / Quand ? / Combien ?</td><td class="es">¿Cómo? / ¿Cuándo? / ¿Cuánto?</td></tr>
+<tr><td>Où (lieu) ? / Où (destination) ? / D'où ?</td><td class="es">¿Dónde? / ¿Adónde? / ¿De dónde?</td></tr>
+<tr><td>Quel, quelle, quels, quelles + nom</td><td class="es">¿Qué + nom? — ¿Qué hora es? ¿Qué días tenemos clases?</td></tr>
+<tr><td>Quel est… ? / Quels sont… ?</td><td class="es">¿Cuál es…? / ¿Cuáles son…? — ¿Cuál es tu número de teléfono?</td></tr>
 </table></div>
-<p class="hint">Résultat : sans les fictions, le formulaire reste vide. On ne naît pas « soi », on le devient.</p>
-</figure>
+<ul>
+<li>Tous les mots interrogatifs ont un accent. <span class="es">Porque</span> (réponse) s'écrit en un mot, sans accent.</li>
+<li>Négation : <span class="es">No trabajo. No me gusta. No, no vivo en Montreal.</span></li>
+<li>Contraires : <span class="es">algo</span> (quelque chose) / <span class="es">nada</span> (rien) · <span class="es">alguien</span> (quelqu'un) / <span class="es">nadie</span> (personne) · <span class="es">siempre</span> (toujours) / <span class="es">nunca</span> (jamais) · <span class="es">también</span> (aussi) / <span class="es">tampoco</span> (non plus).</li>
+<li><span class="es">y</span> devient <span class="es">e</span> devant le son i (María e Isabel) ; <span class="es">o</span> devient <span class="es">u</span> devant le son o (Juan u Oscar).</li>
+<li><span class="es">a + el = al</span> · <span class="es">de + el = del</span>.</li>
+</ul>
+</details>
 
-<figure class="sch">
-<figcaption>Schéma : l'Arché-texte (chapitre 5)<small>L'histoire la plus ancienne de l'humanité : « nous » contre « eux ».</small></figcaption>
-<div class="duo">
-  <div class="cell g"><h4>Le bon côté</h4>Ça soude le groupe.</div>
-  <div class="cell r"><h4>Le mauvais côté</h4>Paranoïa, racisme, guerres.</div>
-</div>
-<div class="flow"><div class="arr">comment s'en libérer ?</div>
-<div class="step end">Découvrir d'autres cultures et <strong>lire des romans</strong>, qui nous mettent à la place des autres.</div></div>
-<p class="hint">Dès l'enfance, la famille et la culture gravent ces histoires en nous, comme des sillons sur un disque. Aujourd'hui, la pub, les médias et la politique utilisent ce réflexe : c'est le « storytelling ».</p>
-</figure>
-
-<figure class="sch">
-<figcaption>Schéma : les deux vérités (chapitre 6)</figcaption>
-<div class="duo">
-  <div class="cell"><h4>Vérité objective</h4>La science. Elle explique <strong>comment</strong> le monde fonctionne.</div>
-  <div class="cell a"><h4>Vérité subjective</h4>Les mythes et les religions. Ils <strong>consolent</strong> face à la souffrance et à la mort.</div>
-</div>
-<p class="hint">Dieu ou l'au-delà n'existent peut-être pas dans la matière, mais ils existent dans les têtes et ont des effets réels : consolation, entraide, art… et aussi fanatisme. Croire à de l'irréel aide à supporter le réel.</p>
-</figure>
-<button class="ghost test" data-s="7" type="button">Tester cette section</button>
-</section>
-
-<!-- ============ NAGEL 2 ============ -->
-<section class="sec" id="nagel2">
-<h2>8. Thomas Nagel : le libre-arbitre</h2>
-<p class="who"><em>Qu'est-ce que tout cela veut dire ?</em> (1987), chapitre 6</p>
-
-<div class="box simple"><span class="t">En mots simples</span>
-<strong>Libre-arbitre</strong> = le pouvoir de choisir par soi-même. La question : quand tu choisis, aurais-tu vraiment pu choisir autre chose ?</div>
-
-<div class="box key"><span class="t">L'exemple de la cafétéria</span>
-Tu prends un gâteau au chocolat au lieu d'une pêche. Le lendemain, tu te dis : « J'aurais pu prendre la pêche. » Est-ce vrai ? Ou ta décision était-elle déjà fixée d'avance ?</div>
-
-<div class="box key"><span class="t">Le déterminisme</span>
-Idée que tout ce qui arrive (y compris tes choix) est causé et rendu inévitable par ce qui s'est passé avant : tes désirs, ton caractère, les circonstances. Ton hésitation ne serait que le déroulement d'un résultat déjà décidé.</div>
-
-<figure class="sch">
-<figcaption>Schéma : l'impasse de Nagel</figcaption>
-<div class="flow">
-  <div class="step"><strong>Tout est-il déterminé d'avance ?</strong></div>
-  <div class="duo" style="margin-top:8px">
-    <div class="cell r"><h4>OUI (déterminisme)</h4>Mes choix étaient inévitables.<br>↓<br>Ce sont les circonstances d'avant qui sont responsables.<br>↓<br><strong>Je ne suis pas libre</strong> (une marionnette).</div>
-    <div class="cell r"><h4>NON (hasard pur)</h4>Mes actes arrivent sans cause, « comme ça ».<br>↓<br>Rien n'est responsable.<br>↓<br><strong>Ce n'est pas « moi » non plus</strong> qui décide.</div>
-  </div>
-  <div class="arr">dans les deux cas</div>
-  <div class="step stop"><strong>IMPASSE</strong> : aucune des deux réponses ne sauve la liberté.</div>
-</div>
-</figure>
-
-<div class="box key"><span class="t">La conséquence morale</span>
-Si un voleur ne pouvait pas faire autrement (à cause de son passé et de son caractère), peut-on vraiment le blâmer ? Le punir reviendrait à dresser un chien qui a mordu un tapis.</div>
-
-<div class="box key"><span class="t">Conclusion de Nagel</span>
-Il reste perplexe. Notre sentiment d'être libres est peut-être une illusion. Mais l'idée d'être une simple marionnette est très difficile à accepter.</div>
-
-<div class="box trap"><span class="t">Piège à éviter</span>
-Nagel ne dit <strong>pas</strong> « nous ne sommes pas libres ». Il dit qu'on est coincé : il ne tranche pas.</div>
-<button class="ghost test" data-s="8" type="button">Tester cette section</button>
-</section>
-
-<!-- ============ SYNTHÈSE ============ -->
-<section class="sec" id="synthese">
-<h2>9. Synthèse : comparer les auteurs</h2>
-<p class="who">La partie la plus payante pour l'examen.</p>
-
-<figure class="sch">
-<figcaption>Tableau : qui dit quoi, thème par thème</figcaption>
-<div class="scroll"><table class="cmp">
-<tr><th>Thème</th><th>Les positions</th></tr>
-<tr><td>Le « moi »</td><td><strong>Descartes</strong> : une âme fixe et certaine (Cogito).<br><strong>Hume</strong> : une illusion créée par la mémoire.<br><strong>Huston</strong> : une fiction construite par les histoires et la culture. → Elle rejoint Hume.</td></tr>
-<tr><td>Corps, esprit, biologie</td><td><strong>Descartes</strong> : dualisme (âme séparée du corps-machine ; animaux sans pensée).<br><strong>Nagel</strong> : ni dualisme ni matière pure → double aspect.<br><strong>Dawkins</strong> : nous sommes des machines à survie, mais la culture permet de résister.</td></tr>
-<tr><td>Raison, folie, culture</td><td><strong>Descartes</strong> : l'humain, c'est d'abord la raison.<br><strong>Morin</strong> : l'humain est fou-sage. → Il s'oppose à Descartes.<br><strong>Harari et Huston</strong> : la force de l'humain, ce sont ses fictions.</td></tr>
-<tr><td>Liberté</td><td><strong>Dawkins et Nagel</strong> : si les gènes ou le passé décident de tout, l'humain devient un robot sans responsabilité.<br><strong>Harari et Dawkins</strong> (nuance) : la culture donne à l'humain une souplesse unique face aux instincts.</td></tr>
+<details><summary>Pronoms, possessifs, querer et gustar</summary>
+<div class="scroll"><table>
+<tr><th>Français</th><th>Sujet</th><th>Après préposition</th><th>Réfléchi</th><th>Avec gustar</th><th>Possessif</th></tr>
+<tr><td>je</td><td class="es">yo</td><td class="es">a mí</td><td class="es">me</td><td class="es">me</td><td class="es">mi, mis</td></tr>
+<tr><td>tu</td><td class="es">tú</td><td class="es">a ti</td><td class="es">te</td><td class="es">te</td><td class="es">tu, tus</td></tr>
+<tr><td>vous (S), il, elle</td><td class="es">usted, él, ella</td><td class="es">a usted, a él, a ella</td><td class="es">se</td><td class="es">le</td><td class="es">su, sus</td></tr>
+<tr><td>nous</td><td class="es">nosotros/as</td><td class="es">a nosotros/as</td><td class="es">nos</td><td class="es">nos</td><td class="es">nuestro/a, nuestros/as</td></tr>
+<tr><td>vous (P), ils, elles</td><td class="es">ustedes, ellos, ellas</td><td class="es">a ustedes, a ellos, a ellas</td><td class="es">se</td><td class="es">les</td><td class="es">su, sus</td></tr>
 </table></div>
-</figure>
+<p>Le possessif s'accorde avec la chose possédée : <span class="es">mi madre, mis padres, nuestra ciudad, sus llaves</span>.</p>
+<h3>Querer</h3>
+<ul>
+<li>vouloir quelque chose : <span class="es">Él quiere un café con leche.</span></li>
+<li>vouloir faire : <span class="es">Ella quiere reservar una habitación.</span></li>
+<li>aimer une personne : <span class="es">Yo quiero <u>a</u> mi papá. Te quiero mucho.</span></li>
+</ul>
+<h3>Gustar</h3>
+<p>La chose aimée est le sujet : <span class="es">gusta</span> + singulier ou infinitif, <span class="es">gustan</span> + pluriel. Ordre : (A mí) + (no) + pronom + gusta(n) + (mucho / nada).</p>
+<ul>
+<li>J'aime le printemps. → <span class="es">A mí me gusta la primavera.</span></li>
+<li>J'aime les sports. → <span class="es">A mí me gustan los deportes.</span></li>
+<li>Ma sœur aime danser. → <span class="es">A mi hermana le gusta bailar.</span></li>
+<li>Ils n'aiment pas du tout l'hiver. → <span class="es">A ellos no les gusta nada el invierno.</span></li>
+<li>Qu'est-ce que vous (P) aimez manger ? → <span class="es">¿Qué les gusta comer a ustedes?</span></li>
+</ul>
+</details>
 
-<figure class="sch">
-<figcaption>Schéma : qui s'oppose, qui se rejoint</figcaption>
-<div class="duo">
-  <div class="cell r"><h4>Ils s'opposent</h4><ul>
-    <li>Descartes ✕ Hume <small>raison contre sens ; âme fixe contre flux</small></li>
-    <li>Descartes ✕ Morin <small>raison pure contre fou-sage</small></li>
-    <li>Descartes ✕ Nagel <small>dualisme contre double aspect</small></li></ul></div>
-  <div class="cell g"><h4>Ils se rejoignent</h4><ul>
-    <li>Hume = Huston <small>le moi est une fiction</small></li>
-    <li>Harari = Huston <small>l'humain vit de fictions</small></li>
-    <li>Harari = Dawkins <small>la culture dépasse les gènes</small></li>
-    <li>Morin ≈ Harari, Huston <small>l'imaginaire fait partie de l'humain</small></li></ul></div>
-</div>
-</figure>
+<details><summary>Le temps et l'heure</summary>
+<ul>
+<li>Jours, mois et saisons en minuscule. <span class="es">el viernes por la mañana</span> (vendredi matin) · <span class="es">los viernes</span> (le vendredi, chaque semaine).</li>
+<li><span class="es">mañana</span> = demain ; <span class="es">la mañana</span> = le matin ; demain matin = <span class="es">mañana por la mañana</span>.</li>
+<li>Quelle heure est-il ? → <span class="es">¿Qué hora es?</span> On ne dit jamais « hora » dans la réponse, et on utilise seulement 1 à 12.</li>
+<li><span class="es">Es la una</span>, mais <span class="es">Son las dos, las tres…</span></li>
+<li><span class="es">y cuarto</span> (et quart) · <span class="es">y media</span> (et demie) · <span class="es">menos cuarto</span> (moins quart) · <span class="es">en punto</span> (pile).</li>
+<li>4 h 15 → <span class="es">Son las cuatro y cuarto.</span> · 3 h 45 → <span class="es">Son las cuatro menos cuarto.</span> · 12 h 50 → <span class="es">Es la una menos diez.</span></li>
+<li>À quelle heure… ? → <span class="es">¿A qué hora…? — A las ocho y media. / A la una.</span></li>
+<li>Bonjour = <span class="es">¡Buenos días!</span> (matin), <span class="es">¡Buenas tardes!</span> (après-midi), toujours au pluriel. <span class="es">¡Hasta luego!</span> (à plus tard), <span class="es">¡Hasta mañana!</span> (à demain), <span class="es">¡Nos vemos!</span> (à la prochaine), <span class="es">¡Hasta la semana que viene!</span></li>
+</ul>
+</details>
 
-<div class="box key"><span class="t">Méthode pour une question de comparaison</span>
-<ol style="margin:4px 0 0;padding-left:20px">
-<li><strong>Nomme le thème</strong> (ex. : le « moi »).</li>
-<li><strong>Donne la position de chaque auteur</strong> avec son mot-clé et un exemple (ex. : Hume → flux de perceptions → le théâtre).</li>
-<li><strong>Dis s'ils s'opposent ou se rejoignent, et pourquoi.</strong></li>
-</ol></div>
-
-<figure class="sch">
-<figcaption>Les exemples à associer au bon auteur</figcaption>
-<div class="scroll"><table class="cmp">
-<tr><th>Si tu vois…</th><th>Pense à…</th></tr>
-<tr><td>L'architecte, le voyageur en forêt, le perroquet</td><td>Descartes</td></tr>
-<tr><td>La montagne d'or, l'aveugle, le bleu manquant, le théâtre</td><td>Hume</td></tr>
-<tr><td>Le goût du chocolat, l'eau (H<sub>2</sub>O)</td><td>Nagel (corps-esprit)</td></tr>
-<tr><td>La soupe originelle, la mère oiseau et le renard</td><td>Dawkins</td></tr>
-<tr><td>Le lion près de la rivière, Peugeot, les prêtres, 150 personnes</td><td>Harari</td></tr>
-<tr><td>La sépulture, Lascaux, le bison peint</td><td>Morin</td></tr>
-<tr><td>La carte d'identité, le disque de cire, les romans</td><td>Huston</td></tr>
-<tr><td>Le gâteau et la pêche, le chien et le tapis</td><td>Nagel (liberté)</td></tr>
+<details><summary>Au restaurant (unité 7)</summary>
+<div class="scroll"><table>
+<tr><th>Français</th><th>Espagnol</th></tr>
+<tr><td>Avez-vous (P) une réservation ?</td><td class="es">¿Tienen reservación?</td></tr>
+<tr><td>Par ici, s'il vous plaît. Voici le menu.</td><td class="es">Por aquí, por favor. Aquí tienen el menú.</td></tr>
+<tr><td>Désirez-vous boire quelque chose ?</td><td class="es">¿Desean tomar algo?</td></tr>
+<tr><td>Pouvez-vous m'apporter une bière ?</td><td class="es">¿Puede traerme una cerveza? = ¿Me puede traer una cerveza?</td></tr>
+<tr><td>Je veux boire seulement de l'eau.</td><td class="es">Yo sólo quiero tomar agua.</td></tr>
+<tr><td>Avec plaisir ! Je reviens tout de suite.</td><td class="es">¡Con mucho gusto! Vuelvo enseguida.</td></tr>
+<tr><td>Qu'est-ce que vous désirez manger ?</td><td class="es">¿Qué desean comer?</td></tr>
+<tr><td>Qu'est-ce qu'il y a dans la paella ?</td><td class="es">¿Qué hay en la paella?</td></tr>
+<tr><td>Pour moi, du riz avec du poulet.</td><td class="es">Para mí un arroz con pollo.</td></tr>
+<tr><td>Aimez-vous (P) la nourriture ? — Oui, c'est très bon !</td><td class="es">¿Les gusta la comida? — Sí, ¡está muy buena!</td></tr>
+<tr><td>Pouvez-vous nous apporter l'addition ?</td><td class="es">¿Puede traernos la cuenta, por favor?</td></tr>
+<tr><td>Comment allez-vous payer : comptant ou par carte ?</td><td class="es">¿Cómo van a pagar: en efectivo o con tarjeta de crédito o de débito?</td></tr>
+<tr><td>Pouvons-nous vous laisser un pourboire ?</td><td class="es">¿Podemos dejarle propina?</td></tr>
 </table></div>
-</figure>
-<button class="ghost test" data-s="9" type="button">Tester cette section</button>
+<p><span class="es">Los tacos son de México. · En Quebec se pueden comprar tacos. · Los tamales llevan maíz</span> (contiennent du maïs). <span class="es">· No tomo ni té ni café.</span></p>
+</details>
+
+<details><summary>Le quartier (unité 8)</summary>
+<div class="scroll"><table>
+<tr><th>Français</th><th>Masculin</th><th>Féminin</th><th>Exemple</th></tr>
+<tr><td>aucun, aucune</td><td class="es">ningún</td><td class="es">ninguna</td><td class="es">No hay ningún restaurante / ninguna iglesia.</td></tr>
+<tr><td>peu de</td><td class="es">poco, pocos</td><td class="es">poca, pocas</td><td class="es">Hay pocos cines. Hay poca gente.</td></tr>
+<tr><td>quelques</td><td class="es">algunos</td><td class="es">algunas</td><td class="es">Hay algunos centros de esquí.</td></tr>
+<tr><td>plusieurs</td><td class="es">varios</td><td class="es">varias</td><td class="es">Hay varios colegios y varias granjas.</td></tr>
+<tr><td>assez de</td><td class="es">bastante(s)</td><td class="es">bastante(s)</td><td class="es">Hay bastantes parques. No hay bastante agua.</td></tr>
+<tr><td>beaucoup de</td><td class="es">mucho, muchos</td><td class="es">mucha, muchas</td><td class="es">Hay muchas escuelas. No tengo mucho dinero.</td></tr>
+<tr><td>trop de</td><td class="es">demasiado(s)</td><td class="es">demasiada(s)</td><td class="es">No hay demasiados problemas / demasiada gente.</td></tr>
+</table></div>
+<p>Pas de « de » après ces mots. <span class="es">La gente</span> est au singulier.</p>
+<div class="scroll"><table>
+<tr><th>Français</th><th>Espagnol</th></tr>
+<tr><td>à gauche de / à droite de</td><td class="es">a la izquierda de / a la derecha de</td></tr>
+<tr><td>à côté de</td><td class="es">al lado de</td></tr>
+<tr><td>près de / loin de</td><td class="es">cerca de / lejos de</td></tr>
+<tr><td>au coin de la rue</td><td class="es">en la esquina</td></tr>
+<tr><td>continuer tout droit</td><td class="es">seguir recto</td></tr>
+<tr><td>tourner à gauche sur la deuxième rue</td><td class="es">doblar a la izquierda en la segunda calle</td></tr>
+<tr><td>pour aller au parc à partir du cinéma</td><td class="es">para ir al parque desde el cine</td></tr>
+<tr><td>première, deuxième, troisième, quatrième rue</td><td class="es">primera, segunda, tercera, cuarta calle</td></tr>
+</table></div>
+</details>
+
+<details><summary>La lettre</summary>
+<ol>
+<li><b>Salutation :</b> <span class="es">Estimado señor: / Estimada señora:</span> (formel, usted) ou <span class="es">Querido Juan: / Querida Ana:</span> (ami, tú).</li>
+<li><b>Raison :</b> <span class="es">Le escribo para…</span> (formel) / <span class="es">Te escribo para…</span> (ami) + infinitif.</li>
+<li><b>Les consignes</b>, une ou deux phrases courtes chacune, dans l'ordre.</li>
+<li><b>Une ou deux questions :</b> <span class="es">¿Tiene…? ¿Cuánto cuesta…? ¿Qué se puede hacer…?</span></li>
+<li><b>Fin :</b> <span class="es">Muchas gracias. Atentamente,</span> (formel) / <span class="es">¡Hasta pronto! Un abrazo,</span> (ami) + ton nom.</li>
+</ol>
+<p>Garde le même registre du début à la fin (usted + su + le, ou tú + tu + te). Vise environ 80 mots. Avec le dictionnaire, vérifie le genre des noms et les accents.</p>
+</details>
+
+<details><summary>Vocabulaire (espagnol — français)</summary>
+<div id="vocablists"></div>
+</details>
 </section>
 
-<!-- ============ LEXIQUE ============ -->
-<section class="sec" id="lexique">
-<h2>Lexique : les mots difficiles</h2>
-<dl class="lex">
-<dt>Théocentrique</dt><dd>Qui met Dieu au centre de tout.</dd>
-<dt>Anthropocentrique</dt><dd>Qui met l'être humain au centre de tout.</dd>
-<dt>Rationalisme</dt><dd>Idée que le savoir vient d'abord de la raison (Descartes).</dd>
-<dt>Empirisme</dt><dd>Idée que le savoir vient d'abord des sens et de l'expérience (Hume).</dd>
-<dt>Scepticisme</dt><dd>Attitude de doute : on se méfie de ce qu'on ne peut pas vérifier.</dd>
-<dt>Idée innée</dt><dd>Idée qu'on aurait déjà en naissant, sans l'avoir apprise.</dd>
-<dt>Cogito</dt><dd>« Je pense » en latin. Le raisonnement « Je pense, donc je suis ».</dd>
-<dt>Dualisme</dt><dd>Idée que l'humain est fait de deux choses séparées : un corps et une âme.</dd>
-<dt>Physicalisme (ou matérialisme)</dt><dd>Idée que tout, même la pensée, n'est que de la matière.</dd>
-<dt>Double aspect</dt><dd>Un seul cerveau, avec une face physique et une face mentale.</dd>
-<dt>Réplicateur</dt><dd>Molécule capable de se copier elle-même. L'ancêtre des gènes.</dd>
-<dt>Altruisme</dt><dd>Chez Dawkins : aider un autre à survivre à ses propres dépens.</dd>
-<dt>Révolution cognitive</dt><dd>Changement dans le cerveau de Sapiens, il y a environ 70 000 ans, qui lui donne un langage très souple.</dd>
-<dt>Fiction</dt><dd>Chez Harari et Huston : une histoire inventée à laquelle on croit ensemble (argent, pays, religion).</dd>
-<dt>Ubris</dt><dd>La démesure : aller trop loin, sans limite.</dd>
-<dt>Arché-texte</dt><dd>Le plus vieux récit humain : « nous » contre « eux ».</dd>
-<dt>Déterminisme</dt><dd>Idée que tout est causé par ce qui s'est passé avant, y compris nos choix.</dd>
-<dt>Libre-arbitre</dt><dd>Le pouvoir de choisir vraiment par soi-même.</dd>
-</dl>
-<div class="row"><button class="primary" id="toQuiz" type="button">Passer au quiz complet</button></div>
-</section>
+<section class="view" id="v-prat">
+<h2>Pratique</h2>
+<div class="modes" id="pmodes">
+<button data-m="trad" class="on">Traduction</button>
+<button data-m="conj">Conjugaison</button>
+<button data-m="qcm">Choix multiples</button>
+<button data-m="cartes">Vocabulaire</button>
+<button data-m="heure">L'heure</button>
 </div>
-
-
-<div id="qz" hidden>
-<section id="start">
-  <span class="tag">Philosophie · Cégep</span>
-  <h1>340-102-MQ – L'être humain</h1>
-  <p class="sub">Quiz de révision complet : Modernité, Descartes, Hume, Nagel, Dawkins, Harari, Morin, Huston.</p>
-  <div class="card">
-    <strong>Choisis les sections</strong>
-    <div class="chips" id="chips"></div>
-    <button class="link" id="toggleAll" type="button">Tout désélectionner</button>
-    <div class="row">
-      <label class="opt"><input type="checkbox" id="mix" checked> Mélanger les questions</label>
-    </div>
-    <div class="row">
-      <button class="primary" id="go" type="button">Commencer</button>
-      <span class="sub" id="count" style="margin:0"></span>
-    </div>
-  </div>
+<div id="pctl" class="row"></div>
+<div id="pz"></div>
 </section>
 
-<section id="quiz" hidden>
-  <div class="top"><span id="where"></span><span id="pts"></span></div>
-  <div class="bar"><i id="fill"></i></div>
-  <div class="card">
-    <span class="tag" id="tag"></span>
-    <h2 id="prompt"></h2>
-    <div class="answers" id="answers"></div>
-    <div class="fb" id="fb" hidden aria-live="polite"><strong id="fbTitle"></strong><span id="fbText"></span></div>
-    <div class="row">
-      <button class="primary" id="next" type="button" hidden>Suivante</button>
-      <button class="ghost" id="quit" type="button">Quitter</button>
-    </div>
-  </div>
+<section class="view" id="v-exam">
+<h2>Examens simulés</h2>
+<div id="ez"></div>
 </section>
 
-<section id="end" hidden>
-  <span class="tag">Résultat</span>
-  <div class="card">
-    <div class="score" id="score"></div>
-    <p class="sub" id="verdict"></p>
-    <h3>Par section</h3>
-    <table id="bySection"></table>
-    <div class="row">
-      <button class="primary" id="redo" type="button">Refaire mes erreurs</button>
-      <button class="ghost" id="home" type="button">Retour au menu</button>
-    </div>
-    <div id="missWrap">
-      <h3>À revoir</h3>
-      <div id="missList"></div>
-    </div>
-  </div>
-</section>
-
-</div>
-
-<footer>Révision et quiz – 340-102-MQ L'être humain</footer>
 </main>
 
+<div id="chars"></div>
+
 <script>
-const S=["Modernité","Descartes","Hume","Nagel – corps-esprit","Dawkins","Harari","Morin","Huston","Nagel – libre-arbitre","Synthèse"];
+"use strict";
+/* ===================== DONNÉES ===================== */
+const CATS={q:"Questions, vouvoiement, négation",e:"Ser, estar, hay, tener",m:"Météo",o:"On, s'en aller, aller + infinitif, vouloir",t:"Temps et heure",g:"Gustar et querer",c:"Quantités (unité 8)",l:"Localisation et directions (unité 8)",r:"Au restaurant (unité 7)"};
+// catégorie|français|réponse|autres réponses acceptées…
+const PH=`
+q|Avez-vous (S) des chambres libres ?|¿Tiene habitaciones libres?
+q|Est-ce que je peux réserver une chambre ?|¿Puedo reservar una habitación?
+q|Comment vous (S) appelez-vous ?|¿Cómo se llama?
+q|Pouvez-vous (S) répéter votre nom de famille une autre fois, s'il vous plaît ?|¿Puede repetir su apellido otra vez, por favor?
+q|Où est-ce que vous (S) habitez ?|¿Dónde vive?
+q|Est-ce que tu habites à Québec ?|¿Vives en Quebec?
+q|Est-ce que vous (P) parlez espagnol ?|¿Hablan español?|¿Hablan el español?
+q|Non, je ne travaille pas.|No, no trabajo.
+q|Je ne sais pas.|No sé.
+q|Je ne comprends pas ça.|No entiendo eso.
+q|Je ne vais rien faire cette semaine.|No voy a hacer nada esta semana.
+q|Je ne mange jamais de viande.|No como nunca carne.|Nunca como carne.
+q|Il n'y a personne.|No hay nadie.
+q|Quel est votre (S) numéro de téléphone ?|¿Cuál es su número de teléfono?
+q|Quels jours avons-nous des cours ?|¿Qué días tenemos clases?
+q|Où allez-vous (P) samedi ?|¿Adónde van el sábado?
+q|Voilà vos clés. (S)|Aquí tiene sus llaves.
+q|Quel âge as-tu ?|¿Qué edad tienes?|¿Cuántos años tienes?
+q|Qui sont tes amis ?|¿Quiénes son tus amigos?
+e|D'où venez-vous (S) ?|¿De dónde es?
+e|Je viens de Montréal, mais j'habite à Québec.|Soy de Montreal, pero vivo en Quebec.
+e|Où est Cancún ?|¿Dónde está Cancún?
+e|Machu Picchu est au Pérou.|Machu Picchu está en Perú.|Machu Picchu está en el Perú.
+e|Le restaurant est sur la rue Sainte-Ursule.|El restaurante está en la calle Sainte-Ursule.
+e|Comment vas-tu ?|¿Cómo estás?|¿Qué tal estás?|¿Qué tal?
+e|Je vais très bien.|Estoy muy bien.
+e|À Québec, il y a un hôtel de glace.|En Quebec hay un hotel de hielo.
+e|Il n'y a pas de problème.|No hay problema.
+e|J'ai vingt et un ans.|Tengo veintiún años.
+e|J'ai froid et j'ai faim.|Tengo frío y tengo hambre.|Tengo frío y hambre.
+e|Je dois étudier pour les examens finaux.|Tengo que estudiar para los exámenes finales.
+e|Je suis à l'école.|Estoy en la escuela.
+e|Je suis serveuse.|Soy camarera.
+e|Il est midi.|Son las doce.|Son las doce del día.
+e|J'ai une réservation pour ce soir.|Tengo una reservación para esta noche.|Tengo una reserva para esta noche.
+e|Nous sommes à Québec.|Estamos en Quebec.
+m|Aujourd'hui, il va faire très chaud.|Hoy va a hacer mucho calor.
+m|Au Québec, il neige beaucoup en hiver et il pleut un peu au printemps.|En Quebec nieva mucho en invierno y llueve un poco en primavera.
+m|Le souper est très chaud.|La comida está muy caliente.|La cena está muy caliente.
+m|Il fait très froid et il neige.|Hace mucho frío y nieva.
+m|Il fait beau aujourd'hui.|Hoy hace buen tiempo.|Hace buen tiempo hoy.
+m|En été, il fait chaud.|En verano hace calor.
+m|Il pleut beaucoup en automne.|Llueve mucho en otoño.|En otoño llueve mucho.
+m|Demain, il va faire froid.|Mañana va a hacer frío.
+o|Qu'est-ce qu'on peut faire à Québec ?|¿Qué se puede hacer en Quebec?
+o|Savez-vous (S) qu'au Québec on parle français ?|¿Sabe que en Quebec se habla francés?
+o|On se voit la fin de semaine prochaine.|Nos vemos el fin de semana que viene.|Nos vemos el próximo fin de semana.
+o|Quand est-ce que vous (S) pensez vous en aller ?|¿Cuándo piensa irse?|¿Cuándo se piensa ir?
+o|Est-ce que vous (S) vous en allez demain matin ?|¿Se va mañana por la mañana?
+o|Cette année, je vais aller en Espagne.|Este año voy a ir a España.
+o|Allez-vous (S) visiter Charlevoix aussi ?|¿Va a visitar Charlevoix también?|¿También va a visitar Charlevoix?
+o|Tous les jours je m'en vais travailler le matin et reviens chez moi le soir.|Todos los días me voy a trabajar por la mañana y regreso a casa por la noche.|Todos los días me voy a trabajar por la mañana y vuelvo a casa por la noche.
+o|Demain, je vais venir au collège.|Mañana voy a venir al colegio.
+o|Je veux avoir beaucoup d'amis et gagner beaucoup d'argent.|Quiero tener muchos amigos y ganar mucho dinero.
+o|Voulez-vous (S) boire quelque chose ?|¿Quiere tomar algo?|¿Quiere beber algo?
+o|Je ne veux pas souper maintenant.|No quiero comer ahora.|No quiero cenar ahora.
+o|Où est-ce qu'on peut acheter des tacos ?|¿Dónde se pueden comprar tacos?
+o|Je veux étudier à l'université.|Quiero estudiar en la universidad.
+t|Je me lève toujours très tôt et je ne me couche jamais très tard.|Me levanto siempre muy temprano y no me acuesto nunca muy tarde.|Siempre me levanto muy temprano y nunca me acuesto muy tarde.
+t|Demain soir, je vais sortir avec mes amis.|Mañana por la noche voy a salir con mis amigos.
+t|Le samedi après-midi, je joue au hockey.|Los sábados por la tarde juego al hockey.|Los sábados por la tarde juego hockey.
+t|Il est une heure et demie.|Es la una y media.
+t|Il est quatre heures moins quart.|Son las cuatro menos cuarto.
+t|À quelle heure est-ce que tu te lèves ?|¿A qué hora te levantas?
+t|Je me lève à six heures.|Me levanto a las seis.
+t|À quelle heure commence le cours ?|¿A qué hora empieza la clase?|¿A qué hora comienza la clase?
+t|Le cours finit à six heures moins dix.|La clase termina a las seis menos diez.
+t|Qu'est-ce que tu fais le soir ?|¿Qué haces por la noche?
+t|Qu'est-ce que vous (P) allez faire ce soir ?|¿Qué van a hacer esta noche?|¿Qué van a hacer hoy por la noche?
+t|À la semaine prochaine !|¡Hasta la semana que viene!
+t|À demain !|¡Hasta mañana!
+t|Ma fête est le premier octobre.|Mi cumpleaños es el primero de octubre.
+t|J'ai des cours le lundi et le mardi.|Tengo clases los lunes y los martes.
+t|Je dîne à midi.|Almuerzo a las doce.|Almuerzo al mediodía.|Almuerzo a las doce del día.
+t|Vendredi matin, je vais travailler.|El viernes por la mañana voy a trabajar.
+t|Je me couche à onze heures.|Me acuesto a las once.
+g|J'aime le printemps.|A mí me gusta la primavera.|Me gusta la primavera.
+g|J'aime les sports.|A mí me gustan los deportes.|Me gustan los deportes.
+g|Elle aime beaucoup l'été.|A ella le gusta mucho el verano.|Le gusta mucho el verano.
+g|Ils n'aiment pas du tout l'hiver.|A ellos no les gusta nada el invierno.|No les gusta nada el invierno.
+g|Ma sœur aime danser.|A mi hermana le gusta bailar.
+g|Qu'est-ce que tu aimes faire ?|¿Qué te gusta hacer?|¿Qué te gusta hacer a ti?|¿A ti qué te gusta hacer?
+g|Est-ce que vous (S) aimez l'hiver ?|¿A usted le gusta el invierno?|¿Le gusta el invierno?
+g|Qu'est-ce que vous (P) aimez manger ?|¿Qué les gusta comer a ustedes?|¿Qué les gusta comer?
+g|J'aime mon père.|Quiero a mi papá.|Quiero a mi padre.
+g|Je t'aime beaucoup.|Te quiero mucho.
+g|Il veut un café au lait.|Quiere un café con leche.
+g|Elle veut réserver une chambre.|Quiere reservar una habitación.
+g|Les chats aiment regarder par la fenêtre.|A los gatos les gusta mirar por la ventana.
+g|Je n'aime pas du tout les films d'horreur.|A mí no me gustan nada las películas de horror.|No me gustan nada las películas de horror.|A mí no me gustan nada las películas de terror.|No me gustan nada las películas de terror.
+g|Ma mère aime se lever tôt.|A mi mamá le gusta levantarse temprano.|A mi madre le gusta levantarse temprano.
+g|En été, j'aime me baigner à la plage.|En verano me gusta bañarme en la playa.
+g|Aux îles de la mer des Caraïbes, il y a de très belles plages.|En las islas del mar Caribe hay playas muy bonitas.
+g|Mon frère aime beaucoup patiner et skier.|A mi hermano le gusta mucho patinar y esquiar.
+c|Dans mon quartier, il n'y a aucun restaurant.|En mi barrio no hay ningún restaurante.
+c|Dans mon quartier, il n'y a aucune église.|En mi barrio no hay ninguna iglesia.
+c|À Québec, il y a peu de cinémas.|En Quebec hay pocos cines.
+c|À Québec, il y a quelques centres de ski.|En Quebec hay algunos centros de esquí.
+c|À Québec, il y a plusieurs collèges.|En Quebec hay varios colegios.
+c|À Québec, il y a assez de parcs.|En Quebec hay bastantes parques.
+c|À Québec, il y a beaucoup d'écoles.|En Quebec hay muchas escuelas.
+c|Mon quartier est très propre.|Mi barrio es muy limpio.
+c|Ma ville est très tranquille.|Mi ciudad es muy tranquila.
+c|À Québec, il n'y a pas trop de problèmes.|En Quebec no hay demasiados problemas.
+c|Je n'ai aucun problème.|No tengo ningún problema.
+c|J'ai peu de temps maintenant.|Tengo poco tiempo ahora.|Ahora tengo poco tiempo.
+c|Il y a peu de gens au village.|Hay poca gente en el pueblo.
+c|Nous n'avons pas assez de temps.|No tenemos bastante tiempo.
+c|Je n'ai pas beaucoup d'argent.|No tengo mucho dinero.
+c|Beaucoup de gens n'habitent pas au centre-ville.|Mucha gente no vive en el centro de la ciudad.|Mucha gente no vive en el centro.
+c|À Québec, il n'y a pas trop de trafic.|En Quebec no hay demasiado tráfico.
+c|Il n'aime aucune ville.|A él no le gusta ninguna ciudad.|No le gusta ninguna ciudad.
+l|Le cinéma est à gauche de l'école.|El cine está a la izquierda de la escuela.
+l|La station de métro est à côté du restaurant.|La estación del metro está al lado del restaurante.|La estación de metro está al lado del restaurante.
+l|Le musée est près du restaurant.|El museo está cerca del restaurante.
+l|Le métro est à droite de la banque.|El metro está a la derecha del banco.
+l|L'école est loin du parc.|La escuela está lejos del parque.
+l|L'école est au coin de la rue.|La escuela está en la esquina.
+l|Tu dois continuer tout droit.|Tienes que seguir recto.
+l|Tu dois tourner à gauche sur la deuxième rue.|Tienes que doblar a la izquierda en la segunda calle.
+l|Le parc est sur la quatrième rue à droite.|El parque está en la cuarta calle a la derecha.
+l|À côté du restaurant, il y a un bar.|Al lado del restaurante hay un bar.
+l|La banque est sur la rue Princesa.|El banco está en la calle Princesa.
+l|Le cinéma est sur la première rue à droite.|El cine está en la primera calle a la derecha.
+r|Avez-vous (P) une réservation ?|¿Tienen reservación?|¿Tienen una reservación?|¿Tienen reserva?|¿Tienen una reserva?
+r|Oui, nous avons une réservation.|Sí, tenemos reservación.|Sí, tenemos una reservación.|Sí, tenemos reserva.|Sí, tenemos una reserva.
+r|Voici le menu. (P)|Aquí tienen el menú.
+r|Désirez-vous (P) boire quelque chose ?|¿Desean tomar algo?|¿Desean beber algo?
+r|Pouvez-vous (S) m'apporter une bière, s'il vous plaît ?|¿Puede traerme una cerveza, por favor?|¿Me puede traer una cerveza, por favor?
+r|Je veux boire seulement de l'eau.|Sólo quiero tomar agua.|Solo quiero tomar agua.|Quiero tomar sólo agua.|Quiero tomar solo agua.
+r|Je reviens tout de suite.|Vuelvo enseguida.
+r|Qu'est-ce que vous (P) désirez manger ?|¿Qué desean comer?
+r|Qu'est-ce qu'il y a dans la paella ?|¿Qué hay en la paella?
+r|Moi, je préfère le poulet.|Yo prefiero pollo.|Yo prefiero el pollo.
+r|Pour moi, du riz avec du poulet.|Para mí un arroz con pollo.|Para mí arroz con pollo.
+r|Est-ce que vous (P) aimez la nourriture ?|¿Les gusta la comida?
+r|Oui, c'est très bon ! (la nourriture)|Sí, ¡está muy buena!
+r|Pouvez-vous (S) nous apporter l'addition, s'il vous plaît ?|¿Puede traernos la cuenta, por favor?|¿Nos puede traer la cuenta, por favor?
+r|Comment allez-vous (P) payer ?|¿Cómo van a pagar?
+r|Avec carte de crédit, s'il vous plaît.|Con tarjeta de crédito, por favor.
+r|Pouvons-nous vous (S) laisser un pourboire ?|¿Podemos dejarle propina?|¿Podemos dejarle una propina?|¿Le podemos dejar propina?
+r|Je ne bois ni thé ni café.|No tomo ni té ni café.|No bebo ni té ni café.
+r|Les tacos viennent du Mexique.|Los tacos son de México.
+`.trim().split("\n").map(l=>{const p=l.split("|");return{cat:p[0],fr:p[1],es:p.slice(2)}});
 
-// [section, question, bonne réponse, distracteur, distracteur, distracteur, explication]
-const Q=[
-[0,"Quelle vision du monde domine au Moyen Âge, avant la Modernité ?","Théocentrique","Anthropocentrique","Mécaniste","Empiriste","Au Moyen Âge, tout tourne autour de Dieu et de l'Église : la Bible détient la vérité et la religion passe avant la science."],
-[0,"Quelle vision du monde s'impose avec la Modernité ?","Anthropocentrique : l'être humain et sa raison deviennent le centre","Théocentrique : Dieu au centre de tout","Géocentrique : la Terre au centre de l'univers","Sceptique : rien n'est connaissable","La Modernité place l'humain et sa raison au centre, à la place de Dieu et de l'Église."],
-[0,"Lequel de ces éléments n'est PAS un des trois déclencheurs de la Modernité ?","La Révolution industrielle","La science moderne (Copernic, Galilée)","L'imprimerie de Gutenberg","La Réforme protestante","Les trois déclencheurs sont la science moderne, l'imprimerie (1454) et la Réforme protestante (1517)."],
-[0,"Qui conteste l'autorité absolue de l'Église en 1517 ?","Martin Luther","Galilée","Copernic","Gutenberg","Martin Luther lance la Réforme protestante en 1517."],
-[0,"Qu'est-ce que l'« idéologie du progrès » née avec la Modernité ?","La croyance que l'humanité s'améliorera sans cesse grâce à la science et aux technologies","L'idée que le passé était supérieur au présent","La conviction que seule la foi fait avancer l'humanité","Le rejet de toute autorité politique","Avec l'individualisme, c'est une des deux grandes conséquences de la Modernité."],
-[0,"Pourquoi Descartes renonce-t-il à publier son livre de physique et publie-t-il plutôt le Discours de la méthode ?","Par prudence, après la condamnation de Galilée par l'Église (1633)","Il doute de ses propres calculs","Son éditeur refuse le manuscrit","Il préfère la littérature à la science","L'affaire Galilée pousse Descartes à la prudence ; le Discours paraît en 1637 sous forme de récit personnel."],
+const GROUPS=["Réguliers","1. Complètement irréguliers","2. Irréguliers à « yo »","3. e → ie","4. o → ue","5. e → i","6. i → y"];
+const PERS=["yo","tú","usted / él / ella","nosotros","ustedes / ellos"];
+// groupe|infinitif|français|yo|tú|usted|nosotros|ustedes
+const VB=`
+0|hablar|parler|hablo|hablas|habla|hablamos|hablan
+0|trabajar|travailler|trabajo|trabajas|trabaja|trabajamos|trabajan
+0|estudiar|étudier|estudio|estudias|estudia|estudiamos|estudian
+0|tomar|prendre, boire|tomo|tomas|toma|tomamos|toman
+0|comer|manger|como|comes|come|comemos|comen
+0|aprender|apprendre|aprendo|aprendes|aprende|aprendemos|aprenden
+0|vivir|vivre, habiter|vivo|vives|vive|vivimos|viven
+0|escribir|écrire|escribo|escribes|escribe|escribimos|escriben
+0|levantarse|se lever|me levanto|te levantas|se levanta|nos levantamos|se levantan
+0|llamarse|s'appeler|me llamo|te llamas|se llama|nos llamamos|se llaman
+1|ser|être|soy|eres|es|somos|son
+1|estar|être|estoy|estás|está|estamos|están
+1|ir|aller|voy|vas|va|vamos|van
+1|irse|s'en aller|me voy|te vas|se va|nos vamos|se van
+2|hacer|faire|hago|haces|hace|hacemos|hacen
+2|saber|savoir|sé|sabes|sabe|sabemos|saben
+2|conocer|connaître|conozco|conoces|conoce|conocemos|conocen
+2|ver|voir|veo|ves|ve|vemos|ven
+2|dar|donner|doy|das|da|damos|dan
+2|poner|mettre|pongo|pones|pone|ponemos|ponen
+2|salir|sortir|salgo|sales|sale|salimos|salen
+2|traer|apporter|traigo|traes|trae|traemos|traen
+3|querer|vouloir, aimer|quiero|quieres|quiere|queremos|quieren
+3|entender|comprendre|entiendo|entiendes|entiende|entendemos|entienden
+3|empezar|commencer|empiezo|empiezas|empieza|empezamos|empiezan
+3|pensar|penser|pienso|piensas|piensa|pensamos|piensan
+3|cerrar|fermer|cierro|cierras|cierra|cerramos|cierran
+3|preferir|préférer|prefiero|prefieres|prefiere|preferimos|prefieren
+3|sentarse|s'asseoir|me siento|te sientas|se sienta|nos sentamos|se sientan
+3|despertarse|se réveiller|me despierto|te despiertas|se despierta|nos despertamos|se despiertan
+3|divertirse|s'amuser|me divierto|te diviertes|se divierte|nos divertimos|se divierten
+3|tener|avoir|tengo|tienes|tiene|tenemos|tienen
+3|venir|venir|vengo|vienes|viene|venimos|vienen
+4|poder|pouvoir|puedo|puedes|puede|podemos|pueden
+4|almorzar|dîner|almuerzo|almuerzas|almuerza|almorzamos|almuerzan
+4|encontrar|trouver|encuentro|encuentras|encuentra|encontramos|encuentran
+4|dormir|dormir|duermo|duermes|duerme|dormimos|duermen
+4|volver|revenir|vuelvo|vuelves|vuelve|volvemos|vuelven
+4|recordar|se souvenir|recuerdo|recuerdas|recuerda|recordamos|recuerdan
+4|acostarse|se coucher|me acuesto|te acuestas|se acuesta|nos acostamos|se acuestan
+4|jugar|jouer|juego|juegas|juega|jugamos|juegan
+5|pedir|demander, commander|pido|pides|pide|pedimos|piden
+5|repetir|répéter|repito|repites|repite|repetimos|repiten
+5|seguir|suivre, continuer|sigo|sigues|sigue|seguimos|siguen
+5|servir|servir|sirvo|sirves|sirve|servimos|sirven
+5|vestirse|s'habiller|me visto|te vistes|se viste|nos vestimos|se visten
+5|decir|dire|digo|dices|dice|decimos|dicen
+6|oír|entendre|oigo|oyes|oye|oímos|oyen
+`.trim().split("\n").map(l=>{const p=l.split("|");return{g:+p[0],inf:p[1],fr:p[2],f:p.slice(3)}});
 
-[1,"À quels courants philosophiques associe-t-on Descartes ?","Rationalisme et dualisme","Empirisme et scepticisme","Physicalisme et déterminisme","Stoïcisme et matérialisme","Descartes fonde le savoir sur la raison (rationalisme) et sépare l'âme du corps (dualisme)."],
-[1,"Que désigne le « bon sens » chez Descartes ?","La raison, capacité de distinguer le vrai du faux, égale chez tous","L'expérience acquise avec l'âge","Le respect des traditions","L'intuition des sens","Le bon sens (la raison) est naturellement égal chez tous les humains et les distingue des animaux."],
-[1,"Selon Descartes, pourquoi nos opinions diffèrent-elles ?","Parce que nous n'utilisons pas la même méthode pour conduire nos pensées","Parce que certains sont plus intelligents que d'autres","Parce que les sens varient d'une personne à l'autre","Parce que Dieu l'a voulu ainsi","Avoir l'esprit bon ne suffit pas : le principal est de bien l'appliquer."],
-[1,"Quelle discipline plaît à Descartes durant ses études, et pourquoi ?","Les mathématiques, pour leur certitude et leur évidence","La philosophie, parce que tout y est démontré","La théologie, parce qu'elle vient de Dieu","L'histoire, parce qu'elle décrit des faits","La philosophie traditionnelle n'apporte aucune certitude (tout y est disputé) ; seules les mathématiques le satisfont."],
-[1,"Que lui apprend l'étude du « grand livre du monde » (voyages) ?","À se méfier de la simple coutume","À faire confiance aux traditions","Que les sens ne trompent jamais","Que les livres contiennent toute la vérité","En observant d'autres cultures, il voit que ce qu'on croit par coutume n'est pas forcément vrai."],
-[1,"Que signifie la métaphore de l'architecte ?","Il faut faire table rase de ses vieilles opinions et tout reconstruire avec sa propre raison","Il faut imiter les grands penseurs du passé","La science doit servir à bâtir des villes","Le savoir se construit toujours à plusieurs","Une maison bâtie par un seul architecte est plus solide qu'une vieille ville rafistolée par plusieurs."],
-[1,"Quelle règle de la méthode demande de n'accepter que ce qui est clair et distinct, en évitant la précipitation et les préjugés ?","L'évidence","L'analyse","La synthèse","Le dénombrement","Règle 1 : ne jamais rien recevoir pour vrai sans le connaître évidemment comme tel."],
-[1,"Que demande la règle de l'analyse (règle 2) ?","Diviser chaque problème en parcelles simples","Vérifier qu'on n'a rien oublié","Aller du simple au complexe","Douter de tout","L'analyse consiste à diviser chaque difficulté en autant de parcelles que nécessaire."],
-[1,"Quelles sont, dans l'ordre, les règles 3 et 4 de la méthode ?","La synthèse (aller du simple au complexe), puis le dénombrement (revues complètes)","L'évidence, puis l'analyse","Le dénombrement, puis la synthèse","Le doute, puis le Cogito","Ordre complet : évidence, analyse, synthèse, dénombrement."],
-[1,"À quoi sert la « morale par provision » ?","À servir d'abri temporaire pour vivre et agir pendant qu'il remet tout en doute","À prouver l'existence de Dieu","À remplacer définitivement la religion","À fonder la science physique","Elle est provisoire : elle permet d'agir normalement en attendant de trouver la vérité."],
-[1,"Que prescrit la 1re maxime de la morale par provision ?","Obéir aux lois, aux coutumes et à la religion de son pays, et suivre les opinions modérées","Douter de toutes les lois","Changer l'ordre du monde","Ne suivre que ses désirs","Descartes évite les extrêmes et se conforme aux usages de son pays pendant sa recherche."],
-[1,"Qu'illustre l'image du voyageur perdu en forêt ?","La 2e maxime : être ferme et résolu dans ses actions","Le doute radical","La tromperie des sens","La 1re maxime : obéir aux lois de son pays","Mieux vaut marcher tout droit dans une direction choisie que tourner en rond ou hésiter."],
-[1,"La 3e maxime (« changer ses désirs plutôt que l'ordre du monde ») reflète quelle influence ?","Le stoïcisme","L'empirisme","Le protestantisme","Le scepticisme","Seules nos pensées sont entièrement en notre pouvoir : idée stoïcienne."],
-[1,"Lequel n'est PAS un des trois motifs du doute radical (Partie 4) ?","Les livres anciens se contredisent","Les sens nous trompent parfois","Nos raisonnements peuvent contenir des erreurs","On ne peut pas prouver qu'on ne rêve pas","Les trois motifs sont les sens, les raisonnements et le rêve."],
-[1,"Pourquoi le Cogito est-il une certitude indestructible ?","Parce que pour douter et penser, il faut nécessairement exister","Parce que les sens le confirment","Parce que la Bible l'affirme","Parce que tout le monde est d'accord","Même en supposant que tout est faux, celui qui pense doit être quelque chose : « Je pense, donc je suis »."],
-[1,"Que désigne la « res cogitans » ?","L'âme, substance pensante entièrement distincte du corps","Le corps matériel","Le cerveau","L'idée de Dieu","Res cogitans = l'âme pensante ; res extensa = le corps matériel. C'est le dualisme."],
-[1,"Comment Descartes prouve-t-il l'existence de Dieu ?","Un être imparfait ne peut inventer seul l'idée de perfection ; elle vient donc d'un être parfait","Par l'observation de l'ordre de la nature","Par l'autorité de l'Église","Par le témoignage des sens","Il doute, donc il est imparfait ; pourtant il a l'idée d'un être parfait, qui doit venir de Dieu."],
-[1,"Quel rôle joue Dieu dans la connaissance chez Descartes ?","Étant parfait et non trompeur, il garantit la vérité des idées claires et distinctes","Il rend la science inutile","Il nous trompe pour nous mettre à l'épreuve","Il garantit la fiabilité des sens seulement","Un Dieu parfait ne peut tromper : il est le garant de la vérité de nos idées claires et distinctes."],
-[1,"Comment Descartes décrit-il le fonctionnement des corps vivants (Partie 5) ?","De façon purement mécanique, selon les lois de la physique (le cœur est une pompe)","Comme animés par une âme dans chaque organe","Comme un mystère hors de portée de la science","Comme un flux de perceptions","C'est la thèse du corps-machine : la nature fonctionne mécaniquement."],
-[1,"Quels sont les deux tests de Descartes pour distinguer un humain d'un automate ou d'un animal ?","Le langage véritable et la raison comme « instrument universel »","La mémoire et l'émotion","La douleur et le plaisir","La marche debout et l'usage d'outils","Seul l'humain arrange ses mots de façon créative et s'adapte par la raison à toute situation nouvelle."],
-[1,"Quelle conséquence Descartes tire-t-il pour les animaux et pour l'âme humaine ?","Les animaux n'ont pas d'âme pensante ; l'âme humaine, indépendante du corps, est immortelle","Les animaux pensent comme nous","L'âme humaine meurt avec le corps","Les animaux ont une âme immortelle","Les animaux sont des machines ; l'âme humaine ne dépend pas du corps et ne meurt pas avec lui."],
-[1,"Quelle critique moderne adresse-t-on à la thèse de l'animal-machine ?","Des études montrent que des animaux pensent (corbeau, chimpanzé, pie)","Les animaux ont une âme immortelle","Les machines parlent mieux que les humains","Le cœur n'est pas une pompe","Le corbeau fabrique des outils, le chimpanzé devine la pensée d'autrui, la pie se reconnaît dans un miroir."],
-[1,"Quel est le but de la science selon Descartes (Partie 6) ?","Nous rendre « comme maîtres et possesseurs de la nature », surtout pour faire progresser la médecine","Contempler la nature sans y toucher","Défendre la philosophie des écoles","Prouver les Écritures","Une philosophie pratique doit remplacer la philosophie théorique ; la santé est le premier bien de la vie."],
-[1,"Quelle critique actuelle fait-on à l'idée de « maîtres et possesseurs de la nature » ?","Elle a contribué à la crise écologique","Elle a freiné la médecine","Elle a renforcé l'autorité de l'Église","Elle a nié l'existence de la matière","Voir la nature comme un objet à dominer a eu des conséquences environnementales."],
+// phrase|explication|bonne réponse|autres choix…
+const QCM=`
+Yo ___ de Montreal.|Origine = ser de.|soy|estoy|tengo|hay
+Cancún ___ en México.|Où se trouve un lieu = estar.|está|es|hay|tiene
+En Quebec ___ un hotel de hielo.|Il y a = hay (devant un, una).|hay|está|es|tiene
+Yo ___ veintiún años.|L'âge se dit avec tener.|tengo|soy|estoy|hago
+La comida ___ muy caliente.|État d'une chose = estar.|está|hace|tiene|hay
+Hoy ___ mucho calor.|Météo = hacer.|hace|está|es|tiene
+Mi barrio ___ muy tranquilo.|Description = ser.|es|está|hay|tiene
+¿Cómo ___ usted? — Muy bien, gracias.|Santé, état = estar.|está|es|tiene|hace
+___ las tres y media.|Heure au pluriel = son las…|Son|Es|Están|Hay
+___ la una y cuarto.|Une heure, au singulier = es la una.|Es|Son|Está|Hay
+El banco ___ en la calle Princesa.|Avec el, la : estar (pas hay).|está|hay|es|tiene
+Yo ___ que estudiar.|Devoir = tener que + infinitif.|tengo|debo de|soy|voy
+Ella ___ camarera.|Profession = ser, sans article.|es|está|tiene|hay
+Yo ___ hambre.|Avoir faim = tener hambre.|tengo|estoy|soy|hago
+Hace ___ frío.|Frío est un nom : mucho.|mucho|muy|mucha|muchos
+Las playas son ___ bonitas.|Devant un adjectif : muy.|muy|mucho|muchas|mucha
+Hay ___ escuelas.|Mucho s'accorde : féminin pluriel.|muchas|muy|mucho|muchos
+Me gusta ___ el verano.|Après un verbe : mucho.|mucho|muy|mucha|muchos
+___ gente no vive en el centro.|La gente est féminin singulier.|Mucha|Muchas|Mucho|Muy
+Me levanto ___ temprano.|Devant un adverbe : muy.|muy|mucho|mucha|muchos
+Este año voy ___ España.|Direction = a.|a|en|de|por
+Vivo ___ Quebec.|Lieu où l'on est = en.|en|a|de|por
+Trabajo ___ la mañana.|Le matin = por la mañana.|por|en|a|de
+Me levanto ___ las seis.|À six heures = a las seis.|a|en|por|de
+Estudio español ___ viajar.|But = para + infinitif.|para|por|porque|a
+Mañana voy ___ estudiar.|Futur proche = ir a + infinitif.|a|de|que|para
+El museo está cerca ___ restaurante.|de + el = del.|del|de el|al|de
+El sábado voy ___ cine.|a + el = al.|al|a el|del|en
+Yo quiero ___ mi papá.|Aimer une personne = querer a.|a|de|por|para
+Tengo una reservación ___ esta noche.|Pour ce soir = para esta noche.|para|por|a|en
+A mí me ___ los deportes.|Sujet pluriel (los deportes) : gustan.|gustan|gusta|gusto|gustamos
+A mi hermana ___ gusta bailar.|Elle : le.|le|la|se|les
+A ellos no ___ gusta nada el invierno.|Eux : les.|les|le|se|los
+¿A ti ___ gustan las películas de horror?|Toi : te.|te|tu|ti|se
+Nos ___ viajar y esquiar.|Avec des infinitifs : gusta au singulier.|gusta|gustan|gustamos|gustar
+A ___ me gusta la primavera.|Après une préposition : mí (avec accent).|mí|yo|me|mi
+No hay ___ restaurante.|Aucun + nom masculin = ningún.|ningún|ninguna|ninguno|nada
+No hay ___ iglesia.|Aucune = ninguna.|ninguna|ningún|nada|nadie
+Hay ___ gente en el pueblo.|La gente est féminin singulier.|poca|pocas|poco|pocos
+No hago ___.|Rien = nada.|nada|nadie|nunca|ningún
+No hay ___ en la recepción.|Personne = nadie.|nadie|nada|nunca|ninguna
+Hay ___ parques.|Bastante prend seulement un -s au pluriel.|bastantes|bastante|bastantas|muy
+Aquí tiene ___ llaves. (vos clés)|Vos = sus.|sus|su|tus|vuestras
+___ ciudad es muy bonita. (notre ville)|Notre + nom féminin = nuestra.|Nuestra|Nuestro|Nuestras|Nos
+¿___ es tu número de teléfono?|Quel + verbe = cuál.|Cuál|Qué|Cómo|Quién
+¿___ hora es?|Quel + nom = qué.|Qué|Cuál|Cómo|Cuánto
+¿___ vas el sábado?|Destination = adónde.|Adónde|Dónde|De dónde|Cuándo
+María ___ Isabel|y devient e devant le son i.|e|y|o|u
+« À plus tard ! » se dit…|Jamais « a luego ».|¡Hasta luego!|¡A luego!|¡Buenos días!|¡Hola!
+« Bonjour ! » le matin se dit…|Toujours au pluriel.|¡Buenos días!|¡Buen día!|¡Buena mañana!|¡Buenas tardes!
+¿A qué hora ___ la clase?|Empezar : e → ie.|empieza|empeza|empiezan|empezar
+Yo me ___ a las once.|Acostarse : o → ue.|acuesto|acosto|acuesta|acostar
+`.trim().split("\n").map(l=>{const p=l.split("|");return{q:p[0],ex:p[1],ok:p[2],opts:p.slice(2)}});
 
-[2,"À quels courants philosophiques associe-t-on Hume ?","Empirisme et scepticisme","Rationalisme et dualisme","Dualisme et idéalisme","Physicalisme et stoïcisme","Pour Hume, toute connaissance vient de l'expérience sensible."],
-[2,"Chez Hume, que sont les « impressions » ?","Nos perceptions les plus fortes et les plus vives, ressenties sur le coup","Des idées innées","Des souvenirs lointains","Des raisonnements logiques","Voir, entendre, toucher, aimer, souffrir : ce qu'on ressent directement."],
-[2,"Et les « idées », selon Hume ?","Des copies affaiblies des impressions","Des vérités placées en nous par Dieu","Des perceptions plus vives que les sensations","Des créations pures de la raison","La pensée la plus vive reste inférieure à la sensation la plus faible."],
-[2,"Que montre l'exemple de la « montagne d'or » ?","Que l'esprit ne fait que combiner des matériaux déjà reçus par les sens","Que l'imagination crée à partir de rien","Que les sens nous trompent","Que certaines idées sont innées","Montagne d'or = idée d'or + idée de montagne, deux choses déjà vues."],
-[2,"Comment Hume explique-t-il l'idée de Dieu ?","Ce sont nos qualités humaines (bonté, sagesse) agrandies à l'infini","C'est une idée innée","Elle est prouvée par la raison","Elle vient d'une révélation","Même l'idée de Dieu vient de l'expérience, contre Descartes qui la dit innée."],
-[2,"Que prouve l'exemple de l'aveugle de naissance ?","Sans impression sensible, l'idée ne peut pas entrer dans l'esprit","La raison compense les sens","Les couleurs n'existent pas","Les idées sont innées","L'aveugle n'a aucune idée des couleurs, le sourd aucune idée des sons."],
-[2,"Quel statut Hume donne-t-il au cas de la nuance de bleu manquante ?","C'est une exception trop rare pour invalider la règle générale","Il réfute tout l'empirisme","Il prouve les idées innées","Il montre que les sens sont trompeurs","Hume admet l'exception mais la juge mineure."],
-[2,"Que conclut Hume d'un mot philosophique (comme « âme ») qui ne correspond à aucune impression ?","C'est un terme vide de sens","C'est une vérité supérieure","C'est une idée innée","C'est une idée claire et distincte","Toute idée légitime doit pouvoir être ramenée à une impression."],
-[2,"Pourquoi n'y a-t-il pas d'idée d'un « moi » permanent selon Hume ?","Il faudrait une impression qui reste identique toute la vie, or aucune n'est fixe","Parce que l'âme est immatérielle","Parce que Dieu nous le cache","Parce que la mémoire est parfaite","Joie, douleur, chaud, froid se succèdent sans arrêt : aucune impression constante ne fonde l'idée du moi."],
-[2,"Qu'est-ce que le « moi » selon Hume ?","Une collection de perceptions en flux perpétuel","Une âme simple, fixe et immortelle","Un cerveau à double aspect","Une machine à survie","En regardant en lui, Hume ne trouve jamais de moi pur, seulement des perceptions qui se succèdent."],
-[2,"Que signifie la comparaison de l'esprit à un théâtre ?","Des perceptions y défilent sans cesse, sans qu'on connaisse de scène fixe","Le moi est un acteur qui joue un rôle","La vie est un mensonge","Dieu est le metteur en scène","Il n'y a que le défilé des perceptions, pas de lieu stable derrière elles."],
-[2,"Par quels deux liens la mémoire produit-elle l'illusion d'une identité continue ?","La ressemblance et la causalité","L'évidence et l'analyse","Le langage et la raison","La longévité et la fidélité","Ces liens facilitent la transition de l'imagination, d'où la fiction d'un moi stable (image de la république)."],
-[2,"Sur l'origine du savoir, comment s'opposent Descartes et Hume ?","Descartes : raison et idées innées ; Hume : sens et expérience","Descartes : sens ; Hume : raison pure","Les deux sont empiristes","Descartes : mémoire ; Hume : foi","Rationalisme contre empirisme."],
-[2,"Sur la fiabilité des sens, comment s'opposent-ils ?","Descartes s'en méfie ; pour Hume, les impressions sont la source la plus vive et la plus sûre","Les deux s'en méfient également","Descartes s'y fie entièrement ; Hume les rejette","Aucun des deux n'en parle","Descartes : les sens trompent. Hume : tout part des impressions sensibles."],
+const DECKS={n:"Nourriture et restaurant",b:"Le quartier",t:"Le temps",f:"Famille et personnes",x:"Petits mots fréquents"};
+// paquet|espagnol|français
+const VOC=`
+n|el menú|le menu
+n|la cuenta|l'addition
+n|la propina|le pourboire
+n|el postre|le dessert
+n|de primero / de segundo|en entrée / comme plat principal
+n|la sopa|la soupe
+n|la ensalada|la salade
+n|las patatas fritas|les frites
+n|el bocadillo|le sandwich
+n|el pollo|le poulet
+n|el conejo|le lapin
+n|la carne|la viande
+n|el pescado|le poisson
+n|el jamón|le jambon
+n|el atún|le thon
+n|la gamba|la crevette
+n|la verdura|les légumes
+n|el tomate|la tomate
+n|la lechuga|la laitue
+n|la cebolla|l'oignon
+n|el maíz|le maïs
+n|el arroz|le riz
+n|el pan|le pain
+n|el huevo|l'œuf
+n|el queso|le fromage
+n|la salsa|la sauce
+n|el helado|la crème glacée
+n|la tarta|le gâteau
+n|la fresa|la fraise
+n|el plátano|la banane
+n|el agua|l'eau
+n|la cerveza|la bière
+n|el vino|le vin
+n|el refresco|la boisson gazeuse
+n|el café con leche|le café au lait
+n|el té|le thé
+n|el azúcar|le sucre
+n|el hielo|la glace, les glaçons
+n|al horno|au four
+n|en efectivo|comptant
+n|la tarjeta de crédito|la carte de crédit
+n|el camarero / la camarera|le serveur / la serveuse
+n|enseguida|tout de suite
+n|traer|apporter
+n|pedir|commander, demander
+n|tomar|boire, prendre
+n|desayunar / almorzar / cenar|déjeuner / dîner / souper
+b|el barrio|le quartier
+b|la ciudad|la ville
+b|el pueblo|le village
+b|el centro de la ciudad|le centre-ville
+b|la calle|la rue
+b|la esquina|le coin de la rue
+b|la plaza|la place
+b|el parque|le parc
+b|la zona verde|l'espace vert
+b|la escuela|l'école
+b|el colegio|le collège, le cégep
+b|la biblioteca|la bibliothèque
+b|el banco|la banque
+b|la tienda|le magasin
+b|el cine|le cinéma
+b|el museo|le musée
+b|la iglesia|l'église
+b|la estación del metro|la station de métro
+b|la farmacia|la pharmacie
+b|la granja|la ferme
+b|el hotel|l'hôtel
+b|la habitación|la chambre
+b|la llave|la clé
+b|la playa|la plage
+b|la isla|l'île
+b|limpio / sucio|propre / sale
+b|tranquilo / ruidoso|tranquille / bruyant
+b|bonito|beau, joli
+b|a la izquierda / a la derecha|à gauche / à droite
+b|al lado de|à côté de
+b|cerca de / lejos de|près de / loin de
+b|seguir recto|continuer tout droit
+b|doblar|tourner
+b|la gente|les gens
+b|el dinero|l'argent
+t|lunes, martes, miércoles|lundi, mardi, mercredi
+t|jueves, viernes|jeudi, vendredi
+t|sábado, domingo|samedi, dimanche
+t|el fin de semana|la fin de semaine
+t|enero, febrero, marzo|janvier, février, mars
+t|abril, mayo, junio|avril, mai, juin
+t|julio, agosto, septiembre|juillet, août, septembre
+t|octubre, noviembre, diciembre|octobre, novembre, décembre
+t|el invierno|l'hiver
+t|la primavera|le printemps
+t|el verano|l'été
+t|el otoño|l'automne
+t|hoy / ayer / mañana|aujourd'hui / hier / demain
+t|ahora|maintenant
+t|antes / después|avant / après
+t|temprano / tarde|tôt / tard
+t|siempre / nunca|toujours / jamais
+t|a veces|parfois
+t|a menudo|souvent
+t|otra vez|une autre fois
+t|ya / todavía|déjà / encore
+t|todavía no|pas encore
+t|pronto|bientôt
+t|esta noche|ce soir
+t|mañana por la mañana|demain matin
+t|anoche|hier soir
+t|la semana que viene|la semaine prochaine
+t|todos los días|tous les jours
+t|el cumpleaños|la fête, l'anniversaire
+t|hace calor / hace frío|il fait chaud / il fait froid
+t|nieva / llueve|il neige / il pleut
+f|el padre, el papá|le père
+f|la madre, la mamá|la mère
+f|los padres|les parents
+f|el hermano / la hermana|le frère / la sœur
+f|el abuelo / la abuela|le grand-père / la grand-mère
+f|el tío / la tía|l'oncle / la tante
+f|el primo / la prima|le cousin / la cousine
+f|el hijo / la hija|le fils / la fille
+f|el esposo / la esposa|le mari / la femme
+f|el amigo / la amiga|l'ami / l'amie
+f|el apellido|le nom de famille
+f|el nombre|le prénom, le nom
+f|la edad|l'âge
+f|el trabajo|le travail
+f|el curso, la clase|le cours
+x|y / o / pero|et / ou / mais
+x|también / tampoco|aussi / non plus
+x|algo / nada|quelque chose / rien
+x|alguien / nadie|quelqu'un / personne
+x|sí / si|oui / si
+x|claro, por supuesto|bien sûr
+x|así|comme ça
+x|aquí|ici
+x|eso|ça
+x|sólo|seulement
+x|muy|très
+x|mucho|beaucoup
+x|un poco|un peu
+x|por favor|s'il vous plaît
+x|muchas gracias / de nada|merci beaucoup / de rien
+x|con mucho gusto|avec plaisir
+x|porque|parce que
+x|para|pour
+x|con / sin|avec / sans
+x|ningún, ninguna|aucun, aucune
+x|algunos, algunas|quelques
+x|varios, varias|plusieurs
+x|bastante|assez
+x|demasiado|trop
+x|pocos, pocas|peu de
+`.trim().split("\n").map(l=>{const p=l.split("|");return{d:p[0],es:p[1],fr:p[2]}});
 
-[3,"Quelle est la question du problème corps-esprit ?","L'esprit est-il la même chose que le cerveau physique, ou autre chose ?","Le corps existe-t-il vraiment ?","Les animaux ont-ils un cerveau ?","Dieu a-t-il créé l'âme ?","Il est évident que la conscience dépend du corps ; reste à savoir si elle s'y réduit."],
-[3,"Que montre l'expérience de pensée du chocolat chez Nagel ?","En ouvrant le crâne, on voit des neurones, jamais le goût vécu","Le goût est une illusion","Le cerveau ne joue aucun rôle dans la conscience","L'âme goûte sans le corps","On peut ouvrir la tête, pas l'esprit : l'expérience subjective n'est pas observable de l'extérieur."],
-[3,"Quelle critique fait-on au dualisme selon Nagel ?","Il paraît dépassé et peu scientifique, puisque tout dans l'univers est fait de matière","Il est trop matérialiste","Il nie l'existence de l'esprit","Il rend la science impossible","Notre corps se développe à partir d'une cellule : où et quand une âme non physique s'ajouterait-elle ?"],
-[3,"Que soutient le physicalisme ?","Les états mentaux ne sont que des processus physiques du cerveau","L'humain est un corps plus une âme","Le cerveau a deux aspects","La matière n'existe pas","Pour le physicalisme (matérialisme), l'humain n'est que matière."],
-[3,"Quelle critique Nagel fait-il au physicalisme ?","On peut décomposer l'eau en H2O, mais pas ce que ça fait de goûter l'eau","Il n'est pas assez scientifique","Il contredit la religion","Il nie l'existence du cerveau","Une expérience vécue de l'intérieur ne se réduit pas à des composantes physiques."],
-[3,"Qu'affirme la théorie du double aspect, privilégiée par Nagel ?","Un seul cerveau possède un aspect physique (externe) et un aspect mental (interne)","Deux substances séparées interagissent","Seul l'aspect physique est réel","Seul l'esprit existe","Ni dualisme ni matérialisme pur : une seule chose, deux aspects inséparables."],
-[3,"Que conclut Nagel sur la science physique ?","Elle a progressé en laissant l'esprit de côté ; une théorie purement physique n'expliquera probablement pas tout","Elle expliquera bientôt la conscience","Elle est fausse","Elle prouve le dualisme","Il existe une réalité physique (observable par tous) et une réalité mentale (vécue de l'intérieur)."],
-
-[4,"Quelle est la thèse centrale de Dawkins ?","Les organismes sont des « machines à survie » fabriquées par leurs gènes","Les organismes vivent pour le bien de l'espèce","L'humain est naturellement altruiste","La culture n'a aucun effet sur le comportement","La préservation des gènes est la raison ultime de notre existence."],
-[4,"Selon Dawkins, que valent les explications de l'existence humaine d'avant Darwin (1859) ?","Rien, scientifiquement","Elles restent les meilleures","Elles sont confirmées par la génétique","Elles complètent Darwin","Darwin marque la rupture : avant lui, aucune réponse sérieuse au « pourquoi on existe »."],
-[4,"Comment Dawkins définit-il un acte « altruiste » ?","Un acte qui augmente les chances de survie d'un autre aux dépens de l'acteur","Un acte fait avec une intention généreuse","Un acte moralement bon","Un acte qui profite à toute l'espèce","Définition comportementale, pas morale : il ne parle ni d'intentions ni de sentiments."],
-[4,"Qu'est-ce qu'un « gène égoïste » ?","Un gène qui, mécaniquement, maximise sa propre réplication face aux gènes rivaux","Un gène qui rend son porteur méchant","Un gène présent seulement chez l'humain","Un gène qui a des intentions conscientes","« Égoïste » décrit un effet, pas une volonté."],
-[4,"Quel argument Dawkins oppose-t-il à la « sélection de groupe » ?","Un seul rebelle égoïste dans un groupe d'altruistes survivrait mieux et aurait plus de descendants","Les groupes n'existent pas dans la nature","Les altruistes vivent plus longtemps","Les espèces ne meurent jamais","L'unité réelle de l'évolution est donc le gène, pas le groupe."],
-[4,"Comment Dawkins explique-t-il la mère oiseau qui feint d'être blessée devant un renard ?","Elle protège les copies de ses gènes présentes chez ses poussins","Elle agit pour le bien de l'espèce","Elle agit par amour conscient","C'est une erreur de l'évolution","L'altruisme apparent sert les gènes partagés avec la famille."],
-[4,"Qu'est-ce que le « réplicateur » ?","Une molécule apparue par hasard dans la soupe originelle, capable de se copier (ancêtre de l'ADN)","La première cellule vivante","Un animal qui imite les autres","Une machine à survie","Tout commence avec une molécule capable de faire des copies d'elle-même, il y a environ 4 milliards d'années."],
-[4,"Quelles sont les trois qualités des meilleurs réplicateurs ?","Longévité, fécondité, fidélité","Force, vitesse, intelligence","Évidence, analyse, synthèse","Raison, langage, culture","Durer longtemps, se copier vite, se copier sans erreur (les rares erreurs permettent l'évolution)."],
-[4,"Pourquoi les réplicateurs ont-ils construit des « machines à survie » ?","En compétition pour des ressources limitées, ils se sont fabriqué des abris protecteurs (cellules, puis corps)","Pour le bien de l'espèce","Par choix conscient","Parce que Dieu l'a voulu","Les corps sont les abris que les gènes se sont construits."],
-[4,"En quoi l'humain fait-il exception selon Dawkins ?","Grâce à la culture et à l'apprentissage, il peut déjouer ses gènes et choisir l'altruisme","Il n'a pas de gènes égoïstes","Il possède une âme immortelle","Il doit moralement être égoïste","Dawkins décrit la nature ; il ne dit pas que nous devons être égoïstes."],
-
-[5,"Quand se produit la « Révolution cognitive » selon Harari ?","Il y a environ 70 000 ans","Il y a environ 4 milliards d'années","Il y a environ 100 000 ans","Au XVIe siècle","Elle donne à Sapiens un langage d'une souplesse unique ; il y a 100 000 ans, il n'était pas supérieur à Neandertal."],
-[5,"Que permet le commérage, et jusqu'à quelle limite ?","Coopérer en groupes soudés jusqu'à environ 150 personnes (seuil de Dunbar)","Coopérer avec des millions d'inconnus","Chasser le bison","Modifier son ADN","Savoir qui est honnête et qui triche soude le groupe, mais pas au-delà d'environ 150."],
-[5,"Quel est le trait unique du langage humain selon Harari ?","Parler de choses qui n'existent pas (la fiction)","Signaler un danger","Bavarder sur les autres","Imiter des sons","Les mythes communs permettent la coopération de masse entre inconnus."],
-[5,"Comment Sapiens dépasse-t-il la limite de 150 personnes ?","En croyant collectivement à des mythes communs (dieux, nations, lois, argent)","En augmentant la taille de son cerveau","En éliminant le commérage","Par mutations génétiques rapides","Les fictions partagées font coopérer des millions d'inconnus."],
-[5,"Qu'est-ce que Peugeot SA dans l'exemple de Harari ?","Une « fiction juridique » qui existe parce que tout le monde y croit","Ses usines et ses voitures","Ses employés","Une réalité objective comme une rivière","L'entreprise est créée par des mots et des lois : une réalité imaginaire."],
-[5,"Qu'est-ce que la « double réalité » dans laquelle vit Sapiens ?","La réalité objective (rivières, lions) et la réalité imaginaire (argent, États, entreprises)","Le corps et l'âme","Le physique et le mental","Le passé et le futur","La réalité imaginaire est devenue si puissante que la survie des forêts dépend des lois et des entreprises."],
-[5,"Que veut dire « contourner le génome » ?","Changer ses comportements rapidement grâce aux mythes, sans changer son ADN","Modifier son ADN en laboratoire","Évoluer plus vite par mutations","Refuser toute culture","Les autres animaux sociaux ne changent d'organisation que lentement, par mutations génétiques."],
-[5,"Quel exemple Harari donne-t-il d'un comportement qui va contre l'instinct biologique ?","Le célibat des prêtres catholiques","La chasse au bison","Le commérage","La vie en tribu","Renoncer à se reproduire par croyance : la culture l'emporte sur la biologie."],
-[5,"Comment Harari résume-t-il le rapport biologie / histoire ?","La biologie fixe le terrain de jeu ; l'histoire et la culture inventent les règles","La biologie décide de tout","La culture a remplacé la biologie","Les deux n'ont aucun lien","Nos limites physiques sont biologiques, mais les règles du jeu sont culturelles."],
-
-[6,"Que signifie « l'homme est fou-sage » chez Morin ?","La raison de sapiens est indissociable de l'imaginaire, de l'erreur et de la folie (demens)","L'humain est surtout rationnel","L'humain alterne entre santé et maladie mentale","La folie doit être éliminée par la science","Il faut superposer au visage de sapiens celui de demens."],
-[6,"Selon Morin, d'où vient la vraie nouveauté d'Homo sapiens ?","De son rapport à la mort et à l'art, plus que de ses outils ou de sa logique","De la taille de son cerveau seulement","De l'invention de l'agriculture","De ses gènes égoïstes","La sépulture et la peinture montrent que la raison se mêle toujours à l'imaginaire."],
-[6,"Que révèle la sépulture selon Morin ?","Une double conscience : la mort est réelle (objective), mais on invente une survie (mythe, magie)","L'absence de pensée chez Neandertal","Un simple souci d'hygiène","La naissance de la science","L'humain sait qu'il meurt et, pour calmer l'angoisse, imagine la survie du « double »."],
-[6,"Qu'est-ce que la « brèche anthropologique » ?","Le déchirement entre le réel (la mort) et le désir d'immortalité","L'écart entre l'humain et le singe","La séparation de l'âme et du corps","La limite de 150 personnes","Elle naît de la tension entre conscience objective et conscience subjective de la mort."],
-[6,"À quoi Morin relie-t-il les peintures rupestres ?","Au mythe du « double », à la magie de la chasse et à la naissance de l'esthétique","À un simple passe-temps","À l'écriture comptable","À la méthode scientifique","Peindre le bison, c'est agir magiquement sur l'animal réel ; c'est aussi « l'homme imaginant »."],
-[6,"Pourquoi l'erreur se multiplie-t-elle chez l'humain ?","Moins contrôlé par ses instincts génétiques, il vit dans l'incertitude entre réel et imaginaire","Parce que ses sens sont défectueux","Parce qu'il manque de mémoire","Parce qu'il n'a pas de langage","L'ouverture au possible et à l'imaginaire a pour prix l'illusion et l'erreur."],
-[6,"Que désigne l'« ubris » ?","La démesure : émotions intenses et sans limite (extase, rage, guerres)","La prudence","L'instinct génétique","La sagesse","La violence animale reste limitée à la défense et à la faim, pas celle de l'humain."],
-[6,"Que conclut Morin sur la folie et le désordre humains ?","Ils sont liés à son génie : les progrès se font « à cause de, avec et malgré » ses délires","Ils ont handicapé l'humanité","Ils disparaîtront avec la raison","Ils viennent uniquement des gènes","La part de folie et d'erreur est inséparable de l'inventivité humaine."],
-
-[7,"Pourquoi l'humain est-il une « espèce fabulatrice » selon Huston ?","Il a un besoin vital d'inventer des histoires pour donner du Sens à sa vie","Il ment plus que les autres animaux","Il est incapable de connaître la réalité","Il préfère le divertissement au travail","L'univers n'a pas de sens en soi ; c'est l'humain qui en fabrique par ses récits."],
-[7,"Pourquoi l'humain perçoit-il sa vie comme un récit ?","Parce qu'il est le seul à savoir qu'il est né et qu'il va mourir","Parce qu'il sait écrire","Parce que ses gènes le programment","Parce que Dieu lui raconte","Un début, des péripéties, une fin : la conscience de la mort donne à la vie une forme narrative."],
-[7,"Que dit Huston de la mémoire ?","C'est une fiction : le cerveau trie, oublie et arrange les événements comme un romancier","C'est un enregistrement fidèle","Elle prouve l'existence d'un moi fixe","Elle est innée","Raconter sa vie, c'est déjà la mettre en récit."],
-[7,"Que montre l'exercice de la carte d'identité ?","Nom, date, pays, religion, métier : tout est convention apprise ; sans fictions, le formulaire reste vide","Notre identité est inscrite dans nos gènes","L'État contrôle les citoyens","L'âme est le vrai moi","On ne naît pas un soi, on le devient : le moi est une fiction."],
-[7,"Quel est le contenu de l'Arché-texte ?","« Tu es des nôtres, et les autres sont l'ennemi »","« Je pense, donc je suis »","« Le bon sens est bien partagé »","« Les gènes nous ont créés »","Ce récit soude le groupe, mais engendre paranoïa, racisme et guerres."],
-[7,"Qui exploite aujourd'hui le réflexe de l'Arché-texte, selon Huston ?","La pub, les médias et la politique, par le « storytelling »","Les romanciers","Les scientifiques","Les philosophes","Le storytelling joue sur le réflexe « nous contre eux »."],
-[7,"Comment se libérer de l'Arché-texte selon Huston ?","En découvrant d'autres cultures et en lisant des romans qui nous mettent à la place des autres","En rejetant toute fiction","En suivant la publicité et les médias","En s'isolant de son groupe","Les romans élargissent notre point de vue."],
-[7,"Que dit Huston des croyances (Dieu, au-delà) ?","Même sans existence objective, elles existent dans les têtes et ont des effets réels","Elles sont prouvées par la science","Elles n'ont aucun effet","Elles sont uniquement nuisibles","Consolation, entraide, art, mais aussi fanatisme."],
-[7,"Quelles sont les deux vérités distinguées par Huston ?","La vérité objective (science) et la vérité subjective (mythes et religions qui consolent)","La vérité innée et la vérité acquise","La vérité du corps et celle de l'âme","La vérité des gènes et celle du hasard","La science explique comment le monde fonctionne ; les mythes aident à supporter la souffrance et la mort."],
-
-[8,"Quelle question pose l'exemple de la cafétéria (gâteau ou pêche) ?","Pouvait-on vraiment choisir autrement, ou la décision était-elle fixée d'avance ?","Le goût est-il subjectif ?","Faut-il manger sainement ?","Les sens nous trompent-ils ?","« J'aurais pu prendre une pêche » : est-ce vrai ? C'est le problème du libre-arbitre."],
-[8,"Qu'est-ce que le déterminisme ?","Tout ce qui arrive, y compris nos choix, est rendu inévitable par ce qui précède","Tout arrive par pur hasard","Nos choix dépendent seulement de la volonté","Dieu décide de tout","Circonstances, désirs et événements antérieurs fixent le résultat."],
-[8,"Si le déterminisme est vrai, qu'est notre hésitation au moment de choisir ?","Le simple déroulement dans l'esprit d'un résultat déjà déterminé","La preuve que nous sommes libres","Un effet du hasard","Une intervention de l'âme","Délibérer ne changerait rien à l'issue, déjà fixée par ce qui précède."],
-[8,"Quelle conséquence morale le déterminisme entraîne-t-il ?","Blâmer un voleur revient à dresser un chien : il ne pouvait pas faire autrement","Les punitions doivent être plus sévères","Tout le monde devient également coupable","La morale devient plus solide","Sans possibilité d'agir autrement, la responsabilité morale devient douteuse."],
-[8,"En quoi consiste l'impasse sur le libre-arbitre selon Nagel ?","Déterminés, nous ne sommes pas libres ; indéterminés, nos actes arrivent sans cause et ne viennent pas de « moi » non plus","Le déterminisme est prouvé faux","Le hasard nous rend libres","La science a résolu la question","Dans les deux cas, la responsabilité échappe."],
-[8,"Quelle est la position finale de Nagel sur le libre-arbitre ?","Il reste perplexe : le sentiment de liberté pourrait être une illusion, mais l'idée de marionnette est difficile à accepter","Nous sommes parfaitement libres","Nous sommes entièrement déterminés, c'est prouvé","La question n'a aucun intérêt","Nagel ne tranche pas."],
-
-[9,"Synthèse : qui rejoint Hume sur l'idée que le « moi » est une construction ?","Nancy Huston (« moi, je est une fiction »)","Descartes, avec le Cogito","Dawkins, avec les réplicateurs","Luther, avec la Réforme","Hume : illusion produite par la mémoire ; Huston : fiction construite par les histoires, la langue et la culture."],
-[9,"Synthèse : qui s'oppose à Descartes en disant que l'humain ne se définit pas seulement par la raison logique ?","Morin, avec sapiens-demens","Dawkins, avec les réplicateurs","Nagel, avec le chocolat","Luther, avec la Réforme","Pour Morin, folie, mythes et démesure sont inséparables de l'intelligence."],
-[9,"Synthèse : quelle idée Harari et Huston partagent-ils ?","La force de l'humain est sa capacité d'inventer des fictions collectives","L'humain est une machine sans pensée","Seule la raison pure mène à la vérité","Le moi est une âme immortelle","Mythes, lois, argent, religions : ils permettent de coopérer, de contourner l'ADN et de supporter la réalité."],
-[9,"Synthèse : sur le corps et l'esprit, quelle position correspond à Nagel ?","Ni dualisme ni matérialisme pur : un seul cerveau à double aspect","Dualisme strict : âme séparée du corps-machine","Tout se réduit aux gènes","L'esprit n'est qu'une fiction culturelle","Descartes est dualiste ; Nagel propose le double aspect."],
-[9,"Synthèse : quelle nuance commune trouve-t-on chez Dawkins et Harari ?","La culture et l'apprentissage donnent à l'humain une souplesse unique face à la biologie","L'humain est entièrement programmé par ses gènes","La biologie n'a aucune influence","Seule la religion libère des instincts","Dawkins : on peut déjouer ses gènes. Harari : on contourne le génome par les mythes."],
-[9,"Synthèse : quel risque commun soulèvent le gène égoïste (Dawkins) et le déterminisme (Nagel) ?","Réduire l'humain à un robot ou une marionnette sans responsabilité morale","Rendre l'humain trop rationnel","Nier l'existence du corps","Prouver l'immortalité de l'âme","Si gènes ou circonstances fixent tous nos choix, la liberté et la responsabilité sont menacées."]
+const LETTRES=[
+{t:"Réserver une chambre d'hôtel",reg:"formel (usted)",c:["Écris au directeur d'un hôtel en Espagne pour réserver une chambre.","Dis quel jour tu vas arriver et quel jour tu penses t'en aller.","Demande s'il y a des chambres libres et combien ça coûte.","Demande ce qu'on peut faire dans la ville."],
+m:"Estimado señor:\n\nLe escribo para reservar una habitación doble en su hotel. Mi esposa y yo vamos a llegar el viernes quince de enero por la noche y pensamos irnos el lunes por la mañana. ¿Tiene habitaciones libres para esas fechas? ¿Cuánto cuesta una noche? También quiero saber qué se puede hacer en la ciudad en invierno.\n\nMuchas gracias.\n\nAtentamente,\nMario Tremblay"},
+{t:"Inviter une amie à Québec",reg:"ami (tú)",c:["Écris à une amie mexicaine pour l'inviter à Québec.","Dis quel temps il fait en hiver.","Dis ce qu'il y a à Québec et ce qu'on peut y faire.","Dis ce que vous allez faire samedi soir et pourquoi."],
+m:"Querida Ana:\n\n¿Qué tal estás? Te escribo para invitarte a Quebec el fin de semana que viene. En Quebec hace mucho frío en invierno, pero hay muchas cosas para hacer. Se puede visitar el Castillo Frontenac y el hotel de hielo. El sábado por la noche vamos a cenar en un restaurante mexicano porque me gustan mucho los tacos. ¿Puedes venir?\n\n¡Hasta pronto!\n\nUn abrazo,\nMario"},
+{t:"Te présenter à une famille d'accueil",reg:"formel (usted)",c:["Écris à la dame qui va t'accueillir à Madrid cet été.","Présente-toi : nom, âge, origine, études ou travail.","Dis ce que tu aimes et ce que tu n'aimes pas.","Dis quand tu vas arriver et pose une question sur son quartier."],
+m:"Estimada señora García:\n\nMe llamo Julie Roy, tengo dieciocho años y soy de Quebec, en Canadá. Estudio ciencias en el colegio y trabajo en un restaurante los sábados. Me gustan mucho los deportes y la música, pero no me gusta nada levantarme temprano. Voy a llegar a Madrid el dos de julio por la tarde. ¿Hay una estación de metro cerca de su casa?\n\nMuchas gracias.\n\nAtentamente,\nJulie Roy"},
+{t:"Décrire ton quartier",reg:"ami (tú)",c:["Écris à un ami espagnol pour lui décrire ton quartier.","Dis comment est ton quartier.","Dis ce qu'il y a et ce qu'il n'y a pas.","Dis où se trouve ta maison et pose-lui une question sur son quartier."],
+m:"Querido Pablo:\n\n¿Qué tal estás? Te escribo para hablarte de mi barrio. Vivo en Sainte-Foy, en Quebec. Mi barrio es muy tranquilo y muy limpio. Hay varios parques, algunas tiendas y bastantes restaurantes, pero no hay ningún cine. Mi casa está cerca del colegio, al lado de una farmacia. Me gusta mucho mi barrio porque hay muchas zonas verdes. ¿Cómo es tu barrio?\n\n¡Hasta pronto!\n\nUn abrazo,\nMario"},
+{t:"Raconter ta semaine",reg:"ami (tú)",c:["Écris à une amie colombienne pour lui décrire ta routine.","Dis à quelle heure tu te lèves et ce que tu fais le matin.","Dis à quelle heure tes cours commencent et finissent, et ce que tu fais le soir.","Dis ce que tu fais la fin de semaine et pose-lui une question."],
+m:"Querida Lucía:\n\n¿Cómo estás? Te escribo para hablarte de mi semana. Todos los días me levanto a las seis y media, desayuno y me voy para el colegio. Mis clases empiezan a las ocho y terminan a las cuatro. Por la noche hago la tarea y me acuesto a las once. Los sábados trabajo en una tienda y los domingos juego al hockey con mis amigos. ¿Qué haces tú los fines de semana?\n\nUn abrazo,\nJulie"},
+{t:"Réserver une table au restaurant",reg:"formel (usted)",c:["Écris au gérant d'un restaurant pour réserver une table.","Dis combien vous êtes, quel jour et à quelle heure vous voulez souper.","Dis ce qu'une personne du groupe n'aime pas et demande s'il y a d'autres plats.","Demande si on peut payer par carte de crédit."],
+m:"Estimado señor:\n\nLe escribo para reservar una mesa en su restaurante. Somos cuatro personas y queremos cenar el sábado veinte de diciembre a las siete y media de la noche. A mi hermana no le gusta la carne. ¿Tienen platos con pescado o verdura? También quiero saber si se puede pagar con tarjeta de crédito.\n\nMuchas gracias.\n\nAtentamente,\nMario Tremblay"}
 ];
 
-const $=id=>document.getElementById(id);
-const screens=["start","quiz","end"];
-const show=n=>screens.forEach(s=>$(s).hidden=s!==n);
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-
-let picked=new Set(S.map((_,i)=>i)), order=[], pos=0, score=0, missed=[], per={}, locked=false;
-
-function buildChips(){
-  const box=$("chips");box.textContent="";
-  S.forEach((name,i)=>{
-    const n=Q.filter(q=>q[0]===i).length;
-    const b=document.createElement("button");
-    b.type="button";b.className="chip";b.setAttribute("aria-pressed",picked.has(i));
-    b.append(name);const sm=document.createElement("small");sm.textContent=n;b.append(sm);
-    b.onclick=()=>{picked.has(i)?picked.delete(i):picked.add(i);refreshStart()};
-    box.append(b);
-  });
+/* ===================== OUTILS ===================== */
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const PRON=new Set(["yo","tú","usted","ustedes","nosotros","nosotras","él","ella","ellos","ellas"]);
+function norm(s){
+  s=String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[.,;:!¡…]/g," ").replace(/\s+/g," ").trim();
+  s=s.split(" ").map(t=>{const bare=t.replace(/[¿?]/g,"");return PRON.has(bare)?t.replace(bare,""):t}).join(" ");
+  return s.replace(/\s+/g," ").replace(/¿ /g,"¿").replace(/ \?/g,"?").trim();
 }
-function refreshStart(){
-  buildChips();
-  const n=Q.filter(q=>picked.has(q[0])).length;
-  $("count").textContent=n+" question"+(n>1?"s":"");
-  $("go").disabled=n===0;
-  $("toggleAll").textContent=picked.size===S.length?"Tout désélectionner":"Tout sélectionner";
+function loose(s){return norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?]/g,"").replace(/\s+/g," ").trim()}
+function grade(input,answers){
+  if(!String(input).trim())return"ko";
+  const n=norm(input);if(answers.some(a=>norm(a)===n))return"ok";
+  const l=loose(input);if(answers.some(a=>loose(a)===l))return"ortho";
+  return"ko";
 }
-$("toggleAll").onclick=()=>{picked=picked.size===S.length?new Set():new Set(S.map((_,i)=>i));refreshStart()};
-$("go").onclick=()=>{
-  let list=Q.map((_,i)=>i).filter(i=>picked.has(Q[i][0]));
-  if($("mix").checked)shuffle(list);
-  begin(list);
+function store(k,v){try{if(v===undefined){const x=localStorage.getItem(k);return x?JSON.parse(x):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+const fmt=n=>(Math.round(n*10)/10).toString().replace(".",",");
+function answersHtml(a){return a.map(x=>'<span class="es">'+esc(x)+"</span>").join(" &nbsp;ou&nbsp; ")}
+function fbHtml(r,answers){
+  if(r==="ok")return"✓ Correct ! "+(answers.length>1?"Aussi accepté : "+answersHtml(answers.slice(1)):"");
+  if(r==="ortho")return"≈ Presque : il y a une faute d'orthographe (accent, ñ, ¿ ou ¡). À l'examen : −0,2 point.<br>Réponse : "+answersHtml(answers.slice(0,1));
+  return"✗ Réponse attendue : "+answersHtml(answers);
+}
+
+/* ===================== HEURE ===================== */
+const HN=["","una","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce"];
+const MW={5:"cinco",10:"diez",15:"cuarto",20:"veinte",25:"veinticinco",30:"media"};
+function horaEs(h,m){
+  let H=h,tail="";
+  if(m>30){H=h%12+1;tail=" menos "+MW[60-m]}else if(m>0){tail=" y "+MW[m]}
+  const base=(H===1?"Es la una":"Son las "+HN[H])+tail+".";
+  return m===0?[base,base.replace(".", " en punto.")]:[base];
+}
+
+/* ===================== EXERCICE GÉNÉRIQUE ===================== */
+function drill(c,gen){
+  let ok=0,n=0,item,done;
+  function show(){
+    item=gen();done=false;
+    c.innerHTML='<div class="card"><div class="mut">'+esc(item.hint||"")+'</div><div class="prompt">'+item.prompt+'</div>'+
+    '<input type="text" class="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ta réponse en espagnol">'+
+    '<div class="row"><button class="primary" data-a="go">Vérifier</button><button data-a="skip">Passer</button><span class="score">'+ok+" / "+n+'</span></div><div class="fb"></div></div>';
+    const inp=$(".ans",c);inp.focus();
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});
+    $('[data-a="go"]',c).onclick=go;$('[data-a="skip"]',c).onclick=()=>{if(!done)check(true);else show()};
+  }
+  function check(skip){
+    const inp=$(".ans",c),r=skip?"ko":grade(inp.value,item.answers);
+    n++;if(r==="ok")ok++;done=true;
+    const fb=$(".fb",c);fb.className="fb "+r;fb.innerHTML=fbHtml(r,item.answers)+(item.note?'<br><span class="mut">'+esc(item.note)+"</span>":"");
+    inp.readOnly=true;$(".score",c).textContent=ok+" / "+n;
+    $('[data-a="go"]',c).textContent="Suivante →";$('[data-a="skip"]',c).style.display="none";
+  }
+  function go(){if(done)show();else check(false)}
+  show();
+}
+
+/* ===================== PRATIQUE ===================== */
+const pz=$("#pz"),pctl=$("#pctl");
+const MODES={
+ trad(){
+  pctl.innerHTML='<label>Thème : <select id="tcat"><option value="">Tous les thèmes</option>'+Object.keys(CATS).map(k=>'<option value="'+k+'">'+esc(CATS[k])+"</option>").join("")+"</select></label>";
+  let bag=[];
+  const start=()=>{const k=$("#tcat").value;bag=[];drill(pz,()=>{if(!bag.length)bag=shuffle(PH.filter(p=>!k||p.cat===k));const p=bag.pop();return{hint:CATS[p.cat],prompt:esc(p.fr),answers:p.es}})};
+  $("#tcat").onchange=start;start();
+ },
+ conj(){
+  pctl.innerHTML='<label>Groupe : <select id="cg"><option value="">Tous les verbes</option>'+GROUPS.map((g,i)=>'<option value="'+i+'">'+esc(g)+"</option>").join("")+"</select></label>";
+  const start=()=>{const g=$("#cg").value;const pool=VB.filter(v=>g===""||v.g===+g);drill(pz,()=>{const v=pick(pool),i=rnd(5);return{hint:GROUPS[v.g],prompt:'<span class="es">'+esc(v.inf)+"</span> ("+esc(v.fr)+") — "+esc(PERS[i]),answers:[v.f[i]]}})};
+  $("#cg").onchange=start;start();
+ },
+ heure(){
+  pctl.innerHTML='<span class="mut">Écris l\'heure en toutes lettres, comme « Son las cuatro y cuarto. »</span>';
+  drill(pz,()=>{const h=1+rnd(12),m=rnd(12)*5;return{hint:"¿Qué hora es?",prompt:h+" h "+String(m).padStart(2,"0"),answers:horaEs(h,m)}});
+ },
+ qcm(){
+  pctl.innerHTML="";let bag=[],ok=0,n=0;
+  function show(){
+   if(!bag.length)bag=shuffle(QCM);const q=bag.pop();let done=false;
+   pz.innerHTML='<div class="card"><div class="prompt">'+esc(q.q)+'</div><div class="opts">'+shuffle(q.opts).map(o=>"<button>"+esc(o)+"</button>").join("")+'</div><div class="fb"></div><div class="row"><button class="primary" id="qn" style="display:none">Suivante →</button><span class="score">'+ok+" / "+n+"</span></div></div>";
+   $$(".opts button",pz).forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;n++;const good=b.textContent===q.ok;if(good)ok++;
+    $$(".opts button",pz).forEach(x=>{if(x.textContent===q.ok)x.classList.add("good")});if(!good)b.classList.add("bad");
+    const fb=$(".fb",pz);fb.className="fb "+(good?"ok":"ko");fb.innerHTML=(good?"✓ ":"✗ ")+'<span class="es">'+esc(q.q.includes("___")?q.q.replace("___",q.ok):q.ok)+"</span><br>"+esc(q.ex);
+    $(".score",pz).textContent=ok+" / "+n;const nx=$("#qn");nx.style.display="";nx.focus();
+   });
+   $("#qn").onclick=show;
+  }
+  show();
+ },
+ cartes(){
+  pctl.innerHTML='<label>Paquet : <select id="dk">'+Object.keys(DECKS).map(k=>'<option value="'+k+'">'+esc(DECKS[k])+"</option>").join("")+'</select></label><label>Sens : <select id="sens"><option value="fr">français → espagnol</option><option value="es">espagnol → français</option></select></label>';
+  let q=[],known=0,total=0;
+  function start(){q=shuffle(VOC.filter(v=>v.d===$("#dk").value));total=q.length;known=0;show()}
+  function show(){
+   if(!q.length){pz.innerHTML='<div class="card"><div class="prompt">Paquet terminé ! 🎉</div><p>Tu connais les '+total+' cartes.</p><button class="primary" id="again">Recommencer</button></div>';$("#again").onclick=start;return}
+   const v=q[0],fr=$("#sens").value==="fr";
+   pz.innerHTML='<div class="card flash" id="fc"><div class="fr">'+esc(fr?v.fr:v.es)+'</div><div class="esb" style="visibility:hidden">'+esc(fr?v.es:v.fr)+'</div><div class="mut" id="tip">Clique pour voir la réponse</div></div><div class="row"><button id="no" disabled>À revoir</button><button class="primary" id="yes" disabled>Je le savais</button><span class="score">'+known+" / "+total+"</span></div>";
+   $("#fc").onclick=()=>{$(".esb",pz).style.visibility="visible";$("#tip").style.display="none";$("#no").disabled=$("#yes").disabled=false};
+   $("#yes").onclick=()=>{q.shift();known++;show()};
+   $("#no").onclick=()=>{q.push(q.shift());show()};
+  }
+  $("#dk").onchange=start;$("#sens").onchange=show;start();
+ }
 };
+function setMode(m){$$("#pmodes button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));MODES[m]()}
 
-function begin(list){order=list;pos=0;score=0;missed=[];per={};show("quiz");render();window.scrollTo(0,0)}
+/* ===================== MINUTERIE ===================== */
+let timerId=null;
+function startTimer(min,node,onEnd){
+  stopTimer();const end=Date.now()+min*60000;
+  function tick(){const s=Math.max(0,Math.round((end-Date.now())/1000));node.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");node.classList.toggle("low",s<300);if(s<=0){stopTimer();onEnd()}}
+  tick();timerId=setInterval(tick,1000);
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
 
-function render(){
-  locked=false;
-  const q=Q[order[pos]];
-  $("where").textContent="Question "+(pos+1)+" / "+order.length;
-  $("pts").textContent=score+" bonne"+(score>1?"s":"")+" réponse"+(score>1?"s":"");
-  $("fill").style.width=(pos/order.length*100)+"%";
-  $("tag").textContent=S[q[0]];
-  $("prompt").textContent=q[1];
-  $("fb").hidden=true;$("next").hidden=true;
-  const box=$("answers");box.textContent="";
-  const opts=shuffle([2,3,4,5].map(k=>({t:q[k],ok:k===2})));
-  opts.forEach((o,i)=>{
-    const b=document.createElement("button");
-    b.type="button";b.className="ans";b.dataset.ok=o.ok?"1":"";
-    const l=document.createElement("b");l.textContent="ABCD"[i];
-    const s=document.createElement("span");s.textContent=o.t;
-    b.append(l,s);b.onclick=()=>choose(b);box.append(b);
-  });
+/* ===================== EXAMENS ===================== */
+const ez=$("#ez");
+function examHome(){
+  stopTimer();const b=store("esp_best");
+  ez.innerHTML='<div class="grid"><div class="card"><h3>Examen de grammaire et vocabulaire</h3><p>20 phrases à traduire en espagnol, tirées au hasard dans tous les thèmes. 50 minutes, sans dictionnaire, sur 40 points.</p><p class="mut">Tu vois la correction seulement à la fin, comme au vrai examen.'+(b?" Meilleure note : "+fmt(b)+" / 40.":"")+'</p><button class="primary" id="gE">Commencer (50 min)</button></div>'+
+  '<div class="card"><h3>Examen d\'expression écrite</h3><p>Une lettre de 60 à 100 mots avec des consignes précises. 1 heure, dictionnaire et manuel de grammaire permis, sur 20 points.</p><p class="mut">À la fin : vérifications automatiques, grille de relecture et lettre modèle.</p><button class="primary" id="lE">Commencer (1 h)</button></div></div>';
+  $("#gE").onclick=examGram;$("#lE").onclick=examLettre;
+}
+function drawExam(){
+  let out=[];Object.keys(CATS).forEach(k=>{out=out.concat(shuffle(PH.filter(p=>p.cat===k)).slice(0,2))});
+  const rest=shuffle(PH.filter(p=>!out.includes(p))).slice(0,20-out.length);
+  return shuffle(out.concat(rest));
+}
+function examGram(){
+  const items=drawExam();
+  ez.innerHTML='<div class="card"><div class="row" style="margin-top:0"><b>Écris ces 20 phrases en espagnol.</b><span class="timer" id="tm" style="margin-left:auto"></span></div><p class="mut">(S) = vous singulier (usted) · (P) = vous pluriel (ustedes). −0,5 par erreur de grammaire ou de vocabulaire, −0,2 par faute d\'orthographe.</p>'+
+  items.map((p,i)=>'<div class="exq"><label for="x'+i+'">'+(i+1)+". "+esc(p.fr)+'</label><input type="text" id="x'+i+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>').join("")+
+  '<div class="row"><button class="primary" id="fin">Remettre ma copie</button><button id="quit">Abandonner</button></div></div>';
+  const finish=()=>{stopTimer();gramResults(items,items.map((p,i)=>$("#x"+i).value))};
+  startTimer(50,$("#tm"),finish);$("#fin").onclick=finish;$("#quit").onclick=examHome;window.scrollTo(0,0);
+}
+function gramResults(items,vals){
+  const rs=items.map((p,i)=>grade(vals[i],p.es));
+  ez.innerHTML='<div class="card"><div class="mut">Ta note</div><div class="big"><span id="tot"></span> / 40</div><p class="mut">Vert = correct (2 points). Jaune = faute d\'orthographe (−0,2). Rouge = compare ta réponse avec le corrigé et choisis le nombre d\'erreurs (−0,5 chacune). Si ta phrase est une autre formulation correcte, choisis 0.</p></div>'+
+  items.map((p,i)=>'<div class="res '+rs[i]+'"><div><b>'+(i+1)+". "+esc(p.fr)+'</b></div><div>Ta réponse : '+(vals[i].trim()?esc(vals[i]):"<i>(vide)</i>")+'</div><div>Corrigé : '+answersHtml(p.es)+"</div>"+
+  (rs[i]==="ko"?'<div class="row"><label>Nombre d\'erreurs : <select data-i="'+i+'">'+[0,1,2,3,4].map(k=>'<option value="'+k+'"'+(k===(vals[i].trim()?1:4)?" selected":"")+">"+k+"</option>").join("")+"</select></label></div>":"")+"</div>").join("")+
+  '<div class="row"><button class="primary" id="re">Refaire un examen</button><button id="bk">Retour</button></div>';
+  function total(){let t=0;items.forEach((p,i)=>{if(rs[i]==="ok")t+=2;else if(rs[i]==="ortho")t+=1.8;else{const s=$('select[data-i="'+i+'"]');t+=Math.max(0,2-0.5*+s.value)}});$("#tot").textContent=fmt(t);return t}
+  $$("select[data-i]",ez).forEach(s=>s.onchange=total);
+  const t=total(),b=store("esp_best");if(!b||t>b)store("esp_best",t);
+  $("#re").onclick=examGram;$("#bk").onclick=examHome;window.scrollTo(0,0);
+}
+function countWords(s){const m=s.trim().match(/[^\s]+/g);return m?m.length:0}
+function examLettre(){
+  const L=pick(LETTRES);
+  ez.innerHTML='<div class="card"><div class="row" style="margin-top:0"><b>'+esc(L.t)+'</b><span class="timer" id="tm" style="margin-left:auto"></span></div>'+
+  '<div class="consigne"><p style="margin:0 0 6px">Écris en espagnol une lettre de <b>60 à 100 mots</b>. Registre : <b>'+esc(L.reg)+"</b>.</p><ol style=\"margin:0\">"+L.c.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ol></div>'+
+  '<p><textarea id="lt" spellcheck="false" autocapitalize="sentences" placeholder="Estimado señor: …"></textarea></p>'+
+  '<div class="row"><span id="wc" class="mut">0 mot</span><button class="primary" id="fin" style="margin-left:auto">Remettre ma lettre</button><button id="quit">Abandonner</button></div></div>';
+  const ta=$("#lt"),wc=$("#wc");
+  ta.oninput=()=>{const n=countWords(ta.value);wc.textContent=n+(n>1?" mots":" mot")+(n<60?" — encore "+(60-n)+" au minimum":n>100?" — "+(n-100)+" de trop":" — bonne longueur")};
+  const finish=()=>{stopTimer();lettreResults(L,ta.value)};
+  startTimer(60,$("#tm"),finish);$("#fin").onclick=finish;$("#quit").onclick=examHome;window.scrollTo(0,0);ta.focus();
+}
+function lettreResults(L,txt){
+  const n=countWords(txt),low=" "+txt.toLowerCase().replace(/[^a-záéíóúñü]+/g," ")+" ";
+  const c=(re)=>(txt.match(re)||[]).length;
+  const tu=/ (tú|te|tu|tus|estás|puedes|quieres) /.test(low),ud=/ (usted|su|sus|le escribo) /.test(low.replace(" le escribo "," le_escribo ").replace("le_escribo","le escribo"))||/ le escribo /.test(low);
+  const checks=[
+   [n>=60&&n<=100,"Longueur : "+n+" mots (il en faut 60 à 100)"],
+   [/^\s*(estimad[oa]s?|querid[oa]s?)\b[^\n]*:/i.test(txt),"Salutation au début, suivie de deux-points (Estimado señor: / Querida Ana:)"],
+   [/(atentamente|un abrazo|saludos|hasta pronto)/i.test(txt),"Formule de fin (Atentamente, / Un abrazo,)"],
+   [c(/\?/g)===c(/¿/g),"Chaque question commence par ¿ ("+c(/¿/g)+" ¿ pour "+c(/\?/g)+" ?)"],
+   [c(/!/g)===c(/¡/g),"Chaque exclamation commence par ¡"],
+   [c(/\?/g)>=1,"Au moins une question"],
+   [!(tu&&ud),"Un seul registre : tú (te, tu) ou usted (le, su), pas les deux"]
+  ];
+  ez.innerHTML='<div class="card"><h3 style="margin-top:0">Vérifications automatiques</h3><ul class="chk">'+checks.map(x=>"<li>"+(x[0]?"✅":"⚠️")+" "+esc(x[1])+"</li>").join("")+'</ul><p class="mut">Ces vérifications ne lisent pas la grammaire. Fais la relecture ci-dessous pour estimer ta note.</p></div>'+
+  '<div class="card"><h3 style="margin-top:0">Ta lettre</h3><p style="white-space:pre-wrap">'+(txt.trim()?esc(txt):"<i>(vide)</i>")+"</p></div>"+
+  '<div class="card"><h3 style="margin-top:0">Relecture : compte tes erreurs</h3><ul class="chk">'+
+  ["Chaque consigne est traitée, dans l'ordre.","Chaque verbe s'accorde avec son sujet (gusta / gustan, usted tiene, ustedes tienen).","Ser, estar, hay et tener sont au bon endroit.","ir a + infinitif et tener que + infinitif sont complets.","Chaque adjectif s'accorde (una ciudad tranquila, muchas tiendas).","Accents : está, también, habitación, días, más, sí, qué, dónde, cuánto.","Le ñ : España, año, mañana, señor.","Minuscules pour les jours, les mois, les langues et les nationalités."].map(x=>'<li><label><input type="checkbox"> '+esc(x)+"</label></li>").join("")+
+  '</ul><div class="row"><label>Erreurs de grammaire ou de vocabulaire : <select id="eg">'+Array.from({length:21},(_,k)=>"<option>"+k+"</option>").join("")+'</select></label><label>Fautes d\'orthographe : <select id="eo">'+Array.from({length:21},(_,k)=>"<option>"+k+"</option>").join("")+'</select></label></div><p>Note estimée : <span class="big" id="ln">20</span> / 20</p></div>'+
+  '<details><summary>Voir une lettre modèle</summary><p style="white-space:pre-wrap" class="es">'+esc(L.m)+'</p><p class="mut">'+countWords(L.m)+" mots</p></details>"+
+  '<div class="row"><button class="primary" id="re">Une autre lettre</button><button id="bk">Retour</button></div>';
+  const upd=()=>{$("#ln").textContent=fmt(Math.max(0,20-0.5*+$("#eg").value-0.2*+$("#eo").value))};
+  $("#eg").onchange=upd;$("#eo").onchange=upd;$("#re").onclick=examLettre;$("#bk").onclick=examHome;window.scrollTo(0,0);
 }
 
-function choose(btn){
-  if(locked)return;locked=true;
-  const q=Q[order[pos]],ok=btn.dataset.ok==="1";
-  document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;if(b.dataset.ok==="1")b.classList.add("ok")});
-  if(!ok)btn.classList.add("bad");
-  per[q[0]]=per[q[0]]||[0,0];per[q[0]][1]++;
-  if(ok){score++;per[q[0]][0]++}else missed.push(order[pos]);
-  $("fb").className="fb "+(ok?"ok":"bad");
-  $("fbTitle").textContent=ok?"Bonne réponse":"Mauvaise réponse";
-  $("fbText").textContent=q[6];
-  $("fb").hidden=false;
-  $("pts").textContent=score+" bonne"+(score>1?"s":"")+" réponse"+(score>1?"s":"");
-  $("next").textContent=pos+1<order.length?"Suivante":"Voir le résultat";
-  $("next").hidden=false;$("next").focus({preventScroll:true});
+/* ===================== RÉVISION (tableaux générés) ===================== */
+function buildRev(){
+  $("#verbtables").innerHTML=GROUPS.map((g,i)=>"<h3>"+esc(g)+'</h3><div class="scroll"><table><tr><th>Verbe</th>'+PERS.map(p=>"<th>"+esc(p)+"</th>").join("")+"</tr>"+
+   VB.filter(v=>v.g===i).map(v=>'<tr><td><span class="es">'+esc(v.inf)+'</span><br><span class="mut">'+esc(v.fr)+"</span></td>"+v.f.map(f=>'<td class="es">'+esc(f)+"</td>").join("")+"</tr>").join("")+"</table></div>").join("");
+  $("#vocablists").innerHTML=Object.keys(DECKS).map(k=>"<h3>"+esc(DECKS[k])+'</h3><div class="scroll"><table><tr><th>Espagnol</th><th>Français</th></tr>'+
+   VOC.filter(v=>v.d===k).map(v=>'<tr><td class="es">'+esc(v.es)+"</td><td>"+esc(v.fr)+"</td></tr>").join("")+"</table></div>").join("");
 }
 
-$("next").onclick=()=>{pos++;if(pos<order.length){render();window.scrollTo(0,0)}else finish()};
-$("quit").onclick=()=>{if(pos===0&&!locked){show("start")}else finish(true)};
-
-function finish(early){
-  const done=early?pos+(locked?1:0):order.length;
-  const pct=done?Math.round(score/done*100):0;
-  $("score").textContent=score+" / "+done;
-  $("verdict").textContent=pct+" % — "+(pct>=90?"Excellent, tu es prêt.":pct>=75?"Très bien, encore quelques détails à revoir.":pct>=60?"Correct, mais revois les sections faibles.":"À retravailler : reprends tes notes section par section.");
-  const t=$("bySection");t.textContent="";
-  S.forEach((name,i)=>{if(!per[i])return;
-    const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");
-    a.textContent=name;b.textContent=per[i][0]+" / "+per[i][1];tr.append(a,b);t.append(tr)});
-  const ml=$("missList");ml.textContent="";
-  missed.forEach(i=>{const q=Q[i],d=document.createElement("div");d.className="miss";
-    const p=document.createElement("p");p.textContent=q[1];
-    const r=document.createElement("p");r.className="r";r.textContent="→ "+q[2];
-    const e=document.createElement("p");e.className="e";e.textContent=q[6];
-    d.append(p,r,e);ml.append(d)});
-  $("missWrap").hidden=missed.length===0;
-  $("redo").hidden=missed.length===0;
-  $("fill").style.width="100%";
-  show("end");window.scrollTo(0,0);
+/* ===================== NAVIGATION ===================== */
+function go(v){
+  stopTimer();
+  $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+  $$("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  if(v==="prat")setMode("trad");
+  if(v==="exam")examHome();
+  if(v==="home"){const b=store("esp_best");$("#best").textContent=b?"Ta meilleure note à l'examen de grammaire simulé : "+fmt(b)+" / 40.":""}
+  window.scrollTo(0,0);
 }
-
-$("redo").onclick=()=>begin(shuffle(missed.slice()));
-$("home").onclick=()=>{show("start");refreshStart();window.scrollTo(0,0)};
-
-document.addEventListener("keydown",e=>{
-  if($("quiz").hidden)return;
-  const k="1234".indexOf(e.key), k2="abcd".indexOf(e.key.toLowerCase());
-  const idx=k>=0?k:k2;
-  if(idx>=0&&!locked){const b=document.querySelectorAll(".ans")[idx];if(b)choose(b)}
-});
-
-refreshStart();
-
-// --- Onglets Révision / Quiz ---
-const panes={rev:$("rev"),qz:$("qz")};
-function tab(n){for(const k in panes){panes[k].hidden=k!==n;document.querySelector('.tab[data-t="'+k+'"]').setAttribute("aria-selected",k===n)}window.scrollTo(0,0)}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
-document.querySelectorAll(".test").forEach(b=>{
-  const s=+b.dataset.s,list=Q.map((_,i)=>i).filter(i=>Q[i][0]===s);
-  b.textContent="Tester cette section ("+list.length+" questions)";
-  b.onclick=()=>{tab("qz");begin(shuffle(list.slice()))};
-});
-const mw=document.querySelector(".mapwrap");mw.scrollLeft=(mw.scrollWidth-mw.clientWidth)/2;
-$("toQuiz").onclick=()=>{show("start");refreshStart();tab("qz")};
+function init(){
+  buildRev();
+  $$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));
+  $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $$("#pmodes button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  const bar=$("#chars");
+  "á é í ó ú ñ ü ¿ ¡".split(" ").forEach(ch=>{const b=document.createElement("button");b.textContent=ch;b.title="Insérer "+ch;
+   b.addEventListener("mousedown",e=>e.preventDefault());
+   b.addEventListener("click",()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.readOnly)return;
+    const s=a.selectionStart,e=a.selectionEnd;a.value=a.value.slice(0,s)+ch+a.value.slice(e);a.selectionStart=a.selectionEnd=s+1;a.dispatchEvent(new Event("input",{bubbles:true}))});
+   bar.appendChild(b)});
+  go("home");
+}
+document.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
 </html>
